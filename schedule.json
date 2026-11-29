@@ -1,0 +1,149 @@
+{
+ "updated": "2026-11-29T17:19:32Z",
+ "moments": [
+  {
+   "id": "daily:2026-11-30",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-11-30T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "daily:2026-12-01",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-01T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "20261201T1500Z:warning",
+   "kind": "warning",
+   "cluster": "20261201T1500Z",
+   "at": "2026-12-01T14:30:00Z",
+   "impact": "Medium",
+   "title": "ISM Manufacturing PMI + JOLTS Job Openings"
+  },
+  {
+   "id": "20261201T1500Z:post",
+   "kind": "post",
+   "cluster": "20261201T1500Z",
+   "at": "2026-12-01T15:05:00Z",
+   "impact": "Medium",
+   "title": "ISM Manufacturing PMI + JOLTS Job Openings"
+  },
+  {
+   "id": "20261201T1500Z:eval",
+   "kind": "eval",
+   "cluster": "20261201T1500Z",
+   "at": "2026-12-01T16:00:00Z",
+   "impact": "Medium",
+   "title": "ISM Manufacturing PMI + JOLTS Job Openings"
+  },
+  {
+   "id": "daily:2026-12-02",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-02T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "daily:2026-12-03",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-03T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "20261203T1500Z:warning",
+   "kind": "warning",
+   "cluster": "20261203T1500Z",
+   "at": "2026-12-03T14:30:00Z",
+   "impact": "Medium",
+   "title": "ISM Services PMI"
+  },
+  {
+   "id": "20261203T1500Z:post",
+   "kind": "post",
+   "cluster": "20261203T1500Z",
+   "at": "2026-12-03T15:05:00Z",
+   "impact": "Medium",
+   "title": "ISM Services PMI"
+  },
+  {
+   "id": "20261203T1500Z:eval",
+   "kind": "eval",
+   "cluster": "20261203T1500Z",
+   "at": "2026-12-03T16:00:00Z",
+   "impact": "Medium",
+   "title": "ISM Services PMI"
+  },
+  {
+   "id": "daily:2026-12-04",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-04T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "20261204T1330Z:warning",
+   "kind": "warning",
+   "cluster": "20261204T1330Z",
+   "at": "2026-12-04T13:00:00Z",
+   "impact": "High",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1330Z:post",
+   "kind": "post",
+   "cluster": "20261204T1330Z",
+   "at": "2026-12-04T13:35:00Z",
+   "impact": "High",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1330Z:confirm",
+   "kind": "confirm",
+   "cluster": "20261204T1330Z",
+   "at": "2026-12-04T14:00:00Z",
+   "impact": "High",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1330Z:eval",
+   "kind": "eval",
+   "cluster": "20261204T1330Z",
+   "at": "2026-12-04T14:30:00Z",
+   "impact": "High",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1500Z:warning",
+   "kind": "warning",
+   "cluster": "20261204T1500Z",
+   "at": "2026-12-04T14:30:00Z",
+   "impact": "Medium",
+   "title": "Prelim UoM Consumer Sentiment + Prelim UoM Inflation Expectations"
+  },
+  {
+   "id": "20261204T1500Z:post",
+   "kind": "post",
+   "cluster": "20261204T1500Z",
+   "at": "2026-12-04T15:05:00Z",
+   "impact": "Medium",
+   "title": "Prelim UoM Consumer Sentiment + Prelim UoM Inflation Expectations"
+  },
+  {
+   "id": "20261204T1500Z:eval",
+   "kind": "eval",
+   "cluster": "20261204T1500Z",
+   "at": "2026-12-04T16:00:00Z",
+   "impact": "Medium",
+   "title": "Prelim UoM Consumer Sentiment + Prelim UoM Inflation Expectations"
+  }
+ ]
+}

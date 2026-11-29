@@ -1,0 +1,27 @@
+{
+ "updated": "2026-11-29T17:19:32Z",
+ "price": 3668.5,
+ "source": "Binance PAXG/USDT (geschaald naar spot)",
+ "trend_h1": "stijgend",
+ "trend_d1": "dalend",
+ "change_today": 0.1555137566702669,
+ "atr_h1": 4.407121868059964,
+ "atr_d1": 88.18486857225739,
+ "support": [
+  "high Aziatische sessie + swing-high H1",
+  3664.8596699370432
+ ],
+ "resistance": [
+  "high vandaag + swing-high H1",
+  3669.512874204844
+ ],
+ "eurusd_24h": 0.027427317608341717,
+ "missing": [
+  "Rentecijfers (FRED) niet beschikbaar."
+ ],
+ "errors": [
+  "FRED DGS2 niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)",
+  "FRED DGS10 niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)",
+  "FRED DFII10 niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
+ ]
+}
