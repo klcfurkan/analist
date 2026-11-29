@@ -1,0 +1,40 @@
+{
+  "_uitleg": "Instellingen van de analist. Pas waarden aan via GitHub (ook op je iPhone) en commit; de volgende run gebruikt ze.",
+
+  "timezone": "Europe/Amsterdam",
+  "dashboard_url": "https://klcfurkan.github.io/analist/",
+
+  "calendar": {
+    "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",
+    "currencies": ["USD"],
+    "impacts": ["High", "Medium"],
+    "context": {"EUR": ["High"], "CNY": ["High"], "All": ["High", "Medium"]},
+    "refresh_minutes": 60
+  },
+
+  "warning_minutes": {
+    "_uitleg": "Waarschuwing vooraf in minuten. Kies 15, 30 of 60.",
+    "High": 30,
+    "Medium": 30
+  },
+
+  "daily_report": {
+    "enabled": true,
+    "time": "08:00",
+    "weekdays_only": true
+  },
+
+  "notifications": {
+    "_uitleg": "Welke meldingen je via ntfy krijgt. Het ntfy-kanaal staat als geheim (NTFY_TOPIC) in GitHub, niet hier.",
+    "daily": true,
+    "warning": true,
+    "post": true,
+    "confirm": true,
+    "medium_events": true
+  },
+
+  "market": {
+    "_uitleg": "Zonder TWELVEDATA_API_KEY gebruikt het systeem PAXG-candles van Binance, geschaald naar de spotprijs.",
+    "round_level_step": 25
+  }
+}

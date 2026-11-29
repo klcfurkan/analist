@@ -1,0 +1,36 @@
+name: Analysevenster
+
+# Wordt door de planner gestart als er binnen 90 minuten een analysemoment is.
+# Blijft actief en voert elke analyse precies op tijd uit (08:00-analyse,
+# waarschuwing vooraf, T+5, bevestiging). Stopt zodra er niets meer gepland is.
+# Het systeem analyseert en informeert alleen: er is geen koppeling met een
+# handelsaccount en er worden nooit orders geplaatst.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: window
+  cancel-in-progress: false
+
+jobs:
+  window:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Analyses uitvoeren
+        env:
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          PYTHONUNBUFFERED: "1"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst window

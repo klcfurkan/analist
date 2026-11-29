@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>XAU Analist</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Analyses van economische events en hun mogelijke invloed op XAU/USD.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="XAU Analist">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0e0f12">
+<style>
+:root{
+  --bg:#f7f6f2; --card:#fff; --ink:#16181d; --soft:#3d424b; --muted:#6b7280; --rule:#e4e1d8;
+  --gold:#a87a08; --gold-bg:#fbf3dd; --buy:#0f8a4f; --buy-bg:#e3f5ec; --sell:#c62a47; --sell-bg:#fbe7eb;
+  --none:#4b5563; --none-bg:#eef0f3; --red:#d92d20; --orange:#e8890c;
+  --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,monospace; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0e0f12;--card:#17191e;--ink:#f3f4f6;--soft:#d1d5db;--muted:#9ca3af;--rule:#2a2d34;
+    --gold:#e8b830;--gold-bg:#2a2410;--buy:#31d17f;--buy-bg:#0f2a1d;--sell:#ff6b85;--sell-bg:#2e1219;--none:#c3c8d0;--none-bg:#23262d;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0e0f12;--card:#17191e;--ink:#f3f4f6;--soft:#d1d5db;--muted:#9ca3af;--rule:#2a2d34;
+    --gold:#e8b830;--gold-bg:#2a2410;--buy:#31d17f;--buy-bg:#0f2a1d;--sell:#ff6b85;--sell-bg:#2e1219;--none:#c3c8d0;--none-bg:#23262d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)} .small{font-size:14px} .xs{font-size:12.5px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);padding:env(safe-area-inset-top,0) 0 0}
+.bar{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:700;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--gold)}
+.px{text-align:right;line-height:1.15}
+.px b{font:600 18px var(--mono)} .px small{display:block;font-size:11.5px;color:var(--muted)}
+nav{max-width:720px;margin:0 auto;padding:0 12px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
+nav a[aria-current="page"]{background:var(--gold-bg);color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;min-width:0}
+.k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+h1{font-size:22px;margin:0 0 4px;line-height:1.25} h2{font-size:17px;margin:0 0 10px}
+p{margin:0}
+.ev{display:flex;gap:12px;align-items:flex-start}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.dot.High{background:var(--red)} .dot.Medium{background:var(--orange)} .dot.ctx{background:var(--muted)}
+.evt{font-weight:650;font-size:17px;line-height:1.3}
+.count{font:600 24px var(--mono);margin-top:8px}
+.badge{display:inline-flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.02em;border-radius:12px;padding:10px 16px;font-size:22px}
+.badge.sm{font-size:12.5px;padding:3px 8px;border-radius:7px}
+.BUY{background:var(--buy-bg);color:var(--buy)} .SELL{background:var(--sell-bg);color:var(--sell)}
+.NONE{background:var(--none-bg);color:var(--none)}
+.concl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.meta dt{color:var(--muted)} .meta dd{margin:0;font-weight:600}
+ul.r{margin:8px 0 0;padding-left:18px} ul.r li{margin:3px 0}
+.btn{display:block;text-align:center;font-weight:650;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.row:first-of-type{border-top:0}
+.row>span:first-child{color:var(--muted)} .row>span:last-child{text-align:right;font-weight:550}
+.sc{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-top:8px}
+.sc b{display:block;margin-bottom:2px}
+.list a{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid var(--rule)}
+.list a:first-child{border-top:0}
+.lt{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.lt b{font-weight:600;font-size:15px}
+.warn{background:var(--gold-bg);border-color:color-mix(in srgb,var(--gold) 40%,var(--rule))}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:420px){.grid2{grid-template-columns:1fr}}
+.stat b{display:block;font:600 22px var(--mono)}
+.back{font-weight:600;text-decoration:none;font-size:15px}
+.news a{display:block;padding:8px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:14.5px}
+.news a:first-child{border-top:0}
+.empty{color:var(--muted);font-size:14.5px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#">XAU <span>Analist</span></a>
+    <div class="px"><b id="px" class="num">—</b><small id="pxs">live goudprijs</small></div>
+  </div>
+  <nav aria-label="Navigatie">
+    <a href="#" data-v="home">Overzicht</a>
+    <a href="#rapporten" data-v="rapporten">Rapporten</a>
+    <a href="#agenda" data-v="agenda">Agenda</a>
+    <a href="#info" data-v="info">Uitleg</a>
+  </nav>
+</header>
+<main id="app"><p class="empty">Laden…</p></main>
+
+<script>
+"use strict";
+// Data komt van de data-branch van deze repository (bijgewerkt door GitHub Actions).
+const qs = new URLSearchParams(location.search);
+const DATA = qs.get("data") || "https://raw.githubusercontent.com/klcfurkan/analist/data/";
+const TZ = "Europe/Amsterdam";
+const S = {cal:null, sched:null, idx:null, done:null, market:null, status:null, news:null, reports:{}};
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const fmtT = (iso, opt) => new Intl.DateTimeFormat("nl-NL", Object.assign({timeZone:TZ}, opt)).format(new Date(iso));
+const when = iso => fmtT(iso, {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
+const hm = iso => fmtT(iso, {hour:"2-digit", minute:"2-digit"});
+const usd = v => v == null ? "—" : "$" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:2, maximumFractionDigits:2});
+const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", post:"Na publicatie (T+5)", confirm:"Bevestiging", eval:"Evaluatie"};
+const IMPACT = {High:"Rood · hoge impact", Medium:"Oranje · middelhoge impact"};
+const cls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
+
+async function getJSON(name){
+  const bust = Math.floor(Date.now() / 60000);
+  const r = await fetch(DATA + name + (DATA.startsWith("http") ? "?t=" + bust : ""), {cache:"no-store"});
+  if (!r.ok) throw new Error(name + " " + r.status);
+  return r.json();
+}
+async function load(){
+  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json",
+                 market:"market.json", status:"status.json", news:"news.json"};
+  await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
+  render();
+}
+async function report(id){
+  if (!S.reports[id]) S.reports[id] = await getJSON("reports/" + id + ".json");
+  return S.reports[id];
+}
+
+// ---------- live prijs (zelfde bron als de goudprijswebsite) ----------
+async function price(){
+  try {
+    const r = await fetch("https://api.gold-api.com/price/XAU", {cache:"no-store"});
+    const d = await r.json();
+    document.getElementById("px").textContent = usd(d.price);
+    document.getElementById("pxs").textContent = "XAU/USD · " + hm(d.updatedAt || new Date().toISOString());
+  } catch(e) { document.getElementById("pxs").textContent = "prijs niet beschikbaar"; }
+}
+
+// ---------- helpers ----------
+function clusters(){
+  const rel = (S.cal && S.cal.relevant) || [];
+  const by = {};
+  rel.forEach(e => (by[e.time] = by[e.time] || []).push(e));
+  return Object.keys(by).sort().map(t => {
+    const evs = by[t].sort((a,b) => (a.impact !== "High") - (b.impact !== "High") || b.rank - a.rank);
+    return {time:t, events:evs, impact: evs.some(e => e.impact === "High") ? "High" : "Medium"};
+  });
+}
+function nextCluster(){
+  const now = Date.now();
+  return clusters().find(c => new Date(c.time).getTime() > now - 30 * 60000);
+}
+function nextMoment(){
+  const done = S.done || {}; const now = Date.now();
+  const ms = ((S.sched && S.sched.moments) || []).filter(m => !done[m.id] && m.kind !== "eval" && new Date(m.at).getTime() > now - 60000);
+  return ms[0];
+}
+function countdown(iso){
+  const d = new Date(iso).getTime() - Date.now();
+  if (d <= 0) return d > -30 * 60000 ? "net gepubliceerd" : "voorbij";
+  const m = Math.floor(d / 60000), h = Math.floor(m / 60), dd = Math.floor(h / 24);
+  if (dd >= 1) return `over ${dd} d ${h % 24} u`;
+  if (h >= 1) return `over ${h} u ${m % 60} min`;
+  return `over ${m} min`;
+}
+function weekSignals(){
+  const now = new Date(); const day = (now.getDay() + 6) % 7;
+  const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - day);
+  const rs = ((S.idx && S.idx.reports) || []).filter(r => r.signal && new Date(r.created) >= monday);
+  return rs;
+}
+
+// ---------- weergaven ----------
+function vHome(){
+  const c = nextCluster(), latest = ((S.idx && S.idx.reports) || [])[0], nm = nextMoment();
+  let h = "";
+  // status
+  const st = S.status || {};
+  const issues = [];
+  if (!S.cal) issues.push("Nog geen kalenderdata. Draait de planner al?");
+  if (st.calendar_error) issues.push("Kalender: " + st.calendar_error + " (laatste goede versie wordt gebruikt).");
+  if (st.planner && Date.now() - new Date(st.planner).getTime() > 75 * 60000) issues.push("De planner heeft al ruim een uur niet gedraaid (laatst " + when(st.planner) + ").");
+  if (issues.length) h += `<div class="card warn small">${issues.map(esc).join("<br>")}</div>`;
+
+  // volgend event
+  if (c) {
+    const p = c.events[0];
+    h += `<section class="card"><p class="k">Volgend event</p>
+      <div class="ev"><span class="dot ${c.impact}" aria-hidden="true"></span><div>
+      <div class="evt">${c.events.map(e => esc(e.title)).join("<br>")}</div>
+      <div class="small muted">${esc(when(c.time))} · ${esc(IMPACT[c.impact])}</div>
+      <div class="small">Verwachting <b>${esc(p.forecast || "n.b.")}</b> · vorige <b>${esc(p.previous || "n.b.")}</b></div>
+      <div class="count" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</div></div></div></section>`;
+  } else {
+    h += `<section class="card"><p class="k">Volgend event</p><p class="empty">Geen rode of oranje USD-events meer deze week.</p></section>`;
+  }
+
+  // huidige analyse
+  if (latest) {
+    h += `<section class="card"><p class="k">Huidige analyse · ${esc(KIND[latest.kind] || latest.kind)}</p>
+      <div class="concl"><span class="badge ${cls(latest.action)}">${esc(latest.action)}</span>
+      <dl class="meta"><dt>Richting</dt><dd>${esc(latest.direction)}</dd><dt>Kans</dt><dd>${esc(latest.probability)}</dd>
+      <dt>Gemaakt</dt><dd>${esc(when(latest.created))}</dd></dl></div>
+      <p><b>${esc(latest.title)}</b></p><p class="small">${esc(latest.headline)}</p>
+      <div id="top-reasons"></div>
+      <a class="btn" href="#rapport/${esc(latest.id)}">Volledig rapport</a></section>`;
+    report(latest.id).then(r => {
+      const el = document.getElementById("top-reasons");
+      if (el) el.innerHTML = `<ul class="r small">${(r.reasons || []).slice(0,3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    }).catch(() => {});
+  } else {
+    h += `<section class="card"><p class="k">Huidige analyse</p><p class="empty">Nog geen analyses. De eerste verschijnt bij de dagelijkse analyse van 08:00 of rond het volgende event.</p></section>`;
+  }
+
+  // volgende analyse + week
+  const ws = weekSignals();
+  h += `<div class="grid2">
+    <section class="card stat"><p class="k">Volgende analyse</p>
+      ${nm ? `<b>${esc(hm(nm.at))}</b><span class="small muted">${esc(KIND[nm.kind])} · ${esc(fmtT(nm.at,{weekday:"short", day:"numeric", month:"short"}))}</span>` : `<span class="empty">Niets gepland</span>`}</section>
+    <section class="card stat"><p class="k">Signalen deze week</p>
+      <b>${ws.length}</b><span class="small muted">${ws.filter(r => r.action==="BUY").length} BUY · ${ws.filter(r => r.action==="SELL").length} SELL · geen quotum</span></section>
+  </div>`;
+
+  // marktbeeld
+  const mk = S.market;
+  if (mk) {
+    h += `<section class="card"><p class="k">Marktbeeld · ${esc(hm(mk.updated))}</p>
+      <div class="row"><span>Trend H1 / D1</span><span>${esc(mk.trend_h1)} / ${esc(mk.trend_d1)}</span></div>
+      <div class="row"><span>Vandaag</span><span class="num">${mk.change_today == null ? "—" : (mk.change_today >= 0 ? "+" : "") + mk.change_today.toFixed(2).replace(".", ",") + "%"}</span></div>
+      <div class="row"><span>Weerstand</span><span>${mk.resistance ? esc(mk.resistance[0]) + " · " + usd(mk.resistance[1]) : "—"}</span></div>
+      <div class="row"><span>Steun</span><span>${mk.support ? esc(mk.support[0]) + " · " + usd(mk.support[1]) : "—"}</span></div>
+      <div class="row"><span>ATR H1 / D1</span><span class="num">${usd(mk.atr_h1)} / ${usd(mk.atr_d1)}</span></div></section>`;
+  }
+  return h;
+}
+
+function renderSection(s){
+  let h = `<section class="card"><h2>${esc(s.title)}</h2>`;
+  (s.rows || []).forEach(r => h += `<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`);
+  (s.cards || []).forEach(c => h += `<div class="sc"><b>${esc(c.title)}</b><span class="small">${esc(c.text)}</span></div>`);
+  if (s.links) h += `<div class="news">${s.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}<br><span class="xs muted">${esc(l.s)} · ${esc(when(new Date(l.ts*1000).toISOString()))}</span></a>`).join("")}</div>`;
+  (s.text || []).forEach(t => h += `<p class="small muted" style="margin-top:8px">${esc(t)}</p>`);
+  return h + `</section>`;
+}
+
+async function vReport(id){
+  let r;
+  try { r = await report(id); } catch(e) { return `<a class="back" href="#">‹ Overzicht</a><p class="empty">Rapport niet gevonden.</p>`; }
+  const c = r.conclusion;
+  const li = xs => (xs || []).map(x => `<li>${esc(x)}</li>`).join("");
+  let h = `<a class="back" href="#rapporten">‹ Rapporten</a>
+    <section class="card"><p class="k">${esc(KIND[r.kind] || r.kind)} · ${esc(when(r.created))}</p>
+    <h1>${esc(r.title)}</h1>
+    ${r.event_time ? `<p class="small muted">${esc(when(r.event_time))}${r.impact ? " · " + esc(IMPACT[r.impact]) : ""}</p>` : ""}
+    <div class="concl" style="margin-top:12px"><span class="badge ${cls(c.action)}">${esc(c.action)}</span>
+      <dl class="meta"><dt>Richting</dt><dd>${esc(c.direction)}</dd><dt>Kans</dt><dd>${esc(c.probability)}</dd></dl></div>
+    <p><b>${esc(c.headline)}</b></p>
+    <p class="small" style="margin-top:6px">${esc(c.opportunity)}</p></section>
+    <section class="card"><h2>Waarom</h2><ul class="r">${li(r.reasons)}</ul></section>
+    <section class="card"><h2>Onzekerheden</h2><ul class="r">${li(r.uncertainties)}</ul></section>
+    <section class="card"><h2>Conclusie verandert als</h2><ul class="r">${li(r.changes_if)}</ul></section>`;
+  (r.sections || []).forEach(s => h += renderSection(s));
+  if ((r.missing || []).length) h += `<section class="card warn"><h2>Ontbrekende of onvolledige data</h2><ul class="r small">${li(r.missing)}</ul></section>`;
+  h += `<p class="xs muted">Dit is een analyse, geen advies op maat. Het systeem plaatst nooit zelf trades; jij beslist.</p>`;
+  return h;
+}
+
+function vReports(){
+  const rs = ((S.idx && S.idx.reports) || []);
+  if (!rs.length) return `<section class="card"><p class="empty">Nog geen rapporten.</p></section>`;
+  const days = {};
+  rs.forEach(r => { const d = fmtT(r.created, {weekday:"long", day:"numeric", month:"long"}); (days[d] = days[d] || []).push(r); });
+  return Object.entries(days).map(([d, xs]) => `<section class="card"><p class="k">${esc(d)}</p><div class="list">${xs.map(r => `
+    <a href="#rapport/${esc(r.id)}"><div class="lt"><b>${esc(r.title)}</b><span class="badge sm ${cls(r.action)}">${esc(r.action)}</span></div>
+    <div class="xs muted">${esc(hm(r.created))} · ${esc(KIND[r.kind] || r.kind)}${r.signal && r.signal.outcome ? " · na 60 min " + (r.signal.outcome.correct ? "in de goede richting" : "tegen de richting in") : ""}</div></a>`).join("")}</div></section>`).join("");
+}
+
+function vAgenda(){
+  const now = Date.now() - 2 * 3600e3;
+  const cl = clusters().filter(c => new Date(c.time).getTime() > now);
+  const ctx = ((S.cal && S.cal.context) || []).filter(e => new Date(e.time).getTime() > now);
+  const sched = (S.sched && S.sched.moments) || [];
+  let h = `<section class="card"><p class="k">Rode en oranje USD-events</p><div class="list">`;
+  h += cl.length ? cl.map(c => {
+    const cid = new Date(c.time).toISOString().replace(/[-:]/g, "").slice(0, 13) + "Z";
+    const plan = sched.filter(m => m.cluster === cid && m.kind !== "eval").map(m => `${KIND[m.kind]} ${hm(m.at)}`).join(" · ");
+    return `<div style="padding:10px 0;border-top:1px solid var(--rule)"><div class="ev"><span class="dot ${c.impact}"></span><div>
+      <b>${esc(when(c.time))}</b><br>${c.events.map(e => `${esc(e.title)} <span class="xs muted">(verw. ${esc(e.forecast || "n.b.")} · vorig ${esc(e.previous || "n.b.")})</span>`).join("<br>")}
+      ${plan ? `<div class="xs muted" style="margin-top:4px">Analyses: ${esc(plan)}</div>` : ""}</div></div></div>`;
+  }).join("") : `<p class="empty">Geen events meer deze week.</p>`;
+  h += `</div></section>`;
+  if (ctx.length) h += `<section class="card"><p class="k">Context (geen eigen analyse)</p>${ctx.map(e => `<div class="row"><span>${esc(when(e.time))} · ${esc(e.country)}</span><span>${esc(e.title)}</span></div>`).join("")}</section>`;
+  if (S.cal && S.cal.fetched) h += `<p class="xs muted">Bron: ${esc(S.cal.source)} · bijgewerkt ${esc(when(S.cal.fetched))}</p>`;
+  return h;
+}
+
+function vInfo(){
+  const st = S.status || {};
+  return `<section class="card"><h2>Wat doet de analist?</h2>
+    <ul class="r small">
+    <li>Volgt de rode en oranje USD-events van Forex Factory en relevant goud- en Fed-nieuws.</li>
+    <li>Elke werkdag om 08:00 een dagelijkse analyse.</li>
+    <li>Vóór elk event een voorbeschouwing met verwachting, vorige waarde en scenario's (standaard 30 minuten vooraf, instelbaar).</li>
+    <li>5 minuten na de publicatie: werkelijk cijfer tegenover de verwachting en de eerste reactie van goud.</li>
+    <li>Bij rode events een bevestiging na 30 minuten (FOMC: 45 minuten).</li>
+    </ul></section>
+    <section class="card"><h2>Hoe komt een conclusie tot stand?</h2>
+    <ul class="r small">
+    <li><b>Vóór de publicatie altijd NO TRADE</b>: de richting hangt af van het cijfer.</li>
+    <li><b>BUY of SELL</b> alleen als het cijfer duidelijk afwijkt, goud de verwachte kant op beweegt, de beweging niet al te ver is doorgeschoten of teruggedraaid, en er geen belangrijk niveau vlak voor de prijs ligt.</li>
+    <li>Er is <b>geen quotum</b>: geen goede kans betekent NO TRADE.</li>
+    <li>De regels zijn vuistregels en nog niet getest op historische data.</li>
+    </ul></section>
+    <section class="card"><h2>Bronnen en beperkingen</h2>
+    <ul class="r small">
+    <li>Kalender: Forex Factory-weekfeed (onofficieel). Werkelijke cijfers: BLS voor CPI, PPI, NFP, werkloosheid en lonen; bij andere events alleen de prijsreactie.</li>
+    <li>Koersen: live via gold-api.com; candles van PAXG (Binance), geschaald naar de spotprijs. Niet de exacte koers of spread van je broker.</li>
+    <li>Dollar: EUR/USD. Rente: FRED (dagcijfers, één dag vertraging).</li>
+    <li>Rapporten kunnen tot ±5 minuten later op het dashboard verschijnen dan de melding.</li>
+    </ul></section>
+    <section class="card"><h2>Status</h2>
+    <div class="row"><span>Planner laatst</span><span>${st.planner ? esc(when(st.planner)) : "—"}</span></div>
+    <div class="row"><span>Kalender bijgewerkt</span><span>${st.calendar_fetched ? esc(when(st.calendar_fetched)) : "—"}</span></div>
+    <div class="row"><span>Nieuwsbronnen met fout</span><span>${esc((st.news_errors || []).join(", ") || "geen")}</span></div></section>
+    <p class="xs muted">Analyse, geen beleggingsadvies. Het systeem heeft geen toegang tot een handelsaccount en plaatst nooit trades.</p>`;
+}
+
+async function render(){
+  const app = document.getElementById("app");
+  const hash = location.hash.slice(1);
+  const [view, arg] = hash.split("/");
+  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.v === (view === "rapport" ? "rapporten" : (view || "home"))));
+  document.querySelectorAll("nav a[aria-current]").forEach(a => a.setAttribute("aria-current", "page"));
+  let h;
+  if (view === "rapport" && arg) h = await vReport(arg);
+  else if (view === "rapporten") h = vReports();
+  else if (view === "agenda") h = vAgenda();
+  else if (view === "info") h = vInfo();
+  else h = vHome();
+  app.innerHTML = h;
+}
+
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+setInterval(() => document.querySelectorAll("[data-cd]").forEach(el => el.textContent = countdown(el.dataset.cd)), 15000);
+setInterval(() => { if (!location.hash.startsWith("#rapport/")) load(); }, 60000);
+setInterval(price, 15000);
+price(); load();
+</script>
+</body>
+</html>
