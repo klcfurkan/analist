@@ -127,3 +127,35 @@ class TestNoTrading(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTreasury(unittest.TestCase):
+    def test_parse_treasury_csv(self):
+        from unittest import mock
+        from analyst import market as mk
+        nominal = ('Date,"1 Mo","2 Yr","10 Yr","30 Yr"\n'
+                   + "".join(f"11/{d:02d}/2026,4.0,{3.5 + d / 100:.2f},{4.2 + d / 100:.2f},4.8\n"
+                             for d in range(27, 16, -1)))
+        real = 'Date,"5 YR","10 YR"\n' + "".join(f"11/{d:02d}/2026,1.5,{1.9 + d / 100:.2f}\n"
+                                                for d in range(27, 16, -1))
+
+        def fake_http(url, **kw):
+            return (real if "real_yield" in url else nominal).encode()
+        with mock.patch.object(mk, "http", fake_http):
+            r = mk.Market().rates()
+        self.assertEqual(r["DGS10"][-1], ("2026-11-27", 4.47))
+        self.assertEqual(r["DGS2"][0][0], "2026-11-17")
+        self.assertEqual(r["DFII10"][-1], ("2026-11-27", 2.17))
+
+    def test_treasury_down_falls_back_to_fred(self):
+        from unittest import mock
+        from analyst import market as mk
+        from analyst.util import FetchError
+
+        def fake_http(url, **kw):
+            if "treasury" in url:
+                raise FetchError("down")
+            return b"observation_date,X\n2026-11-26,4.1\n2026-11-27,4.2\n"
+        with mock.patch.object(mk, "http", fake_http):
+            r = mk.Market().rates()
+        self.assertEqual(r["DGS10"][-1], ("2026-11-27", 4.2))
