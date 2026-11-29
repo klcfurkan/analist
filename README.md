@@ -38,7 +38,7 @@ Dezelfde opzet als de goudprijswebsite, zonder server of betaalde diensten:
 
 ```
 GitHub Actions (Python, alleen standaardbibliotheek)
-  plan.yml    elk kwartier: kalender, nieuws, marktbeeld, planning
+  plan.yml    elk kwartier (ketting, zoals de goudsite): kalender, nieuws, planning
   window.yml  gestart door de planner; voert analyses op de minuut uit
         │  schrijft JSON naar de branch `data`
         ▼
