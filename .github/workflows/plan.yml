@@ -2,11 +2,15 @@ name: Planner
 
 # Elk kwartier: kalender (max. 1x per uur), nieuws en marktbeeld bijwerken,
 # de analyseplanning maken en zo nodig het analysevenster starten.
-# GitHub start geplande runs soms later; daarom kijkt de planner 90 minuten
-# vooruit en voert het venster de analyses zelf op de juiste minuut uit.
+# GitHub start geplande runs soms veel later of helemaal niet. Daarom:
+# - een ketting: elke run start na ±13 minuten wachten zelf de volgende;
+# - het schema hieronder is alleen een reserve die de ketting herstart;
+# - een nieuwe run annuleert een wachtende oude, zodat er één ketting is;
+# - de planner kijkt 90 minuten vooruit en het venster voert de analyses
+#   zelf op de juiste minuut uit.
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,12 +19,12 @@ permissions:
 
 concurrency:
   group: plan
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Data-branch ophalen
@@ -47,3 +51,9 @@ jobs:
           else
             echo "Er loopt al een analysevenster."
           fi
+      - name: Wachten en de volgende run starten
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          sleep 780
+          gh workflow run plan.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
