@@ -1,21 +1,21 @@
 {
- "updated": "2026-11-29T20:54:17Z",
+ "updated": "2026-11-29T21:34:08Z",
  "price": 3668.5,
  "source": "Binance PAXG/USDT (geschaald naar spot)",
- "trend_h1": "stijgend",
+ "trend_h1": "licht stijgend / zijwaarts",
  "trend_d1": "dalend",
- "change_today": 0.29925446486018803,
- "atr_h1": 5.141076446995252,
- "atr_d1": 88.05848921352893,
+ "change_today": -0.02354609696062493,
+ "atr_h1": 5.059088467076848,
+ "atr_d1": 88.34280945776153,
  "support": [
-  "swing-high H1",
-  3665.235408124826
+  "low Aziatische sessie",
+  3666.9428051101586
  ],
  "resistance": [
-  "rond getal 3675 + high vandaag",
-  3675.0
+  "high Aziatische sessie + swing-high H1",
+  3671.4235078254437
  ],
- "eurusd_24h": 0.082297000731546,
+ "eurusd_24h": 0.08228195282500295,
  "missing": [],
  "errors": []
 }
