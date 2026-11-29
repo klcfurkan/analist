@@ -1,0 +1,49 @@
+name: Planner
+
+# Elk kwartier: kalender (max. 1x per uur), nieuws en marktbeeld bijwerken,
+# de analyseplanning maken en zo nodig het analysevenster starten.
+# GitHub start geplande runs soms later; daarom kijkt de planner 90 minuten
+# vooruit en voert het venster de analyses zelf op de juiste minuut uit.
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: plan
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Planner draaien
+        id: plan
+        env:
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst plan
+      - name: Analysevenster starten als dat nodig is
+        if: steps.plan.outputs.window_needed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          n=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow window.yml --limit 20 \
+                --json status -q '[.[] | select(.status != "completed")] | length')
+          if [ "$n" = "0" ]; then
+            gh workflow run window.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+            echo "Analysevenster gestart."
+          else
+            echo "Er loopt al een analysevenster."
+          fi
