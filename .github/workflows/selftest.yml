@@ -1,0 +1,24 @@
+name: Systeemtest
+
+# Handmatig te starten (Actions → Systeemtest → Run workflow).
+# Stuurt een testmelding naar je iPhone en controleert de BLS-key en de
+# databronnen. Geheimen worden nooit getoond.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Systeemtest
+        env:
+          PYTHONUNBUFFERED: "1"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst selftest
