@@ -62,6 +62,9 @@ class FakeMarket:
     def eurusd(self, interval="1h", limit=150):
         return flat_series(self.event_time, "1h", 150, 1.10, 0.002)
 
+    def rates(self):
+        return {s: self.fred(s) for s in ("DGS2", "DGS10", "DFII10")}
+
     def fred(self, series, days=40):
         return [("2026-11-20", 4.0), ("2026-11-21", 4.0), ("2026-11-24", 4.0), ("2026-11-25", 4.0),
                 ("2026-11-26", 4.0), ("2026-11-27", 4.0)]

@@ -19,6 +19,7 @@ GOLD_API = "https://api.gold-api.com/price/XAU"
 BINANCE = "https://data-api.binance.vision/api/v3/klines"
 TWELVE = "https://api.twelvedata.com/time_series"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv"
+TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv"
 
 _BIN_IV = {"1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "1d": "1d"}
 _TD_IV = {"1m": "1min", "5m": "5min", "15m": "15min", "1h": "1h", "1d": "1day"}
@@ -130,17 +131,66 @@ class Market:
         return cs
 
     def fred(self, series, days=40):
+        """Reservebron. FRED reageert soms niet vanaf cloudservers: korte
+        time-out en na één fout niet opnieuw proberen in dezelfde run."""
         key = ("fred", series)
         if key in self._cache:
             return self._cache[key]
         out = []
+        if self._cache.get("fred_down"):
+            return out
         start = (now_utc() - timedelta(days=days)).strftime("%Y-%m-%d")
         try:
-            raw = http(f"{FRED}?id={series}&cosd={start}", timeout=20).decode()
+            raw = http(f"{FRED}?id={series}&cosd={start}", timeout=8, retries=0).decode()
             for row in list(csv.reader(io.StringIO(raw)))[1:]:
                 if len(row) == 2 and row[1] not in ("", "."):
                     out.append((row[0], float(row[1])))
         except (FetchError, ValueError) as e:
-            self.errors.append(f"FRED {series} niet beschikbaar ({e})")
+            self._cache["fred_down"] = True
+            self.errors.append(f"FRED niet beschikbaar ({e})")
         self._cache[key] = out
         return out
+
+    def _treasury(self, kind, year):
+        url = (f"{TREASURY}/{year}/all?type={kind}&field_tdr_date_value={year}&page&_format=csv")
+        raw = http(url, timeout=15, retries=1).decode("utf-8-sig")
+        rows = list(csv.reader(io.StringIO(raw)))
+        head = [h.strip().lower() for h in rows[0]]
+        out = []
+        for r in rows[1:]:
+            if not r or not r[0]:
+                continue
+            m, d, y = r[0].split("/")
+            row = {h: r[i] for i, h in enumerate(head) if i < len(r)}
+            row["date"] = f"{y}-{int(m):02d}-{int(d):02d}"
+            out.append(row)
+        out.sort(key=lambda x: x["date"])
+        return out
+
+    def rates(self):
+        """2- en 10-jaarsrente en reële 10-jaarsrente: {id: [(datum, waarde), ...]}.
+
+        Eerst de officiële US Treasury-cijfers, anders FRED.
+        """
+        if "rates" in self._cache:
+            return self._cache["rates"]
+        year = now_utc().year
+        res = {}
+        try:
+            for kind, cols in (("daily_treasury_yield_curve", {"DGS2": "2 yr", "DGS10": "10 yr"}),
+                               ("daily_treasury_real_yield_curve", {"DFII10": "10 yr"})):
+                rows = self._treasury(kind, year)
+                if len(rows) < 6:
+                    rows = self._treasury(kind, year - 1) + rows
+                for sid, col in cols.items():
+                    vals = [(r["date"], float(r[col])) for r in rows if r.get(col) not in (None, "", "N/A")]
+                    if vals:
+                        res[sid] = vals[-30:]
+        except (FetchError, ValueError, KeyError, IndexError) as e:
+            self.errors.append(f"US Treasury-rente niet beschikbaar ({e.__class__.__name__}); FRED geprobeerd.")
+            res = {}
+        if not res:
+            res = {sid: self.fred(sid) for sid in ("DGS2", "DGS10", "DFII10")}
+            res = {k: v for k, v in res.items() if v}
+        self._cache["rates"] = res
+        return res

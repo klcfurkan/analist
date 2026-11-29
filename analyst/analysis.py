@@ -97,8 +97,9 @@ def build_context(market, now, cfg):
 
     # rente
     ctx["rates"] = {}
+    allrates = market.rates()
     for sid, name in (("DGS2", "2-jaars"), ("DGS10", "10-jaars"), ("DFII10", "10-jaars reëel")):
-        obs = market.fred(sid)
+        obs = allrates.get(sid)
         if obs:
             prev = obs[-6][1] if len(obs) > 5 else None
             ctx["rates"][sid] = {"name": name, "date": obs[-1][0], "value": obs[-1][1],
