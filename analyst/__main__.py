@@ -5,6 +5,7 @@
   python -m analyst window   Blijft actief en voert analyses precies op tijd uit
                              zolang er momenten binnen de horizon liggen.
   python -m analyst run ID   Eén moment direct uitvoeren (test), bijv. 'daily'.
+  python -m analyst selftest Geheimen en bronnen controleren (stuurt een testmelding).
 
 Data-map: env ANALIST_DATA (standaard ./data). Publiceren naar de data-branch
 alleen met ANALIST_PUBLISH=1 (in GitHub Actions).
@@ -231,12 +232,64 @@ def cmd_run(which):
         print(json.dumps(report["conclusion"], ensure_ascii=False, indent=1))
 
 
+def cmd_selftest():
+    """Controleert geheimen en bronnen zonder ze te tonen."""
+    from .actuals import fetch_bls
+    results = []
+
+    def check(name, fn):
+        t0 = time.time()
+        try:
+            msg = fn()
+            results.append((True, name, msg, time.time() - t0))
+        except Exception as e:
+            results.append((False, name, f"{e.__class__.__name__}: {e}"[:160], time.time() - t0))
+
+    def ntfy():
+        if not os.environ.get("NTFY_TOPIC"):
+            raise RuntimeError("geheim NTFY_TOPIC ontbreekt")
+        cfg = load_cfg()
+        if not notify.send("✅ Testmelding XAU Analist", "Meldingen werken. Tik om het dashboard te openen.",
+                           click=cfg["dashboard_url"], priority=3):
+            raise RuntimeError("versturen mislukt")
+        return "testmelding verstuurd"
+
+    def bls():
+        if not os.environ.get("BLS_API_KEY"):
+            raise RuntimeError("geheim BLS_API_KEY ontbreekt (werkt dan met gedeelde daglimiet)")
+        d = fetch_bls(["LNS14000000"], now_utc().year)
+        last = max(d["LNS14000000"])
+        return f"key werkt (laatste werkloosheidscijfer {last[0]}-{last[1]:02d})"
+
+    def cal():
+        return f"{len(calendar.fetch_ff())} events in de weekfeed"
+
+    def mkt():
+        m = Market()
+        p, h1, r = m.spot(), m.gold("1h", 50), m.rates()
+        if m.errors:
+            raise RuntimeError("; ".join(m.errors))
+        return f"goud {p}, {len(h1)} candles, rente: {', '.join(r)}"
+
+    check("Meldingen (ntfy)", ntfy)
+    check("BLS-key", bls)
+    check("Kalender (Forex Factory)", cal)
+    check("Marktdata en rente", mkt)
+    check("Twelve Data (optioneel)", lambda: "key ingesteld" if os.environ.get("TWELVEDATA_API_KEY")
+          else "niet ingesteld: PAXG wordt gebruikt")
+    print("\nSYSTEEMTEST")
+    for ok, name, msg, dur in results:
+        print(f"{'OK  ' if ok else 'FOUT'} {name}: {msg} ({dur:.1f}s)")
+
+
 def main(argv):
-    if not argv or argv[0] not in ("plan", "window", "run"):
+    if not argv or argv[0] not in ("plan", "window", "run", "selftest"):
         print(__doc__)
         return 1
     if argv[0] == "plan":
         cmd_plan()
+    elif argv[0] == "selftest":
+        cmd_selftest()
     elif argv[0] == "window":
         cmd_window()
     else:
