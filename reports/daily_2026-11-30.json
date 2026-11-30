@@ -2,7 +2,7 @@
  "id": "daily_2026-11-30",
  "kind": "daily",
  "moment": "daily:2026-11-30",
- "created": "2026-11-30T10:46:45Z",
+ "created": "2026-11-30T10:56:02Z",
  "cluster": null,
  "title": "Dagelijkse analyse",
  "event_time": null,
@@ -17,56 +17,55 @@
   "direction_plain": "geen duidelijke richting"
  },
  "summary": [
-  "Goud staat op $3.660,08, 0,9% lager dan vannacht.",
-  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "Goud staat op $3.661,13, 0,8% lager dan vannacht.",
+  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Er staan vandaag geen rode of oranje USD-cijfers op de agenda."
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3667.2999999999997,
+   "name": "hoogste punt gisteren",
+   "price": 3684.86992,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3662.66,
+   "name": "rond getal $3.675",
+   "price": 3675.0,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "laagste punt vandaag",
-   "price": 3648.1299999999997,
+   "name": "recente top",
+   "price": 3654.67439,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "rond getal $3.625",
-   "price": 3625.0,
+   "name": "recente bodem",
+   "price": 3650.70093,
    "note": "Volgende vloer."
   }
  ],
  "plan": {
   "bias": "neutraal",
-  "score": -0.5,
+  "score": 0.5,
   "bias_reasons": [
-   "Trend korte termijn: zijwaarts, licht omhoog.",
+   "Trend korte termijn: omhoog.",
    "Trend lange termijn: omlaag.",
-   "De dollar is sterker geworden (ongunstig voor goud).",
    "De reële rente daalt (gunstig voor goud)."
   ],
   "headline": "Geen duidelijke dagtrade: de korte en lange termijn wijzen niet dezelfde kant op.",
   "steps": [],
   "note": "Dagtrades zijn gebaseerd op trend en prijsniveaus, niet op nieuws. Ook deze regels zijn nog niet getest op historische data.",
   "risk_notes": [
-   "Je risico staat op 15% per trade. Na 4 verliezen op rij is je account €100,00 nog €52,20."
+   "Je risico is €15,00 per trade: 59% van je saldo van €25,63. Na 1 verlies op rij is er nog €10,63 over."
   ]
  },
  "reasons": [
-  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog; lange termijn (daggrafiek): omlaag.",
-  "Dichtstbijzijnde plafond: recente top · $3.662,66; vloer: laagste punt vandaag · $3.648,13."
+  "Korte termijn (uurgrafiek): omhoog; lange termijn (daggrafiek): omlaag.",
+  "Dichtstbijzijnde plafond: rond getal $3.675; vloer: recente top · $3.654,67."
  ],
  "uncertainties": [
   "De richting op de grafiek zegt weinig over hoe goud op nieuws reageert."
@@ -89,23 +88,23 @@
    "rows": [
     [
      "Prijs (XAU/USD)",
-     "$3.660,08"
+     "$3.661,13"
     ],
     [
      "Sinds vannacht",
-     "-0,94%"
+     "-0,84%"
     ],
     [
      "Afgelopen 24 uur",
-     "+0,20%"
+     "+0,18%"
     ],
     [
      "Afgelopen 5 dagen",
-     "+2,14%"
+     "+3,20%"
     ],
     [
      "Korte termijn (uurgrafiek)",
-     "zijwaarts, licht omhoog"
+     "omhoog"
     ],
     [
      "Lange termijn (daggrafiek)",
@@ -113,7 +112,7 @@
     ],
     [
      "Normale beweging per uur / dag",
-     "$13 / $86"
+     "$12 / $76"
     ]
    ]
   },
@@ -122,11 +121,11 @@
    "rows": [
     [
      "EUR/USD",
-     "1,0916"
+     "1,0918"
     ],
     [
      "EUR/USD 24 uur / 5 dagen",
-     "-0,16% / -0,29%"
+     "-0,15% / -0,27%"
     ],
     [
      "Rente 2-jaars (2026-11-27)",
@@ -142,7 +141,7 @@
     ]
    ],
    "text": [
-    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,16%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,15%; als EUR/USD daalt, wordt de dollar sterker.)",
     "De reële 10-jaarsrente is in 5 dagen gedaald. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
     "Rentecijfers zijn dagwaarden met één werkdag vertraging."
    ],
@@ -153,19 +152,19 @@
    "rows": [
     [
      "EMA 20 / 50 / 200 (H1)",
-     "$3.663,08 / $3.658,51 / $3.646,39"
+     "$3.660,81 / $3.655,36 / $3.643,79"
     ],
     [
      "EMA 20 / 50 / 200 (D1)",
-     "$3.719,54 / $3.884,20 / $4.194,69"
+     "$3.709,76 / $3.876,80 / $4.264,53"
     ],
     [
      "RSI 14 (H1)",
-     "48"
+     "51"
     ],
     [
      "ATR 14 M15 / H1 / D1",
-     "$6,87 / $13,50 / $85,55"
+     "$7,64 / $12,25 / $76,25"
     ],
     [
      "Dagrange t.o.v. ATR D1",
@@ -177,49 +176,48 @@
     ],
     [
      "High / low vandaag",
-     "$3.704,47 / $3.648,13"
+     "$3.700,96 / $3.647,29"
     ],
     [
      "High / low gisteren",
-     "$3.681,20 / $3.560,20"
+     "$3.684,87 / $3.556,04"
     ],
     [
      "High / low vorige week",
-     "$3.689,75 / $3.433,37"
+     "$3.689,08 / $3.426,48"
     ],
     [
      "Aziatische sessie",
-     "$3.704,47 / $3.648,13"
+     "$3.700,96 / $3.647,98"
     ],
     [
      "Plafond 1 (weerstand)",
-     "recente top · $3.662,66 (+$2,58, 0,2× ATR H1)"
+     "rond getal $3.675 (+$13,87, 1,1× ATR H1)"
     ],
     [
      "Plafond 2 (weerstand)",
-     "recente top · $3.667,30 (+$7,22, 0,5× ATR H1)"
+     "hoogste punt gisteren · $3.684,87 (+$23,74, 1,9× ATR H1)"
     ],
     [
      "Plafond 3 (weerstand)",
-     "rond getal $3.675 (+$14,92, 1,1× ATR H1)"
+     "hoogste punt vorige week · $3.689,08 (+$27,96, 2,3× ATR H1)"
     ],
     [
      "Vloer 1 (steun)",
-     "laagste punt vandaag · $3.648,13 (−$11,95, 0,9× ATR H1)"
+     "recente top · $3.654,67 (−$6,45, 0,5× ATR H1)"
     ],
     [
      "Vloer 2 (steun)",
-     "rond getal $3.625 (−$35,08, 2,6× ATR H1)"
+     "recente bodem · $3.650,70 (−$10,43, 0,9× ATR H1)"
     ],
     [
      "Vloer 3 (steun)",
-     "rond getal $3.600 (−$60,08, 4,5× ATR H1)"
+     "laagste punt vandaag · $3.647,29 (−$13,84, 1,1× ATR H1)"
     ]
    ],
    "text": [
     "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
-    "Bron candles: Binance PAXG/USDT + correctie $8.20.",
-    "Koers via PAXG/USDT + $8.20 (correctie afgestemd op de brokerkoers)."
+    "Bron candles: Twelve Data XAU/USD."
    ],
    "collapsed": true
   },
@@ -232,5 +230,5 @@
   }
  ],
  "missing": [],
- "price": 3660.08
+ "price": 3661.12616
 }
