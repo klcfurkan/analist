@@ -40,8 +40,14 @@ class TestBacktest(unittest.TestCase):
         self.assertIsNone([e for e in rel if e["time"].startswith("2026-11-06")][0]["actual_v"])
 
     def test_pick_weekly_takes_last_snapshot_per_week(self):
-        got = backtest.pick_weekly(["20261019120000", "20261022120000", "20261027120000"])
-        self.assertEqual(got, ["20261022120000", "20261027120000"])
+        got = backtest.pick_weekly([("20261019120000", "application/json"), ("20261022120000", "text/html"),
+                                    ("20261027120000", "application/json")])
+        self.assertEqual([w[0][0] for w in got], ["20261022120000", "20261027120000"])
+        self.assertEqual(len(got[0]), 2)
+
+    def test_decode_gzip(self):
+        import gzip
+        self.assertEqual(backtest._decode(gzip.compress(b'[{"a": 1}]')), '[{"a": 1}]')
 
     def test_strong_number_and_falling_gold(self):
         weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],

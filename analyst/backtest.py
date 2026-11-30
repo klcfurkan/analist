@@ -37,18 +37,25 @@ HORIZONS = (5, 15, 30, 60)
 # ---------------------------------------------------------------- kalender uit het archief
 
 def snapshots(start, end):
-    """Tijdstempels van gearchiveerde weekfeeds tussen start en end (datum-strings YYYYMMDD)."""
+    """Gearchiveerde weekfeeds tussen start en end (YYYYMMDD): [(tijdstempel, mimetype)]."""
     url = (f"{CDX}?url={FF}&from={start}&to={end}&output=json&filter=statuscode:200"
-           f"&fl=timestamp,digest&collapse=digest")
+           f"&fl=timestamp,mimetype,digest&collapse=digest")
     rows = http_json(url, timeout=60, retries=2)
-    return [r[0] for r in rows[1:]] if rows else []
+    return [(r[0], r[1]) for r in rows[1:]] if rows else []
+
+
+def _decode(raw):
+    if raw[:2] == b"\x1f\x8b":   # gecomprimeerd opgeslagen
+        import gzip
+        raw = gzip.decompress(raw)
+    return raw.decode("utf-8", "replace").lstrip("\ufeff \r\n\t")
 
 
 def fetch_snapshot(ts):
     raw = http(f"https://web.archive.org/web/{ts}id_/https://{FF}", timeout=60, retries=2)
-    text = raw.decode("utf-8", "replace").lstrip()
+    text = _decode(raw)
     if not text.startswith("["):
-        raise FetchError(f"archief {ts}: geen JSON")
+        raise FetchError(f"archief {ts}: geen JSON (begint met {text[:40]!r})")
     return json.loads(text)
 
 
@@ -59,12 +66,14 @@ def week_key(dt):
 
 
 def pick_weekly(stamps):
-    """Per week de laatste snapshot (die bevat de hele week met verwachtingen)."""
+    """Per week de snapshots, laatste eerst (de laatste bevat de hele week met verwachtingen)."""
     by = {}
-    for ts in stamps:
+    for item in stamps:
+        ts = item[0] if isinstance(item, (tuple, list)) else item
         dt = datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=UTC)
-        by[week_key(dt)] = ts
-    return [by[k] for k in sorted(by)]
+        by.setdefault(week_key(dt), []).append(item)
+    return [sorted(by[k], key=lambda x: x[0] if isinstance(x, (tuple, list)) else x, reverse=True)
+            for k in sorted(by)]
 
 
 def build_events(raw_weeks, cfg):
@@ -204,14 +213,21 @@ def summarize(rows, eurusd=1.09):
 def run(cfg, market, start, end, log=print):
     stamps = snapshots(start, end)
     weeks = pick_weekly(stamps)
-    log(f"{len(stamps)} archiefversies, {len(weeks)} weken")
+    log(f"{len(stamps)} archiefversies, {len(weeks)} weken; soorten: "
+        f"{sorted({m for _, m in stamps})}")
     raws = []
-    for ts in weeks:
-        try:
-            raws.append(fetch_snapshot(ts))
-        except FetchError as e:
-            log(f"  overgeslagen {ts}: {e}")
-        time.sleep(1.5)
+    for cands in weeks:
+        # JSON-versies eerst, dan de rest; per week maximaal 6 pogingen
+        cands = sorted(cands, key=lambda x: "json" not in x[1])[:6]
+        for ts, mime in cands:
+            try:
+                raws.append(fetch_snapshot(ts))
+                log(f"  week van {ts[:8]}: ok ({mime})")
+                break
+            except (FetchError, ValueError) as e:
+                log(f"  {ts} ({mime}) overgeslagen: {e}")
+            finally:
+                time.sleep(1.5)
     try:  # de huidige week levert 'previous' (= werkelijk) voor de laatste publicaties
         raws.append(cal.fetch_ff())
     except (FetchError, ValueError) as e:
