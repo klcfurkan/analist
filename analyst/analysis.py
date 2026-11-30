@@ -629,27 +629,30 @@ def event_plan(cluster, ctx, cfg):
                 (bias == "bullish") == (side == "BUY") and bias != "neutraal",
                 "nieuws", sz, cond))
 
-    # 2. na bevestiging: instappen als cijfer en koers dezelfde kant op wijzen
-    if tac.get("after_confirmation", True):
-        up1 = ctx["resistances"][0] if ctx["resistances"] else None
-        dn1 = ctx["supports"][0] if ctx["supports"] else None
-        md = ctx.get("atr_h1") or 0
-        for side, cond, lvl in (("BUY", bull, up1), ("SELL", bear, dn1)):
+    # 2. wachten op bevestiging: instappen zodra goud een duidelijke stap de goede kant op zet
+    if tac.get("after_confirmation", True) and price and a15:
+        wait_until = fmt_local(t + timedelta(minutes=3), tz, False)
+        step_in = max(2.0, 0.5 * a15)
+        for side, cond in (("BUY", bull), ("SELL", bear)):
             sgn = 1 if side == "BUY" else -1
-            entry = lvl[1] if lvl else price
-            if entry is None:
-                continue
-            stop = entry - sgn * a15
-            target, t_txt = pick_target(ctx, entry, side, md)
-            sz, money_txt = _sized(cfg, ctx, entry, stop, target, news=True)
-            steps.append(_step(
-                side, fmt_local(t + timedelta(minutes=5), tz, False), entry, stop, target,
-                f"Als {cond} én goud {'boven' if side == 'BUY' else 'onder'} {_lvl(lvl)} "
-                f"{'komt' if side == 'BUY' else 'zakt'}: {side} {rk.lots_str(sz['lots'])}. Stop {usd(stop)}, "
-                f"doel {t_txt}. Vóór {acc.get('close_before', '22:45')} sluiten. {money_txt}",
-                (bias == "bullish") == (side == "BUY") and bias != "neutraal", "bevestiging", sz, cond))
+            trigger = price + sgn * step_in
+            too_late = price + sgn * 2.5 * a15
+            stop, target = trigger - sgn * a15, trigger + sgn * 1.5 * a15
+            sz, money_txt = _sized(cfg, ctx, trigger, stop, target, news=True)
+            st = _step(
+                side, f"{hhmm}–{wait_until}", trigger, stop, target,
+                f"Als {cond}: wacht tot XAUUSD {'boven' if side == 'BUY' else 'onder'} {usd(trigger)} "
+                f"{'komt' if side == 'BUY' else 'zakt'}, dan {side} {rk.lots_str(sz['lots'])}. Staat hij al "
+                f"{'boven' if side == 'BUY' else 'onder'} {usd(too_late)}: te laat, niet meer instappen. "
+                f"Gebeurt er tot {wait_until} niets: overslaan. Stop {usd(stop)}, doel {usd(target)}. "
+                f"Uitstappen zoals bij optie A. {money_txt} (Prijzen t.o.v. de koers van nu, {usd(price)}; "
+                f"wijkt de koers om {hhmm} veel af, verschuif ze evenveel.)",
+                (bias == "bullish") == (side == "BUY") and bias != "neutraal", "wachten", sz, cond)
+            st["too_late"] = too_late
+            st["trigger"] = trigger
+            steps.append(st)
 
-    steps.sort(key=lambda x: (x["kind"] != "nieuws", not x["preferred"]))
+    steps.sort(key=lambda x: (not x["preferred"], x["side"], x["kind"] != "nieuws"))
     side = {"bullish": "BUY", "bearish": "SELL"}.get(bias)
     if not numeric and tac.get("news_entry", True):
         head = (f"Om {hhmm}: {info['plain']}. Geen cijfer om direct op in te springen; "
@@ -665,7 +668,10 @@ def event_plan(cluster, ctx, cfg):
     if numeric and between:
         note = f"Is het cijfer {between}: niet instappen. " + note
     return {"bias": bias, "score": round(score, 1), "bias_reasons": why, "headline": head,
-            "time": hhmm, "steps": steps, "note": note, "risk_notes": rk.warnings(acc)}
+            "time": hhmm, "steps": steps, "note": note, "risk_notes": rk.warnings(acc),
+            "between": (f"Valt het cijfer {between}: niets doen. Dan is er geen duidelijke verrassing en "
+                        "beweegt goud vaak alle kanten op.") if numeric and between else None,
+            "price_ref": price}
 
 
 def day_plan(ctx, cfg, todays):
