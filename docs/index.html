@@ -107,6 +107,9 @@ main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-i
 .lv b.neg{color:var(--down)} .lv b.pos{color:var(--up)}
 details.more{margin-top:8px} details.more summary{font-size:13px;font-weight:650;color:var(--gold);cursor:pointer}
 details.more p{margin-top:6px}
+.bt{padding:10px 0;border-top:1px solid var(--rule)} .bt:first-of-type{border-top:0}
+.bth{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.bth .num{white-space:nowrap;font-size:14px;flex:none} .bt.ja .bth .num{color:var(--up)} .bt.nee .bth .num{color:var(--down)}
 .riskw{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:12px;background:var(--gold-bg);color:var(--ink)}
 
 /* samenvatting */
@@ -237,6 +240,7 @@ async function getJSON(name){
 async function load(){
   const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json", tests:"tests.json"};
   await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
+  try { S.bt = await (await fetch("terugtest.json?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})).json(); } catch(e) {}
   try { S.cfg = await (await fetch((qs.get("cfg") || "https://raw.githubusercontent.com/klcfurkan/analist/main/config.json") + "?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})).json(); } catch(e) {}
   const latest = latestReport();
   if (latest) { try { await report(latest.id); } catch(e) {} }
@@ -535,9 +539,21 @@ function accountCard(){
     ${budget / a.balance > 0.05 ? `<p class="riskw">⚠️ Risico ${eur(budget)} is ${Math.round(budget / a.balance * 100)}% van je saldo. ${nLoss ? `Na ${nLoss} ${nLoss === 1 ? "verlies" : "verliezen"} op rij is er nog ${eur(a.balance - nLoss * budget)} over.` : "Eén verlies kan je hele saldo kosten."}</p>` : ""}
     <p class="xs muted" style="margin-top:8px">Aanpassen in config.json op GitHub. Het systeem gebruikt dit alleen om te rekenen; het kan niet bij je account.</p></section>`;
 }
+function btCard(){
+  const b = S.bt; if (!b) return "";
+  const icon = {ja:"✅", nee:"❌", loopt:"⏳"};
+  const r = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + "R";
+  return `<section class="card"><h2>Waarop de adviezen gebaseerd zijn</h2>
+    <p class="small muted">Terugtest ${esc(b.period_news)}. ${esc(b.rules_news)} R = winst gedeeld door je risico per trade (+1R ≈ evenveel gewonnen als geriskeerd).</p>
+    ${b.items.map(i => `<div class="bt ${esc(i.status)}"><div class="bth"><b>${icon[i.status] || ""} ${esc(i.name)}</b>${i.avg_r != null ? `<span class="num">${r(i.avg_r)} gem.</span>` : ""}</div>
+      ${i.trades ? `<div class="xs muted">${i.trades} trades (±${i.per_year}/jaar) · richting goed ${esc(i.direction)} · totaal ${r(i.total_r)} · helften ${r(i.halves[0])} / ${r(i.halves[1])}</div>` : ""}
+      <div class="small">${esc(i.note)}</div></div>`).join("")}
+    <p class="xs muted" style="margin-top:10px">Let op: ${b.caveats.map(esc).join(" ")}</p>
+    <p class="xs muted">Bijgewerkt ${esc(b.updated)}.</p></section>`;
+}
 function vInfo(){
   const st = S.status || {};
-  return accountCard() + `<section class="card"><h2>Hoe lees je het?</h2><ul class="r">
+  return btCard() + accountCard() + `<section class="card"><h2>Hoe lees je het?</h2><ul class="r">
     <li><b>BULLISH / BEARISH / NEUTRAAL</b> bovenaan: de kant die de markt nu de wind mee heeft (trend, dollar, rente). Dit is geen voorspelling van het cijfer.</li>
     <li><b>Plan</b>, in drie soorten: <b>instappen op het nieuws</b> (direct na het cijfer, na 2 minuten sluiten), <b>na bevestiging</b> (als cijfer en koers dezelfde kant op gaan) en een <b>dagtrade</b> (trend en niveaus, ook zonder nieuws). "Voorkeur" = het scenario dat met de richting meewerkt.</li>
     <li><b>Lotsize, risico en winst</b> zijn uitgerekend met jouw account en risico. Lots worden altijd naar beneden afgerond.</li>
