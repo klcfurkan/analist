@@ -1,11 +1,11 @@
 {
- "updated": "2026-11-30T20:48:26Z",
- "price": 3630.15936,
+ "updated": "2026-11-30T21:28:14Z",
+ "price": 3628.31537,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -1.679619722347625,
- "atr_h1": 15.37572517314639,
+ "change_today": -1.7295629287054415,
+ "atr_h1": 15.052191232207367,
  "atr_d1": 77.57389940386868,
  "support": [
   "rond getal $3.625",
@@ -42,13 +42,13 @@
   }
  ],
  "summary": [
-  "Goud staat op $3.630,16, 1,7% lager dan vannacht.",
+  "Goud staat op $3.628,32, 1,7% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $15 per uur."
  ],
- "eurusd_24h": -0.44769301050708865,
+ "eurusd_24h": -0.46583850931678494,
  "missing": [],
  "errors": [],
- "paxg_offset": 8.78
+ "paxg_offset": 7.55
 }
