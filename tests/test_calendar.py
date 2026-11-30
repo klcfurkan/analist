@@ -49,7 +49,7 @@ class TestCalendar(unittest.TestCase):
         sched, cls = calendar.build_schedule(cal, CFG, dt("2026-11-29T12:00:00"))
         nfp = [m for m in sched if m["cluster"] == "20261204T1330Z"]
         self.assertEqual({m["kind"]: m["at"] for m in nfp}, {
-            "warning": "2026-12-04T13:00:00Z", "post": "2026-12-04T13:35:00Z",
+            "warning": "2026-12-04T13:00:00Z", "ready": "2026-12-04T13:25:00Z", "post": "2026-12-04T13:35:00Z",
             "confirm": "2026-12-04T14:00:00Z", "eval": "2026-12-04T14:30:00Z"})
         c = next(c for c in cls if c["id"] == "20261204T1330Z")
         self.assertEqual(c["primary"]["title"], "Non-Farm Employment Change")
@@ -59,7 +59,7 @@ class TestCalendar(unittest.TestCase):
         cal = cal_from(FIX)
         sched, _ = calendar.build_schedule(cal, CFG, dt("2026-11-29T12:00:00"))
         kinds = {m["kind"] for m in sched if m["cluster"] == "20261201T1500Z"}
-        self.assertEqual(kinds, {"warning", "post", "eval"})
+        self.assertEqual(kinds, {"warning", "ready", "post", "eval"})
 
     def test_warning_minutes_setting(self):
         cfg = json.loads(json.dumps(CFG))

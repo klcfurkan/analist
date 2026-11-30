@@ -108,9 +108,9 @@ def run_moment(m, cfg, st, now):
     elif cluster is None:
         print(f"Cluster {m['cluster']} niet meer in de kalender; overgeslagen.")
         return None
-    elif kind == "warning":
+    elif kind in ("warning", "ready"):
         ctx = analysis.build_context(market, now, cfg)
-        report = analysis.warning_report(m, now, ctx, cluster, news, cfg)
+        report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("post", "confirm"):
         t = parse_iso(cluster["time"])
         acts, errs = {}, []
