@@ -5,113 +5,213 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>XAU Analist</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Analyses van economische events en hun mogelijke invloed op XAU/USD.">
+<meta name="description" content="Plan en analyse rond economisch nieuws voor XAU/USD.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="XAU Analist">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0e0f12">
+<meta name="theme-color" content="#0b0c0f">
 <style>
 :root{
-  --bg:#f7f6f2; --card:#fff; --ink:#16181d; --soft:#3d424b; --muted:#6b7280; --rule:#e4e1d8;
-  --gold:#a87a08; --gold-bg:#fbf3dd; --buy:#0f8a4f; --buy-bg:#e3f5ec; --sell:#c62a47; --sell-bg:#fbe7eb;
-  --none:#4b5563; --none-bg:#eef0f3; --red:#d92d20; --orange:#e8890c;
-  --font:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;
+  --bg:#f4f2ec; --card:#ffffff; --card2:#faf8f3; --ink:#15171c; --soft:#3b4049; --muted:#6b7280; --rule:#e5e1d6;
+  --gold:#a77a06; --gold2:#d9a514; --gold-bg:#fbf1d6;
+  --up:#0d7d47; --up-bg:#e1f4ea; --up-line:#9fd8b9;
+  --down:#c0263f; --down-bg:#fbe6ea; --down-line:#f0a9b5;
+  --flat:#5b4a1a; --flat-bg:#f7edd2; --flat-line:#e6cf8c;
+  --red:#d92d20; --orange:#e8890c;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,monospace; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--bg:#0e0f12;--card:#17191e;--ink:#f3f4f6;--soft:#d1d5db;--muted:#9ca3af;--rule:#2a2d34;
-    --gold:#e8b830;--gold-bg:#2a2410;--buy:#31d17f;--buy-bg:#0f2a1d;--sell:#ff6b85;--sell-bg:#2e1219;--none:#c3c8d0;--none-bg:#23262d;color-scheme:dark}
+  :root:not([data-theme="light"]){
+    --bg:#0b0c0f; --card:#15171c; --card2:#1b1e24; --ink:#f3f4f6; --soft:#d1d5db; --muted:#9aa1ad; --rule:#272a31;
+    --gold:#f0bf3a; --gold2:#f0bf3a; --gold-bg:#2a220c;
+    --up:#3ddc8a; --up-bg:#0e2a1d; --up-line:#1f6b44;
+    --down:#ff6f86; --down-bg:#2f121a; --down-line:#7a2a39;
+    --flat:#f0d27a; --flat-bg:#262010; --flat-line:#5e4d1b; color-scheme:dark}
 }
-:root[data-theme="dark"]{--bg:#0e0f12;--card:#17191e;--ink:#f3f4f6;--soft:#d1d5db;--muted:#9ca3af;--rule:#2a2d34;
-    --gold:#e8b830;--gold-bg:#2a2410;--buy:#31d17f;--buy-bg:#0f2a1d;--sell:#ff6b85;--sell-bg:#2e1219;--none:#c3c8d0;--none-bg:#23262d;color-scheme:dark}
-*{box-sizing:border-box}
+:root[data-theme="dark"]{
+    --bg:#0b0c0f; --card:#15171c; --card2:#1b1e24; --ink:#f3f4f6; --soft:#d1d5db; --muted:#9aa1ad; --rule:#272a31;
+    --gold:#f0bf3a; --gold2:#f0bf3a; --gold-bg:#2a220c;
+    --up:#3ddc8a; --up-bg:#0e2a1d; --up-line:#1f6b44;
+    --down:#ff6f86; --down-bg:#2f121a; --down-line:#7a2a39;
+    --flat:#f0d27a; --flat-bg:#262010; --flat-line:#5e4d1b; color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 a{color:var(--gold)}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)} .small{font-size:14px} .xs{font-size:12.5px}
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--rule);padding:env(safe-area-inset-top,0) 0 0}
-.bar{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
-.brand{font-weight:700;font-size:17px;margin-right:auto;text-decoration:none;color:var(--ink)}
-.brand span{color:var(--gold)}
-.px{text-align:right;line-height:1.15}
-.px b{font:600 18px var(--mono)} .px small{display:block;font-size:11.5px;color:var(--muted)}
-nav{max-width:720px;margin:0 auto;padding:0 12px 8px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{flex:none;text-decoration:none;color:var(--soft);font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px}
-nav a[aria-current="page"]{background:var(--gold-bg);color:var(--ink)}
-main{max-width:720px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:14px}
-.card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:16px;min-width:0}
-.k{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-h1{font-size:22px;margin:0 0 4px;line-height:1.25} h2{font-size:17px;margin:0 0 10px}
-p{margin:0}
+p{margin:0} h1,h2,h3{margin:0;line-height:1.2}
+
+/* kop */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  padding-top:env(safe-area-inset-top,0);border-bottom:1px solid var(--rule)}
+.bar{max-width:720px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:30px;height:30px;border-radius:9px;flex:none}
+.brand{font-weight:750;font-size:17px;letter-spacing:-.01em;margin-right:auto}
+.brand small{display:block;font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+.px{text-align:right;line-height:1.1}
+.px b{font:650 19px var(--mono);letter-spacing:-.02em}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:650;border-radius:999px;padding:2px 8px}
+.chip.up{background:var(--up-bg);color:var(--up)} .chip.down{background:var(--down-bg);color:var(--down)}
+.chip.flat{background:var(--card2);color:var(--muted)}
+
+main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0));display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--rule);border-radius:20px;padding:16px;min-width:0}
+.k{font-size:11.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.k .grow{margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600}
+
+/* hoofdblok */
+.hero{border-radius:24px;padding:18px;border:1px solid var(--flat-line);background:var(--flat-bg);color:var(--ink)}
+.hero.bullish{background:var(--up-bg);border-color:var(--up-line)}
+.hero.bearish{background:var(--down-bg);border-color:var(--down-line)}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.hero .when{font-size:12.5px;font-weight:650;color:var(--soft)}
+.bias{display:flex;align-items:center;gap:10px;font-weight:850;font-size:34px;letter-spacing:-.02em;line-height:1;margin:6px 0 10px}
+.bias svg{width:34px;height:34px;flex:none}
+.hero.bullish .bias{color:var(--up)} .hero.bearish .bias{color:var(--down)} .hero.neutraal .bias{color:var(--flat)}
+.hero .head{font-size:17px;font-weight:650;line-height:1.35}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.pill{font-size:12.5px;font-weight:650;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid color-mix(in srgb,var(--ink) 10%,transparent)}
+.pill b{font-weight:800}
+.why{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+.why li::before{content:"•";margin-right:8px;color:var(--muted)}
+
+/* plan */
+.steps{display:grid;gap:10px}
+.step{border-radius:16px;padding:12px 14px;border:1px solid var(--rule);background:var(--card2)}
+.step.BUY{border-left:5px solid var(--up)} .step.SELL{border-left:5px solid var(--down)}
+.step .h{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.side{font-weight:850;font-size:15px;letter-spacing:.02em}
+.step.BUY .side{color:var(--up)} .step.SELL .side{color:var(--down)}
+.tag{font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:6px;background:var(--gold-bg);color:var(--gold)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.lv div{background:var(--card);border-radius:10px;padding:6px 8px;border:1px solid var(--rule)}
+.lv span{display:block;font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.lv b{font:650 14px var(--mono)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* samenvatting */
+ul.sum{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+ul.sum li{display:flex;gap:10px;font-size:15.5px;line-height:1.45}
+ul.sum li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gold2);margin-top:9px}
+ul.sum li.advice{font-weight:650}
+
+/* event */
 .ev{display:flex;gap:12px;align-items:flex-start}
-.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
-.dot.High{background:var(--red)} .dot.Medium{background:var(--orange)} .dot.ctx{background:var(--muted)}
-.evt{font-weight:650;font-size:17px;line-height:1.3}
-.count{font:600 24px var(--mono);margin-top:8px}
-.badge{display:inline-flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.02em;border-radius:12px;padding:10px 16px;font-size:22px}
-.badge.sm{font-size:12.5px;padding:3px 8px;border-radius:7px}
-.BUY{background:var(--buy-bg);color:var(--buy)} .SELL{background:var(--sell-bg);color:var(--sell)}
-.NONE{background:var(--none-bg);color:var(--none)}
-.concl{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.meta{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
-.meta dt{color:var(--muted)} .meta dd{margin:0;font-weight:600}
-ul.r{margin:8px 0 0;padding-left:18px} ul.r li{margin:3px 0}
-.btn{display:block;text-align:center;font-weight:650;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px;margin-top:12px}
-.row{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule);font-size:14.5px}
-.row:first-of-type{border-top:0}
+.imp{flex:none;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:7px;color:#fff}
+.imp.High{background:var(--red)} .imp.Medium{background:var(--orange)}
+.evt{font-weight:700;font-size:17px;line-height:1.3}
+.cd{font:700 30px var(--mono);letter-spacing:-.03em;margin:8px 0 2px}
+.fc{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.fc div{background:var(--card2);border:1px solid var(--rule);border-radius:12px;padding:6px 10px}
+.fc span{display:block;font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}
+.fc b{font:650 15px var(--mono)}
+.tl{display:flex;margin-top:14px;position:relative}
+.tl::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:var(--rule)}
+.tl div{flex:1;text-align:center;position:relative;font-size:11.5px;color:var(--muted)}
+.tl i{display:block;width:16px;height:16px;border-radius:50%;margin:0 auto 4px;background:var(--card);border:2px solid var(--rule)}
+.tl .done i{background:var(--gold2);border-color:var(--gold2)}
+.tl .next i{border-color:var(--gold2);box-shadow:0 0 0 4px var(--gold-bg)}
+.tl .next{color:var(--ink);font-weight:650}
+.tl b{display:block;font:650 12.5px var(--mono);color:var(--ink)}
+
+/* grafiek */
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12px;padding:5px 8px;border-radius:8px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
+.tip b{font-family:var(--mono)}
+
+/* prijsladder */
+.ladder{display:flex;flex-direction:column;gap:6px}
+.rung{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--rule)}
+.rung .t{font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}
+.rung.plafond .t{color:var(--down)} .rung.vloer .t{color:var(--up)}
+.rung .n{font-size:13.5px;color:var(--soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rung .p{font:650 14.5px var(--mono)}
+.rung .d{grid-column:2/4;font-size:12.5px;color:var(--muted);margin-top:-4px}
+.rung.now{background:var(--gold-bg);border-color:var(--gold2)}
+.rung.now .t{color:var(--gold)}
+
+/* lijsten en details */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat b{display:block;font:700 24px var(--mono);letter-spacing:-.02em}
+.btn{display:block;text-align:center;font-weight:700;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:14px;padding:13px;margin-top:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:14.5px}
+.row:first-child{border-top:0}
 .row>span:first-child{color:var(--muted)} .row>span:last-child{text-align:right;font-weight:550}
-.sc{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-top:8px}
+ul.r{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+details.card summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:16px}
+details.card summary::-webkit-details-marker{display:none}
+details.card summary::after{content:"›";font-size:22px;color:var(--muted);transform:rotate(90deg);transition:transform .15s}
+details.card[open] summary::after{transform:rotate(-90deg)}
+details.card[open] summary{margin-bottom:10px}
+h2{font-size:17px;margin-bottom:10px}
+.sc{border:1px solid var(--rule);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14.5px}
 .sc b{display:block;margin-bottom:2px}
-.list a{display:block;text-decoration:none;color:inherit;padding:10px 0;border-top:1px solid var(--rule)}
-.list a:first-child{border-top:0}
-.lt{display:flex;gap:8px;align-items:center;justify-content:space-between}
-.lt b{font-weight:600;font-size:15px}
-.warn{background:var(--gold-bg);border-color:color-mix(in srgb,var(--gold) 40%,var(--rule))}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:420px){.grid2{grid-template-columns:1fr}}
-.stat b{display:block;font:600 22px var(--mono)}
-.back{font-weight:600;text-decoration:none;font-size:15px}
-.news a{display:block;padding:8px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:14.5px}
+.news a{display:block;padding:9px 0;border-top:1px solid var(--rule);text-decoration:none;color:var(--ink);font-size:14.5px}
 .news a:first-child{border-top:0}
+.list a{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;padding:11px 0;border-top:1px solid var(--rule)}
+.list a:first-child{border-top:0}
+.dotb{flex:none;width:10px;height:10px;border-radius:50%}
+.dotb.bullish{background:var(--up)} .dotb.bearish{background:var(--down)} .dotb.neutraal{background:var(--gold2)}
+.list .tt{flex:1;min-width:0}
+.list .tt b{display:block;font-size:15px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.adv{font-size:12px;font-weight:750;padding:3px 8px;border-radius:7px;white-space:nowrap}
+.adv.BUY{background:var(--up-bg);color:var(--up)} .adv.SELL{background:var(--down-bg);color:var(--down)} .adv.NONE{background:var(--card2);color:var(--muted);border:1px solid var(--rule)}
+.warn{background:var(--gold-bg);border-color:var(--gold2)}
+.back{display:inline-flex;align-items:center;gap:4px;font-weight:650;text-decoration:none;font-size:15px;padding:2px 0}
 .empty{color:var(--muted);font-size:14.5px}
+
+/* tabbalk */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);
+  border-top:1px solid var(--rule);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0))}
+nav.tabs .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:650;padding:6px 0;border-radius:12px}
+nav.tabs svg{width:24px;height:24px}
+nav.tabs a[aria-current="page"]{color:var(--gold)}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="#">XAU <span>Analist</span></a>
-    <div class="px"><b id="px" class="num">—</b><small id="pxs">live goudprijs</small></div>
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0e0f12"/><path d="M12 46 L26 32 L34 38 L52 18" fill="none" stroke="#f0bf3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="18" r="5" fill="#f0bf3a"/></svg>
+    <div class="brand">XAU Analist<small id="upd">laden…</small></div>
+    <div class="px"><b id="px" class="num">—</b><br><span id="pxc" class="chip flat">XAU/USD</span></div>
   </div>
-  <nav aria-label="Navigatie">
-    <a href="#" data-v="home">Overzicht</a>
-    <a href="#rapporten" data-v="rapporten">Rapporten</a>
-    <a href="#agenda" data-v="agenda">Agenda</a>
-    <a href="#info" data-v="info">Uitleg</a>
-  </nav>
 </header>
 <main id="app"><p class="empty">Laden…</p></main>
+<nav class="tabs" aria-label="Navigatie"><div class="in">
+  <a href="#" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Vandaag</a>
+  <a href="#rapporten" data-v="rapporten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Rapporten</a>
+  <a href="#agenda" data-v="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+  <a href="#info" data-v="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Uitleg</a>
+</div></nav>
 
 <script>
 "use strict";
-// Data komt van de data-branch van deze repository (bijgewerkt door GitHub Actions).
 const qs = new URLSearchParams(location.search);
 const DATA = qs.get("data") || "https://raw.githubusercontent.com/klcfurkan/analist/data/";
 const TZ = "Europe/Amsterdam";
-const S = {cal:null, sched:null, idx:null, done:null, market:null, status:null, news:null, reports:{}};
+const S = {cal:null, sched:null, idx:null, done:null, market:null, status:null, reports:{}, spot:null, candles:null};
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const fmtT = (iso, opt) => new Intl.DateTimeFormat("nl-NL", Object.assign({timeZone:TZ}, opt)).format(new Date(iso));
 const when = iso => fmtT(iso, {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
 const hm = iso => fmtT(iso, {hour:"2-digit", minute:"2-digit"});
-const usd = v => v == null ? "—" : "$" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:2, maximumFractionDigits:2});
-const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", post:"Na publicatie (T+5)", confirm:"Bevestiging", eval:"Evaluatie"};
-const IMPACT = {High:"Rood · hoge impact", Medium:"Oranje · middelhoge impact"};
-const cls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
+const usd = (v, d=2) => v == null ? "—" : "$" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:d, maximumFractionDigits:d});
+const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", post:"Na de cijfers (T+5)", confirm:"Bevestiging", eval:"Evaluatie"};
+const LABEL = {BUY:"Kopen overwegen", SELL:"Verkopen overwegen", "NO TRADE":"Niet handelen"};
+const advCls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
+const BIAS = {bullish:"BULLISH", bearish:"BEARISH", neutraal:"NEUTRAAL"};
+const ARROW = {
+  bullish:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg>`,
+  bearish:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l6 6 4-4 6 8"/><path d="M14 17h6v-6"/></svg>`,
+  neutraal:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h16"/><path d="M16 8l4 4-4 4"/></svg>`};
 
 async function getJSON(name){
   const bust = Math.floor(Date.now() / 60000);
@@ -120,163 +220,227 @@ async function getJSON(name){
   return r.json();
 }
 async function load(){
-  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json",
-                 market:"market.json", status:"status.json", news:"news.json"};
+  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json"};
   await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
+  const latest = latestReport();
+  if (latest) { try { await report(latest.id); } catch(e) {} }
+  document.getElementById("upd").textContent = S.status && S.status.planner ? "bijgewerkt " + hm(S.status.planner) : "nog geen data";
   render();
 }
 async function report(id){
   if (!S.reports[id]) S.reports[id] = await getJSON("reports/" + id + ".json");
   return S.reports[id];
 }
+function latestReport(){ return ((S.idx && S.idx.reports) || [])[0]; }
 
-// ---------- live prijs (zelfde bron als de goudprijswebsite) ----------
+// ---------- live prijs en grafiekdata (zelfde bronnen als de goudprijswebsite) ----------
 async function price(){
   try {
-    const r = await fetch("https://api.gold-api.com/price/XAU", {cache:"no-store"});
-    const d = await r.json();
+    const d = await (await fetch("https://api.gold-api.com/price/XAU", {cache:"no-store"})).json();
+    S.spot = d.price;
     document.getElementById("px").textContent = usd(d.price);
-    document.getElementById("pxs").textContent = "XAU/USD · " + hm(d.updatedAt || new Date().toISOString());
-  } catch(e) { document.getElementById("pxs").textContent = "prijs niet beschikbaar"; }
+    const c = S.market && S.market.change_today;
+    const el = document.getElementById("pxc");
+    if (c != null) { el.className = "chip " + (c > 0.02 ? "up" : c < -0.02 ? "down" : "flat"); el.textContent = (c > 0 ? "▲ +" : c < 0 ? "▼ " : "") + c.toFixed(2).replace(".", ",") + "% vandaag"; }
+  } catch(e) {}
+}
+async function candles(){
+  try {
+    const rows = await (await fetch("https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=48", {cache:"no-store"})).json();
+    const last = +rows[rows.length - 1][4];
+    const k = S.spot ? S.spot / last : 1;   // geschaald naar de spotprijs
+    S.candles = rows.map(r => ({t: r[0], c: +r[4] * k}));
+    const el = document.getElementById("chart"); if (el) el.innerHTML = chartSVG();
+    bindChart();
+  } catch(e) { const el = document.getElementById("chart"); if (el) el.innerHTML = `<p class="empty">Grafiek niet beschikbaar.</p>`; }
 }
 
-// ---------- helpers ----------
+// ---------- hulpjes ----------
 function clusters(){
-  const rel = (S.cal && S.cal.relevant) || [];
-  const by = {};
+  const rel = (S.cal && S.cal.relevant) || []; const by = {};
   rel.forEach(e => (by[e.time] = by[e.time] || []).push(e));
   return Object.keys(by).sort().map(t => {
-    const evs = by[t].sort((a,b) => (a.impact !== "High") - (b.impact !== "High") || b.rank - a.rank);
-    return {time:t, events:evs, impact: evs.some(e => e.impact === "High") ? "High" : "Medium"};
+    const evs = by[t].sort((a,b) => (a.impact !== "High") - (b.impact !== "High") || (a.forecast_v == null) - (b.forecast_v == null) || b.rank - a.rank);
+    return {time:t, id:new Date(t).toISOString().replace(/[-:]/g, "").slice(0, 13) + "Z", events:evs,
+            impact: evs.some(e => e.impact === "High") ? "High" : "Medium"};
   });
 }
-function nextCluster(){
-  const now = Date.now();
-  return clusters().find(c => new Date(c.time).getTime() > now - 30 * 60000);
-}
-function nextMoment(){
-  const done = S.done || {}; const now = Date.now();
-  const ms = ((S.sched && S.sched.moments) || []).filter(m => !done[m.id] && m.kind !== "eval" && new Date(m.at).getTime() > now - 60000);
-  return ms[0];
-}
+const nextCluster = () => clusters().find(c => new Date(c.time).getTime() > Date.now() - 45 * 60000);
 function countdown(iso){
   const d = new Date(iso).getTime() - Date.now();
-  if (d <= 0) return d > -30 * 60000 ? "net gepubliceerd" : "voorbij";
+  if (d <= 0) return d > -45 * 60000 ? "Nu bezig" : "Voorbij";
   const m = Math.floor(d / 60000), h = Math.floor(m / 60), dd = Math.floor(h / 24);
-  if (dd >= 1) return `over ${dd} d ${h % 24} u`;
-  if (h >= 1) return `over ${h} u ${m % 60} min`;
-  return `over ${m} min`;
+  if (dd >= 1) return `nog ${dd}d ${h % 24}u`;
+  if (h >= 1) return `nog ${h}u ${String(m % 60).padStart(2, "0")}m`;
+  return `nog ${m} min`;
 }
 function weekSignals(){
-  const now = new Date(); const day = (now.getDay() + 6) % 7;
-  const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - day);
-  const rs = ((S.idx && S.idx.reports) || []).filter(r => r.signal && new Date(r.created) >= monday);
-  return rs;
+  const now = new Date(); const monday = new Date(now); monday.setHours(0,0,0,0); monday.setDate(now.getDate() - ((now.getDay() + 6) % 7));
+  return ((S.idx && S.idx.reports) || []).filter(r => r.signal && new Date(r.created) >= monday);
+}
+const nextMoment = () => { const done = S.done || {}; return ((S.sched && S.sched.moments) || []).find(m => !done[m.id] && m.kind !== "eval" && new Date(m.at).getTime() > Date.now() - 60000); };
+
+// ---------- bouwstenen ----------
+function hero(r, compact){
+  const c = r.conclusion, p = r.plan || {bias:"neutraal", headline:c.headline, bias_reasons:[]};
+  const b = p.bias || "neutraal";
+  return `<section class="hero ${esc(b)}">
+    <div class="top"><span class="when">${esc(KIND[r.kind] || r.kind)} · ${esc(when(r.created))}</span>
+      <span class="adv ${advCls(c.action)}">${esc(c.label || LABEL[c.action])}</span></div>
+    <div class="bias">${ARROW[b] || ""}${esc(BIAS[b] || b)}</div>
+    <p class="head">${esc(p.headline || c.headline)}</p>
+    <div class="pills"><span class="pill">Advies nu: <b>${esc(c.action)}</b></span>
+      <span class="pill">Zekerheid: <b>${esc(c.probability)}</b></span>
+      ${r.title && r.kind !== "daily" ? `<span class="pill">${esc(r.title.split(" + ")[0])}</span>` : ""}</div>
+    ${!compact && (p.bias_reasons || []).length ? `<ul class="why">${p.bias_reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+  </section>`;
+}
+function planSteps(r){
+  const p = r.plan; if (!p || !(p.steps || []).length) return "";
+  return `<section class="card"><p class="k">Plan${p.time ? " voor " + esc(p.time) : ""}</p><div class="steps">${p.steps.map(s => `
+    <div class="step ${esc(s.side)}"><div class="h"><span class="side">${s.side === "BUY" ? "▲ BUY" : "▼ SELL"}${s.when === "nu" ? " · nu" : " · scalp"}</span>${s.preferred ? `<span class="tag">voorkeur</span>` : ""}</div>
+      <p class="small">${esc(s.text)}</p>
+      <div class="lv"><div><span>Instap</span><b>${usd(s.entry, 0)}</b></div><div><span>Doel</span><b>${usd(s.target, 0)}</b></div>
+      <div><span>Stop</span><b>${s.stop != null ? usd(s.stop, 0) : "zie tekst"}</b></div></div>
+      ${s.rr != null ? `<p class="xs muted" style="margin-top:6px">Risico : winst = 1 : ${s.rr.toFixed(1).replace(".", ",")}${s.rr < 1 ? " — winst kleiner dan risico" : ""}</p>` : ""}
+    </div>`).join("")}</div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</section>`;
+}
+function summary(r){
+  const xs = r.summary || []; if (!xs.length) return "";
+  return `<section class="card"><p class="k">In het kort</p><ul class="sum">${xs.map(x => `<li class="${/^Advies/.test(x) ? "advice" : ""}">${esc(x)}</li>`).join("")}</ul></section>`;
+}
+function ladder(watch, price){
+  if (!watch || !watch.length) return "";
+  const rows = watch.map(w => ({...w}));
+  if (price) rows.push({type:"nu", name:"huidige prijs", price});
+  rows.sort((a, b) => b.price - a.price);
+  return `<section class="card"><p class="k">Belangrijke prijzen</p><div class="ladder">${rows.map(w => {
+    const d = price && w.type !== "nu" ? (w.price > price ? "+" : "−") + usd(Math.abs(w.price - price), 0) : "";
+    return `<div class="rung ${esc(w.type)}"><span class="t">${w.type === "nu" ? "Nu" : esc(w.type)}</span><span class="n">${esc(w.name)}</span>
+      <span class="p">${usd(w.price)}</span>${w.note && w.type !== "nu" ? `<span class="d">${d ? d + " · " : ""}${esc(w.note)}</span>` : ""}</div>`; }).join("")}</div></section>`;
+}
+function chartCard(){
+  return `<section class="card"><p class="k">Goudprijs · laatste 48 uur <span class="grow xs muted">uurkoersen</span></p><div class="chart" id="chart"><p class="empty">Grafiek laden…</p></div></section>`;
+}
+function chartSVG(){
+  const cs = S.candles; if (!cs || cs.length < 2) return "";
+  const W = 340, H = 190, L = 6, R = 64, T = 10, B = 22;
+  const levels = ((S.market && S.market.watch) || []).filter(w => w.type !== "nu");
+  const vals = cs.map(c => c.c);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  levels.forEach(w => { if (w.price > lo - (hi - lo) * 0.4 && w.price < hi + (hi - lo) * 0.4) { lo = Math.min(lo, w.price); hi = Math.max(hi, w.price); } });
+  const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
+  const x = i => L + (W - L - R) * i / (cs.length - 1), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo));
+  const pts = cs.map((c, i) => `${x(i).toFixed(1)},${y(c.c).toFixed(1)}`).join(" ");
+  const area = `M${x(0)},${H - B} L${pts.replace(/ /g, " L")} L${x(cs.length - 1)},${H - B} Z`;
+  let g = "";
+  levels.filter(w => w.price >= lo && w.price <= hi).forEach(w => {
+    const yy = y(w.price), col = w.type === "plafond" ? "var(--down)" : "var(--up)";
+    g += `<line x1="${L}" x2="${W - R + 2}" y1="${yy}" y2="${yy}" stroke="${col}" stroke-width="1" stroke-dasharray="3 4" opacity=".8"/>
+          <text x="${W - R + 6}" y="${yy + 4}" font-size="10.5" fill="var(--soft)" font-family="var(--mono)">${Math.round(w.price)}</text>`;
+  });
+  const day = cs.findIndex(c => fmtT(new Date(c.t).toISOString(), {hour:"2-digit"}) === "00");
+  const ticks = [0, Math.floor(cs.length / 2), cs.length - 1].map(i => `<text x="${x(i)}" y="${H - 6}" font-size="10.5" fill="var(--muted)" text-anchor="${i === 0 ? "start" : i === cs.length - 1 ? "end" : "middle"}">${esc(fmtT(new Date(cs[i].t).toISOString(), {weekday:"short", hour:"2-digit", minute:"2-digit"}))}</text>`).join("");
+  const last = cs[cs.length - 1];
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Goudprijs laatste 48 uur, van ${usd(cs[0].c, 0)} naar ${usd(last.c, 0)}">
+    <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gold2)" stop-opacity=".28"/><stop offset="1" stop-color="var(--gold2)" stop-opacity="0"/></linearGradient></defs>
+    ${day > 0 ? `<line x1="${x(day)}" x2="${x(day)}" y1="${T}" y2="${H - B}" stroke="var(--rule)" stroke-width="1"/>` : ""}
+    <path d="${area}" fill="url(#ga)"/>
+    <polyline points="${pts}" fill="none" stroke="var(--gold2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    ${g}
+    <circle cx="${x(cs.length - 1)}" cy="${y(last.c)}" r="4.5" fill="var(--gold2)" stroke="var(--card)" stroke-width="2"/>
+    <text x="${W - R + 6}" y="${y(last.c) + 4}" font-size="11" font-weight="700" fill="var(--ink)" font-family="var(--mono)">${Math.round(last.c)}</text>
+    ${ticks}
+    <g id="cross" opacity="0"><line id="cx" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-width="1"/><circle id="cdot" r="4.5" fill="var(--gold2)" stroke="var(--card)" stroke-width="2"/></g>
+    <rect id="hit" x="${L}" y="0" width="${W - L - R}" height="${H}" fill="transparent"/>
+  </svg><div class="tip" id="tip"></div>`;
+}
+function bindChart(){
+  const svg = document.querySelector("#chart svg"); if (!svg) return;
+  const cs = S.candles, W = 340, L = 6, R = 64, T = 10, B = 22, H = 190;
+  const vals = svg.querySelector("polyline").getAttribute("points").split(" ").map(p => p.split(",").map(Number));
+  const tip = document.getElementById("tip"), cross = svg.getElementById("cross");
+  const move = ev => {
+    const r = svg.getBoundingClientRect(); const px = (ev.clientX - r.left) / r.width * W;
+    const i = Math.max(0, Math.min(cs.length - 1, Math.round((px - L) / (W - L - R) * (cs.length - 1))));
+    const [xx, yy] = vals[i];
+    svg.getElementById("cx").setAttribute("x1", xx); svg.getElementById("cx").setAttribute("x2", xx);
+    svg.getElementById("cdot").setAttribute("cx", xx); svg.getElementById("cdot").setAttribute("cy", yy);
+    cross.setAttribute("opacity", 1);
+    tip.innerHTML = `${esc(fmtT(new Date(cs[i].t).toISOString(), {weekday:"short", hour:"2-digit", minute:"2-digit"}))} · <b>${usd(cs[i].c)}</b>`;
+    tip.style.left = (xx / W * r.width) + "px"; tip.style.top = (yy / H * r.height) + "px"; tip.style.opacity = 1;
+  };
+  const out = () => { cross.setAttribute("opacity", 0); tip.style.opacity = 0; };
+  svg.addEventListener("pointermove", move); svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", out);
 }
 
-// ---------- weergaven ----------
+function eventCard(){
+  const c = nextCluster();
+  if (!c) return `<section class="card"><p class="k">Volgend nieuws</p><p class="empty">Geen rode of oranje USD-events meer deze week.</p></section>`;
+  const p = c.events[0];
+  const done = S.done || {};
+  const ms = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id && m.kind !== "eval");
+  const label = {warning:"Vooraf", post:"Cijfers", confirm:"Bevestiging"};
+  const items = ms.map(m => ({at:m.at, name:label[m.kind], done:!!done[m.id]}));
+  items.splice(items.findIndex(i => i.name === "Cijfers") >= 0 ? items.findIndex(i => i.name === "Cijfers") : items.length, 0, {at:c.time, name:"Nieuws", done:Date.now() > new Date(c.time).getTime()});
+  items.forEach(i => { if (i.name === "Cijfers") i.name = "T+5"; });
+  const nextI = items.findIndex(i => !i.done);
+  return `<section class="card"><p class="k">Volgend nieuws <span class="imp ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span></p>
+    <div class="evt">${c.events.map(e => esc(e.title)).join("<br>")}</div>
+    <p class="small muted">${esc(when(c.time))} (Nederlandse tijd)</p>
+    <div class="cd" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</div>
+    <div class="fc"><div><span>Verwacht</span><b>${esc(p.forecast || "n.b.")}</b></div><div><span>Vorige</span><b>${esc(p.previous || "n.b.")}</b></div></div>
+    <div class="tl">${items.map((i, k) => `<div class="${i.done ? "done" : k === nextI ? "next" : ""}"><i></i>${esc(i.name)}<b>${esc(hm(i.at))}</b></div>`).join("")}</div>
+  </section>`;
+}
+
+// ---------- schermen ----------
 function vHome(){
-  const c = nextCluster(), latest = ((S.idx && S.idx.reports) || [])[0], nm = nextMoment();
-  let h = "";
-  // status
-  const st = S.status || {};
-  const issues = [];
+  const st = S.status || {}, issues = [];
   if (!S.cal) issues.push("Nog geen kalenderdata. Draait de planner al?");
-  if (st.calendar_error) issues.push("Kalender: " + st.calendar_error + " (laatste goede versie wordt gebruikt).");
+  if (st.calendar_error) issues.push("Kalender: " + st.calendar_error + " (laatste goede versie in gebruik).");
   if (st.planner && Date.now() - new Date(st.planner).getTime() > 75 * 60000) issues.push("De planner heeft al ruim een uur niet gedraaid (laatst " + when(st.planner) + ").");
-  if (issues.length) h += `<div class="card warn small">${issues.map(esc).join("<br>")}</div>`;
-
-  // volgend event
-  if (c) {
-    const p = c.events[0];
-    h += `<section class="card"><p class="k">Volgend event</p>
-      <div class="ev"><span class="dot ${c.impact}" aria-hidden="true"></span><div>
-      <div class="evt">${c.events.map(e => esc(e.title)).join("<br>")}</div>
-      <div class="small muted">${esc(when(c.time))} · ${esc(IMPACT[c.impact])}</div>
-      <div class="small">Verwachting <b>${esc(p.forecast || "n.b.")}</b> · vorige <b>${esc(p.previous || "n.b.")}</b></div>
-      <div class="count" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</div></div></div></section>`;
-  } else {
-    h += `<section class="card"><p class="k">Volgend event</p><p class="empty">Geen rode of oranje USD-events meer deze week.</p></section>`;
-  }
-
-  // huidige analyse
-  if (latest) {
-    h += `<section class="card"><p class="k">Huidige analyse · ${esc(KIND[latest.kind] || latest.kind)}</p>
-      <div class="concl"><span class="badge ${cls(latest.action)}">${esc(latest.action)}</span>
-      <dl class="meta"><dt>Richting</dt><dd>${esc(latest.direction)}</dd><dt>Kans</dt><dd>${esc(latest.probability)}</dd>
-      <dt>Gemaakt</dt><dd>${esc(when(latest.created))}</dd></dl></div>
-      <p><b>${esc(latest.title)}</b></p><p class="small">${esc(latest.headline)}</p>
-      <div id="top-reasons"></div>
-      <a class="btn" href="#rapport/${esc(latest.id)}">Volledig rapport</a></section>`;
-    report(latest.id).then(r => {
-      const el = document.getElementById("top-reasons");
-      if (el) el.innerHTML = `<ul class="r small">${(r.reasons || []).slice(0,3).map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-    }).catch(() => {});
-  } else {
-    h += `<section class="card"><p class="k">Huidige analyse</p><p class="empty">Nog geen analyses. De eerste verschijnt bij de dagelijkse analyse van 08:00 of rond het volgende event.</p></section>`;
-  }
-
-  // volgende analyse + week
-  const ws = weekSignals();
-  h += `<div class="grid2">
-    <section class="card stat"><p class="k">Volgende analyse</p>
-      ${nm ? `<b>${esc(hm(nm.at))}</b><span class="small muted">${esc(KIND[nm.kind])} · ${esc(fmtT(nm.at,{weekday:"short", day:"numeric", month:"short"}))}</span>` : `<span class="empty">Niets gepland</span>`}</section>
-    <section class="card stat"><p class="k">Signalen deze week</p>
-      <b>${ws.length}</b><span class="small muted">${ws.filter(r => r.action==="BUY").length} BUY · ${ws.filter(r => r.action==="SELL").length} SELL · geen quotum</span></section>
-  </div>`;
-
-  // marktbeeld
-  const mk = S.market;
-  if (mk) {
-    h += `<section class="card"><p class="k">Marktbeeld · ${esc(hm(mk.updated))}</p>
-      <div class="row"><span>Trend H1 / D1</span><span>${esc(mk.trend_h1)} / ${esc(mk.trend_d1)}</span></div>
-      <div class="row"><span>Vandaag</span><span class="num">${mk.change_today == null ? "—" : (mk.change_today >= 0 ? "+" : "") + mk.change_today.toFixed(2).replace(".", ",") + "%"}</span></div>
-      <div class="row"><span>Weerstand</span><span>${mk.resistance ? esc(mk.resistance[0]) + " · " + usd(mk.resistance[1]) : "—"}</span></div>
-      <div class="row"><span>Steun</span><span>${mk.support ? esc(mk.support[0]) + " · " + usd(mk.support[1]) : "—"}</span></div>
-      <div class="row"><span>ATR H1 / D1</span><span class="num">${usd(mk.atr_h1)} / ${usd(mk.atr_d1)}</span></div></section>`;
-  }
+  let h = issues.length ? `<div class="card warn small">${issues.map(esc).join("<br>")}</div>` : "";
+  const latest = latestReport(), r = latest && S.reports[latest.id];
+  if (r) h += hero(r) + planSteps(r) + summary(r) + `<a class="btn" href="#rapport/${esc(r.id)}">Volledige analyse</a>`;
+  else h += `<section class="hero neutraal"><div class="bias">${ARROW.neutraal}WACHTEN</div><p class="head">Nog geen analyse. De eerste komt om 08:00 of rond het volgende nieuws.</p></section>`;
+  h += eventCard() + chartCard() + ladder(S.market && S.market.watch, S.spot || (S.market && S.market.price));
+  const nm = nextMoment(), ws = weekSignals();
+  h += `<div class="stats"><section class="card stat"><p class="k">Volgende analyse</p>${nm ? `<b>${esc(hm(nm.at))}</b><span class="small muted">${esc(KIND[nm.kind])} · ${esc(fmtT(nm.at, {weekday:"short", day:"numeric"}))}</span>` : `<span class="empty">Niets gepland</span>`}</section>
+    <section class="card stat"><p class="k">Kansen deze week</p><b>${ws.length}</b><span class="small muted">${ws.filter(x => x.action === "BUY").length} BUY · ${ws.filter(x => x.action === "SELL").length} SELL · geen quotum</span></section></div>`;
   return h;
 }
 
-function renderSection(s){
-  let h = `<section class="card"><h2>${esc(s.title)}</h2>`;
-  (s.rows || []).forEach(r => h += `<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`);
-  (s.cards || []).forEach(c => h += `<div class="sc"><b>${esc(c.title)}</b><span class="small">${esc(c.text)}</span></div>`);
-  if (s.links) h += `<div class="news">${s.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}<br><span class="xs muted">${esc(l.s)} · ${esc(when(new Date(l.ts*1000).toISOString()))}</span></a>`).join("")}</div>`;
-  (s.text || []).forEach(t => h += `<p class="small muted" style="margin-top:8px">${esc(t)}</p>`);
-  return h + `</section>`;
+function section(s){
+  const body = (s.rows || []).map(r => `<div class="row"><span>${esc(r[0])}</span><span>${esc(r[1])}</span></div>`).join("")
+    + (s.cards || []).map(c => `<div class="sc"><b>${esc(c.title)}</b>${esc(c.text)}</div>`).join("")
+    + (s.links ? `<div class="news">${s.links.map(l => `<a href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}<br><span class="xs muted">${esc(l.s)} · ${esc(when(new Date(l.ts * 1000).toISOString()))}</span></a>`).join("")}</div>` : "")
+    + (s.text || []).map(t => `<p class="small muted" style="margin-top:8px">${esc(t)}</p>`).join("");
+  return s.collapsed ? `<details class="card"><summary>${esc(s.title)}</summary>${body}</details>`
+                     : `<section class="card"><h2>${esc(s.title)}</h2>${body}</section>`;
 }
 
 async function vReport(id){
-  let r;
-  try { r = await report(id); } catch(e) { return `<a class="back" href="#">‹ Overzicht</a><p class="empty">Rapport niet gevonden.</p>`; }
-  const c = r.conclusion;
+  let r; try { r = await report(id); } catch(e) { return `<a class="back" href="#rapporten">‹ Rapporten</a><p class="empty">Rapport niet gevonden.</p>`; }
   const li = xs => (xs || []).map(x => `<li>${esc(x)}</li>`).join("");
-  let h = `<a class="back" href="#rapporten">‹ Rapporten</a>
-    <section class="card"><p class="k">${esc(KIND[r.kind] || r.kind)} · ${esc(when(r.created))}</p>
-    <h1>${esc(r.title)}</h1>
-    ${r.event_time ? `<p class="small muted">${esc(when(r.event_time))}${r.impact ? " · " + esc(IMPACT[r.impact]) : ""}</p>` : ""}
-    <div class="concl" style="margin-top:12px"><span class="badge ${cls(c.action)}">${esc(c.action)}</span>
-      <dl class="meta"><dt>Richting</dt><dd>${esc(c.direction)}</dd><dt>Kans</dt><dd>${esc(c.probability)}</dd></dl></div>
-    <p><b>${esc(c.headline)}</b></p>
-    <p class="small" style="margin-top:6px">${esc(c.opportunity)}</p></section>
-    <section class="card"><h2>Waarom</h2><ul class="r">${li(r.reasons)}</ul></section>
-    <section class="card"><h2>Onzekerheden</h2><ul class="r">${li(r.uncertainties)}</ul></section>
-    <section class="card"><h2>Conclusie verandert als</h2><ul class="r">${li(r.changes_if)}</ul></section>`;
-  (r.sections || []).forEach(s => h += renderSection(s));
-  if ((r.missing || []).length) h += `<section class="card warn"><h2>Ontbrekende of onvolledige data</h2><ul class="r small">${li(r.missing)}</ul></section>`;
-  h += `<p class="xs muted">Dit is een analyse, geen advies op maat. Het systeem plaatst nooit zelf trades; jij beslist.</p>`;
-  return h;
+  let h = `<a class="back" href="#rapporten">‹ Rapporten</a>` + hero(r) + planSteps(r) + summary(r) + ladder(r.watch, r.price);
+  h += `<section class="card"><h2>Waarom dit advies</h2><ul class="r">${li(r.reasons)}</ul></section>`;
+  h += `<section class="card"><h2>Waar je op moet letten</h2><ul class="r">${li(r.uncertainties)}</ul></section>`;
+  h += `<section class="card"><h2>Wanneer verandert het advies?</h2><ul class="r">${li(r.changes_if)}</ul></section>`;
+  (r.sections || []).forEach(s => h += section(s));
+  if ((r.missing || []).length) h += `<details class="card warn"><summary>Ontbrekende data (${r.missing.length})</summary><ul class="r small">${li(r.missing)}</ul></details>`;
+  return h + `<p class="xs muted">Analyse, geen advies op maat. Het systeem plaatst nooit zelf trades; jij beslist.</p>`;
 }
 
 function vReports(){
-  const rs = ((S.idx && S.idx.reports) || []);
+  const rs = (S.idx && S.idx.reports) || [];
   if (!rs.length) return `<section class="card"><p class="empty">Nog geen rapporten.</p></section>`;
   const days = {};
   rs.forEach(r => { const d = fmtT(r.created, {weekday:"long", day:"numeric", month:"long"}); (days[d] = days[d] || []).push(r); });
-  return Object.entries(days).map(([d, xs]) => `<section class="card"><p class="k">${esc(d)}</p><div class="list">${xs.map(r => `
-    <a href="#rapport/${esc(r.id)}"><div class="lt"><b>${esc(r.title)}</b><span class="badge sm ${cls(r.action)}">${esc(r.action)}</span></div>
-    <div class="xs muted">${esc(hm(r.created))} · ${esc(KIND[r.kind] || r.kind)}${r.signal && r.signal.outcome ? " · na 60 min " + (r.signal.outcome.correct ? "in de goede richting" : "tegen de richting in") : ""}</div></a>`).join("")}</div></section>`).join("");
+  return Object.entries(days).map(([d, xs]) => `<section class="card"><p class="k">${esc(d)}</p><div class="list">${xs.map(r => {
+    const rep = S.reports[r.id]; const b = (rep && rep.plan && rep.plan.bias) || (r.direction_plain === "omhoog" ? "bullish" : r.direction_plain === "omlaag" ? "bearish" : "neutraal");
+    return `<a href="#rapport/${esc(r.id)}"><span class="dotb ${b}"></span><span class="tt"><b>${esc(r.title)}</b><span class="xs muted">${esc(hm(r.created))} · ${esc(KIND[r.kind] || r.kind)}${r.signal && r.signal.outcome ? " · na 60 min " + (r.signal.outcome.correct ? "goede kant op" : "verkeerde kant op") : ""}</span></span><span class="adv ${advCls(r.action)}">${esc(r.label || LABEL[r.action])}</span></a>`; }).join("")}</div></section>`).join("");
 }
 
 function vAgenda(){
@@ -284,44 +448,38 @@ function vAgenda(){
   const cl = clusters().filter(c => new Date(c.time).getTime() > now);
   const ctx = ((S.cal && S.cal.context) || []).filter(e => new Date(e.time).getTime() > now);
   const sched = (S.sched && S.sched.moments) || [];
-  let h = `<section class="card"><p class="k">Rode en oranje USD-events</p><div class="list">`;
+  const K = {warning:"Vooraf", post:"T+5", confirm:"Bevestiging"};
+  let h = `<section class="card"><p class="k">Rode en oranje USD-events</p>`;
   h += cl.length ? cl.map(c => {
-    const cid = new Date(c.time).toISOString().replace(/[-:]/g, "").slice(0, 13) + "Z";
-    const plan = sched.filter(m => m.cluster === cid && m.kind !== "eval").map(m => `${KIND[m.kind]} ${hm(m.at)}`).join(" · ");
-    return `<div style="padding:10px 0;border-top:1px solid var(--rule)"><div class="ev"><span class="dot ${c.impact}"></span><div>
-      <b>${esc(when(c.time))}</b><br>${c.events.map(e => `${esc(e.title)} <span class="xs muted">(verw. ${esc(e.forecast || "n.b.")} · vorig ${esc(e.previous || "n.b.")})</span>`).join("<br>")}
+    const plan = sched.filter(m => m.cluster === c.id && m.kind !== "eval").map(m => `${K[m.kind]} ${hm(m.at)}`).join(" · ");
+    return `<div style="padding:12px 0;border-top:1px solid var(--rule)"><div class="ev"><span class="imp ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span><div>
+      <b>${esc(when(c.time))}</b>${c.events.map(e => `<div class="small">${esc(e.title)} <span class="xs muted">· verw. ${esc(e.forecast || "n.b.")} · vorig ${esc(e.previous || "n.b.")}</span></div>`).join("")}
       ${plan ? `<div class="xs muted" style="margin-top:4px">Analyses: ${esc(plan)}</div>` : ""}</div></div></div>`;
   }).join("") : `<p class="empty">Geen events meer deze week.</p>`;
-  h += `</div></section>`;
-  if (ctx.length) h += `<section class="card"><p class="k">Context (geen eigen analyse)</p>${ctx.map(e => `<div class="row"><span>${esc(when(e.time))} · ${esc(e.country)}</span><span>${esc(e.title)}</span></div>`).join("")}</section>`;
+  h += `</section>`;
+  if (ctx.length) h += `<details class="card"><summary>Context (geen eigen analyse)</summary>${ctx.map(e => `<div class="row"><span>${esc(when(e.time))} · ${esc(e.country)}</span><span>${esc(e.title)}</span></div>`).join("")}</details>`;
   if (S.cal && S.cal.fetched) h += `<p class="xs muted">Bron: ${esc(S.cal.source)} · bijgewerkt ${esc(when(S.cal.fetched))}</p>`;
   return h;
 }
 
 function vInfo(){
   const st = S.status || {};
-  return `<section class="card"><h2>Wat doet de analist?</h2>
-    <ul class="r small">
-    <li>Volgt de rode en oranje USD-events van Forex Factory en relevant goud- en Fed-nieuws.</li>
-    <li>Elke werkdag om 08:00 een dagelijkse analyse.</li>
-    <li>Vóór elk event een voorbeschouwing met verwachting, vorige waarde en scenario's (standaard 30 minuten vooraf, instelbaar).</li>
-    <li>5 minuten na de publicatie: werkelijk cijfer tegenover de verwachting en de eerste reactie van goud.</li>
-    <li>Bij rode events een bevestiging na 30 minuten (FOMC: 45 minuten).</li>
-    </ul></section>
-    <section class="card"><h2>Hoe komt een conclusie tot stand?</h2>
-    <ul class="r small">
-    <li><b>Vóór de publicatie altijd NO TRADE</b>: de richting hangt af van het cijfer.</li>
-    <li><b>BUY of SELL</b> alleen als het cijfer duidelijk afwijkt, goud de verwachte kant op beweegt, de beweging niet al te ver is doorgeschoten of teruggedraaid, en er geen belangrijk niveau vlak voor de prijs ligt.</li>
-    <li>Er is <b>geen quotum</b>: geen goede kans betekent NO TRADE.</li>
-    <li>De regels zijn vuistregels en nog niet getest op historische data.</li>
-    </ul></section>
-    <section class="card"><h2>Bronnen en beperkingen</h2>
-    <ul class="r small">
-    <li>Kalender: Forex Factory-weekfeed (onofficieel). Werkelijke cijfers: BLS voor CPI, PPI, NFP, werkloosheid en lonen; bij andere events alleen de prijsreactie.</li>
-    <li>Koersen: live via gold-api.com; candles van PAXG (Binance), geschaald naar de spotprijs. Niet de exacte koers of spread van je broker.</li>
-    <li>Dollar: EUR/USD. Rente: FRED (dagcijfers, één dag vertraging).</li>
-    <li>Rapporten kunnen tot ±5 minuten later op het dashboard verschijnen dan de melding.</li>
-    </ul></section>
+  return `<section class="card"><h2>Hoe lees je het?</h2><ul class="r">
+    <li><b>BULLISH / BEARISH / NEUTRAAL</b> bovenaan: de kant die de markt nu de wind mee heeft (trend, dollar, rente). Dit is geen voorspelling van het cijfer.</li>
+    <li><b>Plan</b>: wanneer een BUY- of SELL-scalp zinvol is. "Voorkeur" = het scenario dat met de richting meewerkt.</li>
+    <li><b>Advies nu</b>: vóór het nieuws altijd NO TRADE. Na de cijfers alleen BUY of SELL als cijfer én koers dezelfde kant op wijzen.</li>
+    <li><b>Plafond</b> (weerstand): prijs waar een stijging vaak stokt. <b>Vloer</b> (steun): prijs waar een daling vaak stopt.</li>
+    <li><b>Zekerheid</b>: laag of middel. "Hoog" bestaat nog niet: de regels zijn nog niet getest op historische data.</li></ul></section>
+    <section class="card"><h2>Wanneer krijg je wat?</h2><ul class="r">
+    <li>Werkdagen 08:00: dagelijkse analyse.</li>
+    <li>30 min vóór rood/oranje nieuws: voorbeschouwing met plan (instelbaar 15/30/60).</li>
+    <li>5 min na het nieuws: cijfer vs verwachting, koersreactie en advies.</li>
+    <li>30 min na rood nieuws (FOMC 45 min): houdt de beweging stand?</li></ul></section>
+    <section class="card"><h2>Bronnen en beperkingen</h2><ul class="r small">
+    <li>Kalender: Forex Factory. Cijfers: BLS (CPI, PPI, NFP, werkloosheid, lonen); bij andere events alleen de koersreactie.</li>
+    <li>Koers: gold-api.com; grafiek en techniek op PAXG (Binance), geschaald naar de spotprijs. Niet exact de koers of spread van je broker.</li>
+    <li>Dollar: EUR/USD. Rente: US Treasury (dagcijfers).</li>
+    <li>Er is geen quotum: geen goede kans = niet handelen.</li></ul></section>
     <section class="card"><h2>Status</h2>
     <div class="row"><span>Planner laatst</span><span>${st.planner ? esc(when(st.planner)) : "—"}</span></div>
     <div class="row"><span>Kalender bijgewerkt</span><span>${st.calendar_fetched ? esc(when(st.calendar_fetched)) : "—"}</span></div>
@@ -331,10 +489,9 @@ function vInfo(){
 
 async function render(){
   const app = document.getElementById("app");
-  const hash = location.hash.slice(1);
-  const [view, arg] = hash.split("/");
-  document.querySelectorAll("nav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.v === (view === "rapport" ? "rapporten" : (view || "home"))));
-  document.querySelectorAll("nav a[aria-current]").forEach(a => a.setAttribute("aria-current", "page"));
+  const [view, arg] = location.hash.slice(1).split("/");
+  const cur = view === "rapport" ? "rapporten" : (view || "home");
+  document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.v === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   let h;
   if (view === "rapport" && arg) h = await vReport(arg);
   else if (view === "rapporten") h = vReports();
@@ -342,13 +499,15 @@ async function render(){
   else if (view === "info") h = vInfo();
   else h = vHome();
   app.innerHTML = h;
+  if (document.getElementById("chart")) { if (S.candles) { document.getElementById("chart").innerHTML = chartSVG(); bindChart(); } else candles(); }
 }
 
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 setInterval(() => document.querySelectorAll("[data-cd]").forEach(el => el.textContent = countdown(el.dataset.cd)), 15000);
 setInterval(() => { if (!location.hash.startsWith("#rapport/")) load(); }, 60000);
+setInterval(() => { S.candles = null; }, 10 * 60000);
 setInterval(price, 15000);
-price(); load();
+price().then(load);
 </script>
 </body>
 </html>

@@ -140,6 +140,9 @@ def run_moment(m, cfg, st, now):
                               "direction": report["conclusion"]["direction"],
                               "probability": report["conclusion"]["probability"],
                               "headline": report["conclusion"]["headline"],
+                              "label": report["conclusion"].get("label"),
+                              "direction_plain": report["conclusion"].get("direction_plain"),
+                              "summary": (report.get("summary") or [])[:1],
                               "signal": report.get("signal")})
     idx["reports"] = idx["reports"][:300]
     idx["updated"] = iso(now)
