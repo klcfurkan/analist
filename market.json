@@ -1,54 +1,54 @@
 {
- "updated": "2026-11-30T11:30:15Z",
- "price": 3662.19878,
+ "updated": "2026-11-30T12:10:06Z",
+ "price": 3643.7837,
  "source": "Twelve Data XAU/USD",
- "trend_h1": "omhoog",
+ "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -0.8118539727262619,
- "atr_h1": 12.226690682793302,
+ "change_today": -1.3106138036014015,
+ "atr_h1": 12.385399919736328,
  "atr_d1": 76.25021164798586,
  "support": [
-  "recente top",
-  3654.67439
+  "laagste punt vandaag",
+  3642.84867
  ],
  "resistance": [
-  "rond getal $3.675",
-  3675.0
+  "bodem Aziatische sessie",
+  3647.98135
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "hoogste punt gisteren",
-   "price": 3684.86992,
+   "name": "recente bodem",
+   "price": 3650.70093,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "rond getal $3.675",
-   "price": 3675.0,
+   "name": "bodem Aziatische sessie",
+   "price": 3647.98135,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3654.67439,
+   "name": "laagste punt vandaag",
+   "price": 3642.84867,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente bodem",
-   "price": 3652.76144,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.662,20, 0,8% lager dan vannacht.",
-  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
+  "Goud staat op $3.643,78, 1,3% lager dan vannacht.",
+  "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $12 per uur."
  ],
- "eurusd_24h": -0.1646241082860822,
+ "eurusd_24h": -0.1280292638317193,
  "missing": [],
  "errors": [],
- "paxg_offset": 8.47
+ "paxg_offset": 11.14
 }
