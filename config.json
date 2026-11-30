@@ -7,7 +7,7 @@
     "broker": "Vantage",
     "type": "Standard",
     "currency": "EUR",
-    "balance": 100.63,
+    "balance": 101.36,
     "risk_pct": 15,
     "leverage": 200,
     "contract_oz": 100,
@@ -27,7 +27,7 @@
     "risk_max_eur": 20,
     "server": "VantageMarkets-Live 4",
     "margin_call_pct": 50,
-    "_balance": "Saldo 30-11-2026: €25,63 + €75 gestort = €100,63. Pas aan als het saldo verandert.",
+    "_balance": "Saldo 30-11-2026 12:05: €101,36 (na testtrade). Pas aan als het saldo verandert.",
     "_risk": "Vast bedrag per trade (risk_eur); risk_pct wordt dan niet gebruikt. Bereid om €15-20 per trade te verliezen.",
     "_margin": "Margin call 50% / stop-out 20%: Vantage-website en persbericht feb. 2025 voor STP/ECN-accounts; negatieve-saldobescherming volgens Vantage automatisch, afhankelijk van de entiteit."
   },
