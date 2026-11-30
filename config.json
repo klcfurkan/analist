@@ -93,5 +93,62 @@
     "round_level_step": 25,
     "paxg_offset_usd": 8.2,
     "_paxg_offset": "30-11-2026 11:45 NL: Vantage XAUUSD midden 3657,65 vs PAXG 3649,43"
+  },
+  "instruments": {
+    "_uitleg": "Specificaties uit MT5 (Vantage, 30-11-2026). spread = normale spread in koerseenheden, gemeten op een rustig moment; bij nieuws vaak 2-4x zo groot.",
+    "XAUUSD": {
+      "contract": 100,
+      "digits": 2,
+      "spread": 0.42,
+      "min_lot": 0.01,
+      "step": 0.01
+    },
+    "BTCUSD": {
+      "contract": 1,
+      "digits": 2,
+      "spread": 17.06,
+      "min_lot": 0.01,
+      "step": 0.01,
+      "sessions": "24/7"
+    },
+    "EURUSD": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00033,
+      "min_lot": 0.01,
+      "step": 0.01,
+      "margin_eur_per_lot": 500
+    },
+    "GBPUSD": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00035
+    },
+    "USDJPY": {
+      "contract": 100000,
+      "digits": 3,
+      "spread": 0.039,
+      "margin_eur_per_lot": 459
+    },
+    "USDCAD": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00032
+    },
+    "AUDUSD": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00035
+    },
+    "NZDUSD": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00034
+    },
+    "USDCHF": {
+      "contract": 100000,
+      "digits": 5,
+      "spread": 0.00034
+    }
   }
 }
