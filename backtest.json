@@ -1,0 +1,65 @@
+{
+ "generated": "2026-11-30T11:35:47Z",
+ "period": [
+  "20260831",
+  "20261128"
+ ],
+ "source": "Twelve Data XAU/USD",
+ "spread_news_usd": 1.5,
+ "summary": {
+  "events": 0,
+  "met_cijfer": 0,
+  "voorspeld_richting": 0,
+  "niet_handelen": 0,
+  "richting_klopt": {
+   "5": [
+    0,
+    0
+   ],
+   "15": [
+    0,
+    0
+   ],
+   "30": [
+    0,
+    0
+   ],
+   "60": [
+    0,
+    0
+   ]
+  },
+  "grote_verrassing": {
+   "5": [
+    0,
+    0
+   ],
+   "15": [
+    0,
+    0
+   ],
+   "30": [
+    0,
+    0
+   ],
+   "60": [
+    0,
+    0
+   ]
+  },
+  "A": {
+   "trades": 0,
+   "winst": 0,
+   "totaal_eur_001": 0.0,
+   "gemiddeld_eur_001": 0.0
+  },
+  "B": {
+   "trades": 0,
+   "winst": 0,
+   "totaal_eur_001": 0.0,
+   "gemiddeld_eur_001": 0.0
+  },
+  "niet_handelen_gem_beweging_15m": null
+ },
+ "rows": []
+}
