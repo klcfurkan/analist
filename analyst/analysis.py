@@ -603,8 +603,10 @@ def event_plan(cluster, ctx, cfg):
     acc = rk.account(cfg)
     t = parse_iso(cluster["time"])
     hhmm = fmt_local(t, tz, False)
-    hold = int(tac.get("news_entry_hold_minutes", 2))
+    hold = int(tac.get("news_entry_hold_minutes", 5))
+    max_hold = int(tac.get("news_entry_max_minutes", 15))
     close_at = fmt_local(t + timedelta(minutes=hold), tz, False)
+    max_at = fmt_local(t + timedelta(minutes=max_hold), tz, False)
     info, numeric, bull, bear, between = _conditions(cluster)
     bias, score, why = pre_bias(ctx)
     a15 = ctx.get("atr_m15") or (ctx.get("atr_h1") or 0) / 2
@@ -621,8 +623,10 @@ def event_plan(cluster, ctx, cfg):
                 side, hhmm, price, stop, target,
                 f"Om {hhmm}, zodra {cond}: direct {side} {rk.lots_str(sz['lots'])} rond de prijs op dat moment "
                 f"(nu ±{usd(price, 0)}). Stop {usd(a15)} {'onder' if side == 'BUY' else 'boven'} je instap, doel "
-                f"{usd(1.5 * a15)} {'erboven' if side == 'BUY' else 'eronder'}. Uiterlijk {close_at} sluiten, ook "
-                f"zonder doel. {money_txt}", (bias == "bullish") == (side == "BUY") and bias != "neutraal",
+                f"{usd(1.5 * a15)} {'erboven' if side == 'BUY' else 'eronder'}. Uitstappen: doel geraakt → klaar. "
+                f"Om {close_at} niet in de plus → sluiten. Wel {usd(a15)} of meer in de plus → stop naar je "
+                f"instapprijs (dan kun je niet meer verliezen) en laten lopen tot uiterlijk {max_at}. {money_txt}",
+                (bias == "bullish") == (side == "BUY") and bias != "neutraal",
                 "nieuws", sz, cond))
 
     # 2. na bevestiging: instappen als cijfer en koers dezelfde kant op wijzen

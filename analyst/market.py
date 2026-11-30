@@ -83,10 +83,15 @@ class Market:
         if self._spot is None:
             try:
                 if self.td_key:
-                    d = http_json(f"{TWELVE_PRICE}?symbol=XAU/USD&apikey={self.td_key}", timeout=15)
-                    if "price" not in d:
-                        raise FetchError(f"Twelve Data: {str(d.get('message', 'geen prijs'))[:80]}")
-                    self._spot = float(d["price"])
+                    try:
+                        d = http_json(f"{TWELVE_PRICE}?symbol=XAU/USD&apikey={self.td_key}", timeout=15)
+                        if "price" not in d:
+                            raise FetchError(f"Twelve Data: {str(d.get('message', 'geen prijs'))[:80]}")
+                        self._spot = float(d["price"])
+                    except FetchError as e:
+                        self.errors.append(f"Twelve Data-prijs niet beschikbaar ({e}); PAXG gebruikt.")
+                        d = http_json(f"{BINANCE_PRICE}?symbol=PAXGUSDT", timeout=15)
+                        self._spot = float(d["price"]) + self.offset
                 else:
                     d = http_json(f"{BINANCE_PRICE}?symbol=PAXGUSDT", timeout=15)
                     self._spot = float(d["price"]) + self.offset
@@ -100,17 +105,30 @@ class Market:
         if key in self._cache:
             return self._cache[key]
         cs = []
-        try:
-            if self.td_key:
+        if self.td_key:
+            try:
                 cs = _twelve("XAU/USD", interval, limit, self.td_key, start)
-            else:
-                cs = _binance("PAXGUSDT", interval, limit,
-                              start.timestamp() * 1000 if start else None)
-                cs = self._shifted(cs)
-        except FetchError as e:
-            self.errors.append(f"Candles {interval} niet beschikbaar ({e})")
+            except FetchError as e:
+                self.errors.append(f"Twelve Data {interval} niet beschikbaar ({e}); PAXG gebruikt.")
+        if not cs:
+            try:
+                cs = self._shifted(_binance("PAXGUSDT", interval, limit,
+                                            start.timestamp() * 1000 if start else None))
+            except FetchError as e:
+                self.errors.append(f"Candles {interval} niet beschikbaar ({e})")
         self._cache[key] = cs
         return cs
+
+    def paxg_offset(self):
+        """Actuele correctie PAXG -> XAU/USD (alleen met Twelve Data), voor het dashboard."""
+        if not self.td_key:
+            return self.offset
+        sp = self.spot()
+        try:
+            px = float(http_json(f"{BINANCE_PRICE}?symbol=PAXGUSDT", timeout=15)["price"])
+        except (FetchError, KeyError, ValueError):
+            return self.offset
+        return round(sp - px, 2) if sp else self.offset
 
     def _shifted(self, cs):
         """PAXG-candles plus de vaste correctie naar de brokerkoers."""
@@ -123,8 +141,8 @@ class Market:
             return self._cache[key]
         cs = []
         try:
-            cs = (_twelve("EUR/USD", interval, limit, self.td_key) if self.td_key
-                  else _binance("EURUSDT", interval, limit))
+            # altijd Binance: spaart Twelve Data-credits (8 per minuut, 800 per dag)
+            cs = _binance("EURUSDT", interval, limit)
         except FetchError as e:
             self.errors.append(f"EUR/USD niet beschikbaar ({e})")
         self._cache[key] = cs
