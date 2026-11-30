@@ -42,7 +42,11 @@ def _twelve(symbol, interval, limit, key, start=None):
     url = (f"{TWELVE}?symbol={symbol}&interval={_TD_IV[interval]}&outputsize={limit}"
            f"&timezone=UTC&order=ASC&apikey={key}")
     if start:
-        url += "&start_date=" + start.strftime("%Y-%m-%d%%20%H:%M:%S")
+        # met een begintijd ook een eindtijd meegeven, anders levert Twelve Data de laatste candles van nu
+        step = {"1m": 1, "5m": 5, "15m": 15, "1h": 60, "1d": 1440}[interval]
+        end = start + timedelta(minutes=step * limit)
+        url += ("&start_date=" + start.strftime("%Y-%m-%d%%20%H:%M:%S")
+                + "&end_date=" + end.strftime("%Y-%m-%d%%20%H:%M:%S"))
     d = http_json(url, timeout=20)
     if d.get("status") == "error":
         raise FetchError(f"Twelve Data: {d.get('message', 'fout')[:80]}")
