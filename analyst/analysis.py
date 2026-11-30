@@ -310,6 +310,9 @@ def surprise(cluster, actuals):
             continue
         z = max(-3.0, min(3.0, (a["value"] - e["forecast_v"]) / info["threshold"]))
         g = -info["polarity"] * z
+        if e.get("country") not in (None, "USD"):
+            # buitenlands cijfer: sterker buitenland -> zwakkere dollar -> meestal goed voor goud
+            g = -g
         parts.append({"id": e["id"], "title": e["title"], "z": z, "gold": g, "w": info["weight"],
                       "actual": a["value"], "forecast": e["forecast_v"], "unit": e["unit"]})
     if not parts:
