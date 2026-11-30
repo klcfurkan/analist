@@ -2,31 +2,77 @@
  "id": "daily_2026-11-30",
  "kind": "daily",
  "moment": "daily:2026-11-30",
- "created": "2026-11-30T07:00:00Z",
+ "created": "2026-11-30T08:59:35Z",
  "cluster": null,
  "title": "Dagelijkse analyse",
  "event_time": null,
  "impact": null,
  "conclusion": {
   "action": "NO TRADE",
-  "direction": "bearish (technisch)",
+  "direction": "neutraal (technisch)",
   "probability": "laag",
-  "opportunity": "Het systeem handelt alleen rond nieuws; de dagelijkse analyse is context.",
-  "headline": "Geen relevante USD-events vandaag: geen nieuwsgedreven kans."
+  "opportunity": "De analist zoekt alleen kansen rond nieuws. Dit overzicht is de achtergrond.",
+  "headline": "Vandaag geen belangrijk Amerikaans nieuws: geen moment om op te handelen.",
+  "label": "Niet handelen",
+  "direction_plain": "geen duidelijke richting"
+ },
+ "summary": [
+  "Goud staat op $3.681,17, 1,1% lager dan vannacht.",
+  "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
+  "De dollar is het afgelopen etmaal stabiel.",
+  "Er staan vandaag geen rode of oranje USD-cijfers op de agenda."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "recente top",
+   "price": 3695.764713097334,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "recente top",
+   "price": 3691.078219623865,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "recente bodem",
+   "price": 3679.230683321323,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "laagste punt vandaag",
+   "price": 3676.402626914919,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "neutraal",
+  "score": -1.0,
+  "bias_reasons": [
+   "Trend korte termijn: zijwaarts, licht omlaag.",
+   "Trend lange termijn: omlaag.",
+   "De reële rente daalt (gunstig voor goud)."
+  ],
+  "steps": [],
+  "headline": "Vandaag geen nieuwsmoment om te scalpen. De volgende kansen staan in de agenda."
  },
  "reasons": [
-  "Trend H1: licht dalend / zijwaarts; trend D1: dalend.",
-  "Dichtstbijzijnde weerstand: swing-high H1 · $3.690,84; steun: swing-low H1 · $3.679,00."
+  "Korte termijn (uurgrafiek): zijwaarts, licht omlaag; lange termijn (daggrafiek): omlaag.",
+  "Dichtstbijzijnde plafond: recente top · $3.691,08; vloer: recente bodem · $3.679,23.",
+  "Goud is de afgelopen 4 uur al flink gedaald: een deel van het nieuws kan al in de prijs zitten. (1,6× de normale uurbeweging, ATR H1)"
  ],
  "uncertainties": [
-  "De technische richting zegt weinig over de reactie op nieuws."
+  "De richting op de grafiek zegt weinig over hoe goud op nieuws reageert."
  ],
  "changes_if": [
-  "Na elk event volgt een eigen beoordeling met cijfers en prijsreactie."
+  "Rond elk event volgt een eigen beoordeling met de cijfers en de koersreactie."
  ],
  "sections": [
   {
-   "title": "Events vandaag",
+   "title": "Agenda vandaag",
    "rows": [
     [
      "—",
@@ -39,27 +85,31 @@
    "rows": [
     [
      "Prijs (XAU/USD)",
-     "$3.686,37"
+     "$3.681,17"
     ],
     [
-     "Vandaag",
-     "-1,00%"
+     "Sinds vannacht",
+     "-1,14%"
     ],
     [
-     "24 uur",
-     "+0,00%"
+     "Afgelopen 24 uur",
+     "-0,08%"
     ],
     [
-     "5 dagen",
-     "+2,10%"
+     "Afgelopen 5 dagen",
+     "+1,95%"
     ],
     [
-     "Trend H1",
-     "licht dalend / zijwaarts"
+     "Korte termijn (uurgrafiek)",
+     "zijwaarts, licht omlaag"
     ],
     [
-     "Trend D1",
-     "dalend"
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$14 / $86"
     ]
    ]
   },
@@ -68,11 +118,11 @@
    "rows": [
     [
      "EUR/USD",
-     "1,0928"
+     "1,0929"
     ],
     [
      "EUR/USD 24 uur / 5 dagen",
-     "-0,08% / -0,16%"
+     "-0,06% / -0,23%"
     ],
     [
      "Rente 2-jaars (2026-11-27)",
@@ -88,29 +138,30 @@
     ]
    ],
    "text": [
-    "De dollar is de afgelopen 24 uur stabiel (EUR/USD -0,08%). Een sterkere dollar drukt meestal op goud.",
+    "De dollar is het afgelopen etmaal stabiel. (EUR/USD -0,06%; als EUR/USD daalt, wordt de dollar sterker.)",
     "De reële 10-jaarsrente is in 5 dagen gedaald. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
     "Rentecijfers zijn dagwaarden met één werkdag vertraging."
-   ]
+   ],
+   "collapsed": true
   },
   {
    "title": "Technische details",
    "rows": [
     [
      "EMA 20 / 50 / 200 (H1)",
-     "$3.694,44 / $3.687,25 / $3.674,06"
+     "$3.693,24 / $3.687,17 / $3.674,38"
     ],
     [
      "EMA 20 / 50 / 200 (D1)",
-     "$3.748,10 / $3.914,51 / $4.228,15"
+     "$3.747,76 / $3.914,53 / $4.228,36"
     ],
     [
      "RSI 14 (H1)",
-     "45"
+     "43"
     ],
     [
      "ATR 14 M15 / H1 / D1",
-     "$9,11 / $14,25 / $86,40"
+     "$8,02 / $14,07 / $86,41"
     ],
     [
      "Dagrange t.o.v. ATR D1",
@@ -118,61 +169,64 @@
     ],
     [
      "Beweging laatste 4 uur",
-     "-0,4× ATR H1"
+     "-1,6× ATR H1"
     ],
     [
      "High / low vandaag",
-     "$3.733,07 / $3.676,17"
+     "$3.733,31 / $3.676,40"
     ],
     [
      "High / low gisteren",
-     "$3.709,57 / $3.587,36"
+     "$3.709,80 / $3.587,59"
     ],
     [
      "High / low vorige week",
-     "$3.718,20 / $3.459,27"
+     "$3.718,44 / $3.459,49"
     ],
     [
      "Aziatische sessie",
-     "$3.733,07 / $3.676,17"
+     "$3.733,31 / $3.676,40"
     ],
     [
-     "Weerstand 1",
-     "swing-high H1 · $3.690,84 (+$4,47, 0,3× ATR H1)"
+     "Plafond 1 (weerstand)",
+     "recente top · $3.691,08 (+$9,91, 0,7× ATR H1)"
     ],
     [
-     "Weerstand 2",
-     "swing-high H1 · $3.695,53 (+$9,16, 0,6× ATR H1)"
+     "Plafond 2 (weerstand)",
+     "recente top · $3.695,76 (+$14,59, 1,0× ATR H1)"
     ],
     [
-     "Weerstand 3",
-     "rond getal 3700 · $3.700,00 (+$13,63, 1,0× ATR H1)"
+     "Plafond 3 (weerstand)",
+     "rond getal $3.700 (+$18,83, 1,3× ATR H1)"
     ],
     [
-     "Steun 1",
-     "swing-low H1 · $3.679,00 (−$7,37, 0,5× ATR H1)"
+     "Vloer 1 (steun)",
+     "recente bodem · $3.679,23 (−$1,94, 0,1× ATR H1)"
     ],
     [
-     "Steun 2",
-     "swing-low H1 · $3.678,05 (−$8,32, 0,6× ATR H1)"
+     "Vloer 2 (steun)",
+     "laagste punt vandaag · $3.676,40 (−$4,77, 0,3× ATR H1)"
     ],
     [
-     "Steun 3",
-     "low vandaag + low Aziatische sessie + swing-low H1 · $3.676,17 (−$10,20, 0,7× ATR H1)"
+     "Vloer 3 (steun)",
+     "rond getal $3.650 (−$31,17, 2,2× ATR H1)"
     ]
    ],
    "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
     "Bron candles: Binance PAXG/USDT (geschaald naar spot).",
-    "PAXG-candles geschaald met factor 1.0100 (PAXG 3650.03 vs spot 3686.37)."
-   ]
+    "PAXG-candles geschaald met factor 1.0100 (PAXG 3644.65 vs spot 3681.17)."
+   ],
+   "collapsed": true
   },
   {
    "title": "Relevant nieuws",
    "text": [
     "Geen relevant nieuws gevonden in de laatste 48 uur."
-   ]
+   ],
+   "collapsed": true
   }
  ],
  "missing": [],
- "price": 3686.370117
+ "price": 3681.169922
 }

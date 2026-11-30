@@ -3,17 +3,22 @@
   {
    "id": "daily_2026-11-30",
    "kind": "daily",
-   "created": "2026-11-30T07:00:00Z",
+   "created": "2026-11-30T08:59:35Z",
    "title": "Dagelijkse analyse",
    "impact": null,
    "event_time": null,
    "cluster": null,
    "action": "NO TRADE",
-   "direction": "bearish (technisch)",
+   "direction": "neutraal (technisch)",
    "probability": "laag",
-   "headline": "Geen relevante USD-events vandaag: geen nieuwsgedreven kans.",
+   "headline": "Vandaag geen belangrijk Amerikaans nieuws: geen moment om op te handelen.",
+   "label": "Niet handelen",
+   "direction_plain": "geen duidelijke richting",
+   "summary": [
+    "Goud staat op $3.681,17, 1,1% lager dan vannacht."
+   ],
    "signal": null
   }
  ],
- "updated": "2026-11-30T07:00:00Z"
+ "updated": "2026-11-30T08:59:35Z"
 }
