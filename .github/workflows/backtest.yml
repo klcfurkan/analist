@@ -17,6 +17,9 @@ on:
       impacts:
         description: "Impact (High = rood, Medium = oranje)"
         default: "High,Medium"
+      instrument:
+        description: "Markt: XAU (goud), BTC (bitcoin) of FX (valutapaar van het land)"
+        default: "XAU"
 
 permissions:
   contents: write
@@ -37,4 +40,4 @@ jobs:
           ANALIST_PUBLISH: "1"
           PYTHONUNBUFFERED: "1"
           TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
-        run: python3 -m analyst backtest "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.currencies }}" "${{ inputs.impacts }}"
+        run: python3 -m analyst backtest "${{ inputs.start }}" "${{ inputs.end }}" "${{ inputs.currencies }}" "${{ inputs.impacts }}" "${{ inputs.instrument }}"

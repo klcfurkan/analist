@@ -105,10 +105,29 @@ def build_events(raw_weeks, cfg):
 
 # ---------------------------------------------------------------- koersen
 
-def fetch_minutes(market, t, before_min=240, after_min=65):
-    """1-minuutcandles rond tijdstip t (XAU/USD via Twelve Data, anders PAXG)."""
+# valutapaar per land; flip = -1 als de dollar voorop staat (USD/JPY daalt als de yen sterker wordt)
+FX = {"EUR": ("EUR/USD", 1), "GBP": ("GBP/USD", 1), "AUD": ("AUD/USD", 1), "NZD": ("NZD/USD", 1),
+      "JPY": ("USD/JPY", -1), "CAD": ("USD/CAD", -1), "CHF": ("USD/CHF", -1)}
+
+
+def fetch_minutes(market, t, before_min=240, after_min=65, instrument="XAU", currency="USD"):
+    """1-minuutcandles rond tijdstip t.
+
+    XAU: XAU/USD via Twelve Data (anders PAXG). BTC: Binance BTC/USDT.
+    FX: het valutapaar van het land van het nieuws, via Twelve Data.
+    """
+    from .market import _binance, _twelve
     start = t - timedelta(minutes=before_min)
-    cs = market.gold("1m", before_min + after_min, start=start)
+    n = before_min + after_min
+    if instrument == "BTC":
+        cs = _binance("BTCUSDT", "1m", n, start.timestamp() * 1000)
+    elif instrument == "FX":
+        sym = FX.get(currency, (None, 1))[0]
+        if not sym or not market.td_key:
+            return []
+        cs = _twelve(sym, "1m", n, market.td_key, start)
+    else:
+        cs = market.gold("1m", n, start=start)
     end_ms = (t + timedelta(minutes=after_min)).timestamp() * 1000
     return [c for c in cs if c["t"] <= end_ms]
 
@@ -150,8 +169,11 @@ def simulate(after, side, entry, atr15, spread, start_idx=0):
     return side * (last - entry) - spread, "einde data"
 
 
-def evaluate_cluster(cluster, m1, spread):
-    """Voorspelling uit het nieuws + uitkomst uit de koers voor één cluster."""
+def evaluate_cluster(cluster, m1, spread, flip=1):
+    """Voorspelling uit het nieuws + uitkomst uit de koers voor één cluster.
+
+    flip=-1 draait de richting om (bijv. USD/JPY: sterkere yen = lagere koers).
+    """
     acts = {e["id"]: {"value": e["actual_v"], "period": "", "source": e.get("actual_src", "")}
             for e in cluster["events"] if e.get("actual_v") is not None}
     s, parts, conflict = analysis.surprise(cluster, acts)
@@ -161,6 +183,9 @@ def evaluate_cluster(cluster, m1, spread):
            "actual": (ev.fmt_value(acts[p["id"]]["value"], p["unit"]) if p["id"] in acts else None),
            "surprise": round(s, 2) if s is not None else None, "conflict": conflict}
     side = 0 if s is None or abs(s) < 0.5 else (1 if s > 0 else -1)
+    side *= flip
+    if s is not None:
+        row["surprise_dir"] = round(s * flip, 2)   # + = koers omhoog verwacht
     row["call"] = "geen cijfer" if s is None else {1: "omhoog", -1: "omlaag", 0: "niet handelen"}[side]
     t_ms = parse_iso(cluster["time"]).timestamp() * 1000
     after = [c for c in m1 if c["t"] >= t_ms]
@@ -247,7 +272,7 @@ def summarize(rows, eurusd=1.09):
     return out
 
 
-def run(cfg, market, start, end, log=print):
+def run(cfg, market, start, end, log=print, instrument="XAU"):
     stamps = snapshots(start, end)
     weeks = pick_weekly(stamps)
     log(f"{len(stamps)} archiefversies, {len(weeks)} weken; soorten: "
@@ -273,17 +298,35 @@ def run(cfg, market, start, end, log=print):
     s_dt = datetime.strptime(start, "%Y%m%d").replace(tzinfo=UTC)
     e_dt = datetime.strptime(end, "%Y%m%d").replace(tzinfo=UTC) + timedelta(days=1)
     rel = [e for e in rel if s_dt <= parse_iso(e["time"]) < e_dt]
-    clusters = cal.clusters(rel)
-    log(f"{len(rel)} rode/oranje USD-events in {len(clusters)} momenten")
+    if instrument == "FX":   # per land een eigen cluster: elk land raakt zijn eigen munt
+        clusters = []
+        for cur in sorted({e["country"] for e in rel}):
+            for c in cal.clusters([e for e in rel if e["country"] == cur]):
+                c["currency"] = cur
+                clusters.append(c)
+        clusters.sort(key=lambda c: c["time"])
+    else:
+        clusters = cal.clusters(rel)
+    log(f"{len(rel)} events in {len(clusters)} momenten ({instrument})")
     spread = cfg.get("account", {}).get("spread_news_usd", 1.5)
     rows = []
     for c in clusters:
         t = parse_iso(c["time"])
         if t > datetime.now(UTC) - timedelta(minutes=70):
             continue
-        m1 = fetch_minutes(market, t)
-        rows.append(evaluate_cluster(c, m1, spread))
-        if market.td_key:
+        cur = c.get("currency", "USD")
+        if instrument == "FX" and cur not in FX:
+            continue
+        try:
+            m1 = fetch_minutes(market, t, instrument=instrument, currency=cur)
+        except FetchError as e:
+            log(f"  koersdata {c['time']} {cur}: {e}")
+            m1 = []
+        row = evaluate_cluster(c, m1, spread, flip=FX.get(cur, (None, 1))[1] if instrument == "FX" else 1)
+        row["instrument"] = FX[cur][0] if instrument == "FX" else ("BTC/USD" if instrument == "BTC" else "XAU/USD")
+        row["currency"] = cur
+        rows.append(row)
+        if market.td_key and instrument != "BTC":
             time.sleep(8)   # Twelve Data: max 8 verzoeken per minuut
     return {"generated": iso(datetime.now(UTC)), "period": [start, end], "source": market.source,
             "spread_news_usd": spread, "summary": summarize(rows), "rows": rows}

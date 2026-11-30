@@ -67,6 +67,16 @@ class TestBacktest(unittest.TestCase):
         self.assertEqual(s["C"]["trades"], 1)
         self.assertIn("helften", s)
 
+    def test_flip_for_usd_first_pairs(self):
+        weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
+                 [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "250K")]]
+        rel = backtest.build_events(weeks, CFG)
+        c = [x for x in calendar.clusters(rel) if x["time"].startswith("2026-10-02")][0]
+        t = dt("2026-10-02T12:30:00")
+        row = backtest.evaluate_cluster(c, candles(t, 240, [1.5] + [0.8] * 69), 1.5, flip=-1)
+        self.assertEqual(row["call"], "omhoog")      # omgedraaid: koers omhoog verwacht
+        self.assertTrue(row["hits"]["5"])
+
     def test_in_line_number_is_no_trade(self):
         weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
                  [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "110K")]]
