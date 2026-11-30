@@ -1,0 +1,19 @@
+{
+ "reports": [
+  {
+   "id": "daily_2026-11-30",
+   "kind": "daily",
+   "created": "2026-11-30T07:00:00Z",
+   "title": "Dagelijkse analyse",
+   "impact": null,
+   "event_time": null,
+   "cluster": null,
+   "action": "NO TRADE",
+   "direction": "bearish (technisch)",
+   "probability": "laag",
+   "headline": "Geen relevante USD-events vandaag: geen nieuwsgedreven kans.",
+   "signal": null
+  }
+ ],
+ "updated": "2026-11-30T07:00:00Z"
+}

@@ -1,0 +1,178 @@
+{
+ "id": "daily_2026-11-30",
+ "kind": "daily",
+ "moment": "daily:2026-11-30",
+ "created": "2026-11-30T07:00:00Z",
+ "cluster": null,
+ "title": "Dagelijkse analyse",
+ "event_time": null,
+ "impact": null,
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bearish (technisch)",
+  "probability": "laag",
+  "opportunity": "Het systeem handelt alleen rond nieuws; de dagelijkse analyse is context.",
+  "headline": "Geen relevante USD-events vandaag: geen nieuwsgedreven kans."
+ },
+ "reasons": [
+  "Trend H1: licht dalend / zijwaarts; trend D1: dalend.",
+  "Dichtstbijzijnde weerstand: swing-high H1 · $3.690,84; steun: swing-low H1 · $3.679,00."
+ ],
+ "uncertainties": [
+  "De technische richting zegt weinig over de reactie op nieuws."
+ ],
+ "changes_if": [
+  "Na elk event volgt een eigen beoordeling met cijfers en prijsreactie."
+ ],
+ "sections": [
+  {
+   "title": "Events vandaag",
+   "rows": [
+    [
+     "—",
+     "Geen relevante events"
+    ]
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.686,37"
+    ],
+    [
+     "Vandaag",
+     "-1,00%"
+    ],
+    [
+     "24 uur",
+     "+0,00%"
+    ],
+    [
+     "5 dagen",
+     "+2,10%"
+    ],
+    [
+     "Trend H1",
+     "licht dalend / zijwaarts"
+    ],
+    [
+     "Trend D1",
+     "dalend"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0928"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "-0,08% / -0,16%"
+    ],
+    [
+     "Rente 2-jaars (2026-11-27)",
+     "4,69% (-0,07 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars (2026-11-27)",
+     "4,94% (-0,10 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars reëel (2026-11-27)",
+     "2,79% (-0,09 in 5 dagen)"
+    ]
+   ],
+   "text": [
+    "De dollar is de afgelopen 24 uur stabiel (EUR/USD -0,08%). Een sterkere dollar drukt meestal op goud.",
+    "De reële 10-jaarsrente is in 5 dagen gedaald. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ]
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.694,44 / $3.687,25 / $3.674,06"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.748,10 / $3.914,51 / $4.228,15"
+    ],
+    [
+     "RSI 14 (H1)",
+     "45"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$9,11 / $14,25 / $86,40"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "0,7×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "-0,4× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.733,07 / $3.676,17"
+    ],
+    [
+     "High / low gisteren",
+     "$3.709,57 / $3.587,36"
+    ],
+    [
+     "High / low vorige week",
+     "$3.718,20 / $3.459,27"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.733,07 / $3.676,17"
+    ],
+    [
+     "Weerstand 1",
+     "swing-high H1 · $3.690,84 (+$4,47, 0,3× ATR H1)"
+    ],
+    [
+     "Weerstand 2",
+     "swing-high H1 · $3.695,53 (+$9,16, 0,6× ATR H1)"
+    ],
+    [
+     "Weerstand 3",
+     "rond getal 3700 · $3.700,00 (+$13,63, 1,0× ATR H1)"
+    ],
+    [
+     "Steun 1",
+     "swing-low H1 · $3.679,00 (−$7,37, 0,5× ATR H1)"
+    ],
+    [
+     "Steun 2",
+     "swing-low H1 · $3.678,05 (−$8,32, 0,6× ATR H1)"
+    ],
+    [
+     "Steun 3",
+     "low vandaag + low Aziatische sessie + swing-low H1 · $3.676,17 (−$10,20, 0,7× ATR H1)"
+    ]
+   ],
+   "text": [
+    "Bron candles: Binance PAXG/USDT (geschaald naar spot).",
+    "PAXG-candles geschaald met factor 1.0100 (PAXG 3650.03 vs spot 3686.37)."
+   ]
+  },
+  {
+   "title": "Relevant nieuws",
+   "text": [
+    "Geen relevant nieuws gevonden in de laatste 48 uur."
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 3686.370117
+}
