@@ -94,6 +94,16 @@ main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-i
 .lv b{font:650 14px var(--mono)}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
 .grp{font-size:13px;font-weight:750;margin:14px 0 8px;color:var(--soft)} .grp:first-of-type{margin-top:0}
+.scen{border-radius:18px;padding:12px;margin-top:12px;border:1px solid var(--rule)}
+.scen:first-of-type{margin-top:0}
+.scen.BUY{background:var(--up-bg);border-color:var(--up-line)} .scen.SELL{background:var(--down-bg);border-color:var(--down-line)}
+.scen.NONE{background:var(--card2)}
+.scen .sh{display:flex;align-items:center;gap:8px}
+.scen .side{font-weight:850;font-size:18px;letter-spacing:.02em}
+.scen.BUY .sh .side{color:var(--up)} .scen.SELL .sh .side{color:var(--down)} .scen.NONE .sh .side{color:var(--soft)}
+.scen .cond{font-weight:700;font-size:15.5px;margin:4px 0 10px}
+.scen .step{background:var(--card)}
+.scen .step .side{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)!important}
 .lv b.neg{color:var(--down)} .lv b.pos{color:var(--up)}
 details.more{margin-top:8px} details.more summary{font-size:13px;font-weight:650;color:var(--gold);cursor:pointer}
 details.more p{margin-top:6px}
@@ -306,12 +316,18 @@ function hero(r, compact){
     ${!compact && (p.bias_reasons || []).length ? `<ul class="why">${p.bias_reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
   </section>`;
 }
-const KINDS = {nieuws:"Instappen op het nieuws", bevestiging:"Na bevestiging", dagtrade:"Dagtrade"};
+const KINDS = {nieuws:"Optie A · direct instappen", wachten:"Optie B · wachten op bevestiging", bevestiging:"Na bevestiging", dagtrade:"Dagtrade"};
 const eur = v => v == null ? "—" : "€" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:2, maximumFractionDigits:2});
+function optionLine(s){
+  const z = s.size || {}, buy = s.side === "BUY", lots = z.lots != null ? z.lots.toFixed(2).replace(".", ",") : "—";
+  if (s.kind === "nieuws") return `<b>${esc(s.side)} ${lots} lot direct</b> zodra je het cijfer ziet (${esc(s.when)}).`;
+  if (s.kind === "wachten") return `<b>Wacht</b> tot XAUUSD ${buy ? "boven" : "onder"} <b class="num">${usd(s.trigger)}</b> ${buy ? "komt" : "zakt"}, dan <b>${esc(s.side)} ${lots} lot</b>. Al ${buy ? "boven" : "onder"} <span class="num">${usd(s.too_late)}</span>? Te laat, niet doen.`;
+  return esc(s.text);
+}
 function stepCard(s){
   const z = s.size || {};
-  return `<div class="step ${esc(s.side)}"><div class="h"><span class="side">${s.side === "BUY" ? "▲ BUY" : "▼ SELL"} · ${esc(s.when)}</span>${s.preferred ? `<span class="tag">voorkeur</span>` : ""}</div>
-    ${s.cond ? `<p class="small"><b>Als ${esc(s.cond)}</b></p>` : ""}
+  return `<div class="step ${esc(s.side)}"><div class="h"><span class="side">${esc(KINDS[s.kind] || s.kind)}</span></div>
+    <p class="small">${optionLine(s)}</p>
     <div class="lv"><div><span>Lotsize</span><b>${z.lots != null ? z.lots.toFixed(2).replace(".", ",") : "—"}</b></div>
       <div><span>Risico</span><b class="neg">${eur(z.loss)}</b></div><div><span>Winst</span><b class="pos">${eur(z.gain)}</b></div></div>
     <div class="lv"><div><span>Instap</span><b>${usd(s.entry, 0)}</b></div><div><span>Stop</span><b>${s.stop != null ? usd(s.stop, 0) : "—"}</b></div><div><span>Doel</span><b>${usd(s.target, 0)}</b></div></div>
@@ -323,10 +339,14 @@ function planSteps(r){
   const p = r.plan; if (!p) return "";
   const warn = (p.risk_notes || []).length ? `<p class="riskw">⚠️ ${esc(p.risk_notes.join(" "))}</p>` : "";
   if (!(p.steps || []).length) return warn ? `<section class="card">${warn}</section>` : "";
-  const groups = {};
-  p.steps.forEach(s => (groups[s.kind || "bevestiging"] = groups[s.kind || "bevestiging"] || []).push(s));
-  return `<section class="card"><p class="k">Plan${p.time ? " voor " + esc(p.time) : ""}</p>
-    ${Object.entries(groups).map(([k, xs]) => `<p class="grp">${esc(KINDS[k] || k)}</p><div class="steps">${xs.map(stepCard).join("")}</div>`).join("")}
+  // per scenario (BUY of SELL) de opties onder elkaar; voorkeur bovenaan
+  const order = [], groups = {};
+  p.steps.forEach(s => { const k = s.side + "|" + (s.cond || ""); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(s); });
+  const scen = order.map(k => { const xs = groups[k], s0 = xs[0], buy = s0.side === "BUY";
+    return `<div class="scen ${esc(s0.side)}"><div class="sh"><span class="side">${buy ? "▲ BUY" : "▼ SELL"}</span>${s0.preferred ? `<span class="tag">voorkeur</span>` : ""}</div>
+      ${s0.cond ? `<p class="cond">Als ${esc(s0.cond)}</p>` : ""}<div class="steps">${xs.map(stepCard).join("")}</div></div>`; }).join("");
+  const none = p.between ? `<div class="scen NONE"><div class="sh"><span class="side">✋ NIETS DOEN</span></div><p class="small">${esc(p.between)}</p></div>` : "";
+  return `<section class="card"><p class="k">Jouw opties${p.time ? " om " + esc(p.time) : ""}</p>${scen}${none}
     ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${warn}</section>`;
 }
 function summary(r){
