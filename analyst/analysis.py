@@ -433,11 +433,22 @@ def reaction(market, event_time, now):
             "minutes": len(after)}
 
 
+RED_MIN_SURPRISE = 0.25   # terugtest mei-nov 2026: rood nieuws ook bij kleinere verrassingen positief
+
+
 def decide(cluster, s, parts, conflict, rx, ctx, stage):
     """Geeft (actie, richting, kans, redenen, onzekerheden, verandert-als)."""
     reasons, unc, changes = [], [], []
+    if cluster.get("impact") == "Medium":
+        d = "neutraal" if s is None or abs(s) < 0.5 else DIR_NL[1 if s > 0 else -1]
+        return ("NO TRADE", d, "laag",
+                ["Oranje nieuws: in de terugtest (mei–nov 2026, 33 trades) gaf handelen op oranje nieuws verlies, "
+                 "bij elke stopgrootte."],
+                ["De beweging van goud na oranje nieuws is meestal te klein om de spread terug te verdienen."],
+                ["Alleen als de terugtest of de live meting later wel een voordeel laat zien."])
     numeric = s is not None
-    exp_dir = (1 if s > 0 else -1) if numeric and abs(s) >= 0.5 else 0
+    min_s = RED_MIN_SURPRISE if cluster.get("impact") == "High" else 0.5
+    exp_dir = (1 if s > 0 else -1) if numeric and abs(s) >= min_s else 0
     min_r = 0.3 if stage == "post" else 0.5
 
     if rx is None:
@@ -580,12 +591,12 @@ def _sized(cfg, ctx, entry, stop, target, news):
     return sz, rk.describe(sz, acc)
 
 
-def _conditions(cluster):
+def _conditions(cluster, factor=1.0):
     p = cluster["primary"]
     info = ev.classify(p["title"])
     numeric = bool(info["polarity"] and p["forecast_v"] is not None and info["threshold"])
     if numeric:
-        f, th, u = p["forecast_v"], info["threshold"], p["unit"]
+        f, th, u = p["forecast_v"], info["threshold"] * factor, p["unit"]
         lo, hi = ev.fmt_value(f - th, u), ev.fmt_value(f + th, u)
         if info["polarity"] > 0:   # hoger = slecht voor goud
             bull, bear = f"het cijfer ≤ {lo} is", f"het cijfer ≥ {hi} is"
@@ -606,29 +617,31 @@ def event_plan(cluster, ctx, cfg):
     acc = rk.account(cfg)
     t = parse_iso(cluster["time"])
     hhmm = fmt_local(t, tz, False)
-    hold = int(tac.get("news_entry_hold_minutes", 5))
+    hold = int(tac.get("news_entry_hold_minutes", 15))
     max_hold = int(tac.get("news_entry_max_minutes", 15))
     close_at = fmt_local(t + timedelta(minutes=hold), tz, False)
     max_at = fmt_local(t + timedelta(minutes=max_hold), tz, False)
-    info, numeric, bull, bear, between = _conditions(cluster)
+    info, numeric, bull, bear, between = _conditions(
+        cluster, RED_MIN_SURPRISE if cluster["impact"] == "High" else 1.0)
     bias, score, why = pre_bias(ctx)
     a15 = ctx.get("atr_m15") or (ctx.get("atr_h1") or 0) / 2
     price = ctx["price"]
     steps = []
 
-    # 1. instappen op het nieuws: direct na het cijfer, kort vasthouden
-    if tac.get("news_entry", True) and numeric and price and a15:
+    # 1. instappen op het nieuws (alleen rood): direct na het cijfer, ruime stop, na 15 min sluiten.
+    #    Terugtest mei-nov 2026: richting 14/18 goed; krappe stops werden door de eerste uitschieters geraakt.
+    if tac.get("news_entry", True) and numeric and price and a15 and cluster["impact"] == "High":
+        sd = max(float(tac.get("red_stop_min_usd", 20)), float(tac.get("red_stop_atr15", 3)) * a15)
         for side, cond in (("BUY", bull), ("SELL", bear)):
             sgn = 1 if side == "BUY" else -1
-            stop, target = price - sgn * a15, price + sgn * 1.5 * a15
-            sz, money_txt = _sized(cfg, ctx, price, stop, target, news=True)
+            stop = price - sgn * sd
+            sz, money_txt = _sized(cfg, ctx, price, stop, None, news=True)
             steps.append(_step(
-                side, hhmm, price, stop, target,
+                side, hhmm, price, stop, None,
                 f"Om {hhmm}, zodra {cond}: direct {side} {rk.lots_str(sz['lots'])} rond de prijs op dat moment "
-                f"(nu ±{usd(price, 0)}). Stop {usd(a15)} {'onder' if side == 'BUY' else 'boven'} je instap, doel "
-                f"{usd(1.5 * a15)} {'erboven' if side == 'BUY' else 'eronder'}. Uitstappen: doel geraakt → klaar. "
-                f"Om {close_at} niet in de plus → sluiten. Wel {usd(a15)} of meer in de plus → stop naar je "
-                f"instapprijs (dan kun je niet meer verliezen) en laten lopen tot uiterlijk {max_at}. {money_txt}",
+                f"(nu ±{usd(price, 0)}). Stop {usd(sd)} {'onder' if side == 'BUY' else 'boven'} je instap: ruim, "
+                f"omdat goud in de eerste minuten vaak eerst de verkeerde kant op schiet. Geen vast doel: sluit om "
+                f"{close_at}, met winst of verlies. {money_txt}",
                 (bias == "bullish") == (side == "BUY") and bias != "neutraal",
                 "nieuws", sz, cond))
 
@@ -656,6 +669,14 @@ def event_plan(cluster, ctx, cfg):
             steps.append(st)
 
     steps.sort(key=lambda x: (not x["preferred"], x["side"], x["kind"] != "nieuws"))
+    if cluster["impact"] == "Medium" and not tac.get("orange_trade", False):
+        return {"bias": bias, "score": round(score, 1), "bias_reasons": why, "time": hhmm, "steps": [],
+                "headline": (f"Om {hhmm}: oranje nieuws, alleen ter info. Advies: niet handelen. In de terugtest "
+                             "(mei–nov 2026, 33 trades) gaf oranje nieuws bij elke aanpak verlies."),
+                "note": ("Wil je toch meekijken: valt het cijfer duidelijk hoger uit dan verwacht, dan zakt goud "
+                         "meestal iets; lager dan verwacht, dan stijgt het meestal iets. De bewegingen zijn vaak te "
+                         "klein voor de spread."),
+                "risk_notes": rk.warnings(acc), "between": None, "price_ref": price}
     side = {"bullish": "BUY", "bearish": "SELL"}.get(bias)
     if not numeric and tac.get("news_entry", True):
         head = (f"Om {hhmm}: {info['plain']}. Geen cijfer om direct op in te springen; "
@@ -848,6 +869,25 @@ def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cf
     r["summary"] = post_sentences(cluster, actuals, s, rx, action, reasons, ctx)
     r["watch"] = watch_list(ctx)
     r["plan"] = trade_plan(action, rx, ctx, reasons, changes, cfg)
+    if cluster.get("impact") == "High":
+        # rood nieuws: de geteste aanpak is instappen op het nieuws zelf; later instappen werkte niet
+        hold = int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15))
+        t_ev = parse_iso(cluster["time"])
+        close_at = fmt_local(t_ev + timedelta(minutes=hold), tz, False)
+        if s is not None and abs(s) >= RED_MIN_SURPRISE:
+            side = "BUY" if s > 0 else "SELL"
+            head = (f"Instap volgens plan was om {fmt_local(t_ev, tz, False)}: {side}. Heb je die genomen: houd je "
+                    f"stop aan en sluit om {close_at}. Nu nog instappen: niet doen.")
+            bias = "bullish" if s > 0 else "bearish"
+        else:
+            head = ("Het cijfer lag dicht bij de verwachting: volgens het plan geen trade. Nu instappen: niet doen.")
+            bias = "neutraal"
+        r["plan"] = {"bias": bias, "headline": head, "steps": [], "risk_notes": r["plan"].get("risk_notes", []),
+                     "bias_reasons": [f"Verrassing {num(s, 2, True) if s is not None else 'n.b.'} "
+                                      f"(drempel ±{RED_MIN_SURPRISE})."],
+                     "note": "Later instappen (na bevestiging, of een tweede trade) gaf in de terugtest verlies."}
+        r["conclusion"]["action"] = "NO TRADE"
+        r["conclusion"]["opportunity"] = head
     if previous and previous.get("conclusion", {}).get("action") != action:
         unc.insert(0, f"Conclusie gewijzigd t.o.v. T+5 ({previous['conclusion']['action']} → {action}).")
     r["reasons"], r["uncertainties"], r["changes_if"] = reasons, unc, changes
@@ -877,7 +917,7 @@ def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cf
     r["missing"] = ctx["missing"] + ctx["errors"] + actual_errors
     r["price"] = rx["price"] if rx else ctx["price"]
     r["signal"] = {"action": action, "price": r["price"], "ref": rx["ref"] if rx else None} \
-        if action != "NO TRADE" else None
+        if r["conclusion"]["action"] != "NO TRADE" else None
     return finalize(r)
 
 

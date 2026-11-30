@@ -34,12 +34,16 @@
   "tactics": {
     "_uitleg": "Welke soorten trades het systeem uitwerkt.",
     "news_entry": true,
-    "_news_entry": "Instappen direct na het cijfer. Doel 1,5x de stop. Na 5 min niet in de plus: sluiten. Wel in de plus: stop naar instap en uiterlijk na 15 min sluiten.",
-    "news_entry_hold_minutes": 5,
-    "after_confirmation": true,
+    "_news_entry": "Rood nieuws: direct instappen na het cijfer, stop minimaal $20 (of 3x de normale kwartierbeweging), na 15 minuten sluiten. Gebaseerd op de terugtest mei-nov 2026.",
+    "news_entry_hold_minutes": 15,
+    "after_confirmation": false,
     "day_trade": false,
     "_day_trade": "Uit sinds 30-11-2026: terugtest 2021-2026 (6 jaar uurkoersen) toonde voor dagtrade-regels geen voordeel na kosten; de doorbraakregel die hier werd gebruikt was de slechtste (28% winst).",
-    "news_entry_max_minutes": 15
+    "red_stop_min_usd": 20,
+    "red_stop_atr15": 3,
+    "orange_trade": false,
+    "_after_confirmation": "Uit: wachten op bevestiging gaf in de terugtest verlies.",
+    "_orange_trade": "Uit: oranje nieuws gaf in de terugtest bij elke aanpak verlies; alleen ter info."
   },
   "calendar": {
     "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",
