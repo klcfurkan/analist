@@ -1,10 +1,11 @@
 """Marktdata: live goudprijs, candles, dollar en rente.
 
 Bronnen (zonder betaalde abonnementen):
-- Live XAU/USD: gold-api.com (zelfde bron als de goudprijswebsite).
-- Candles: Twelve Data XAU/USD als TWELVEDATA_API_KEY is ingesteld, anders
-  Binance PAXG/USDT. PAXG (1 token = 1 troy ounce goud) volgt goud nauw maar
-  noteert iets anders; de candles worden geschaald naar de spotprijs.
+- XAU/USD (prijs en candles): Twelve Data als TWELVEDATA_API_KEY is ingesteld.
+  Anders Binance PAXG/USDT plus een vaste correctie (`market.paxg_offset_usd`):
+  PAXG (1 token = 1 troy ounce goud) beweegt mee met goud maar noteert een paar
+  dollar anders. De correctie is afgestemd op de koers van de broker.
+  (gold-api.com wordt niet meer gebruikt: die lag ±$27 boven de brokerkoers.)
 - Dollar: EUR/USD (Twelve Data of Binance EUR/USDT als benadering).
 - Rente: FRED (dagcijfers, één werkdag vertraging).
 """
@@ -15,9 +16,10 @@ from datetime import datetime, timedelta
 
 from .util import UTC, FetchError, http, http_json, now_utc
 
-GOLD_API = "https://api.gold-api.com/price/XAU"
 BINANCE = "https://data-api.binance.vision/api/v3/klines"
+BINANCE_PRICE = "https://data-api.binance.vision/api/v3/ticker/price"
 TWELVE = "https://api.twelvedata.com/time_series"
+TWELVE_PRICE = "https://api.twelvedata.com/price"
 FRED = "https://fred.stlouisfed.org/graph/fredgraph.csv"
 TREASURY = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv"
 
@@ -25,9 +27,6 @@ _BIN_IV = {"1m": "1m", "5m": "5m", "15m": "15m", "1h": "1h", "1d": "1d"}
 _TD_IV = {"1m": "1min", "5m": "5min", "15m": "15min", "1h": "1h", "1d": "1day"}
 
 
-def spot():
-    d = http_json(GOLD_API, timeout=15)
-    return {"price": float(d["price"]), "updated": d.get("updatedAt"), "source": "gold-api.com"}
 
 
 def _binance(symbol, interval, limit, start_ms=None):
@@ -61,26 +60,40 @@ class Market:
     """Haalt marktdata op en onthoudt fouten, zodat rapporten eerlijk kunnen
     melden wat ontbreekt."""
 
-    def __init__(self):
+    def __init__(self, paxg_offset=0.0):
         self.td_key = os.environ.get("TWELVEDATA_API_KEY") or None
+        self.offset = float(paxg_offset or 0.0)
         self.errors = []
         self.notes = []
         self._spot = None
-        self._scale = None
         self._cache = {}
+        if not self.td_key:
+            self.notes.append(f"Koers via PAXG/USDT {'+' if self.offset >= 0 else '−'} ${abs(self.offset):.2f} "
+                              "(correctie afgestemd op de brokerkoers).")
+
+    @classmethod
+    def from_cfg(cls, cfg):
+        return cls((cfg.get("market") or {}).get("paxg_offset_usd", 0.0))
 
     @property
     def source(self):
-        return "Twelve Data XAU/USD" if self.td_key else "Binance PAXG/USDT (geschaald naar spot)"
+        return "Twelve Data XAU/USD" if self.td_key else f"Binance PAXG/USDT + correctie ${self.offset:.2f}"
 
     def spot(self):
         if self._spot is None:
             try:
-                self._spot = spot()
-            except FetchError as e:
+                if self.td_key:
+                    d = http_json(f"{TWELVE_PRICE}?symbol=XAU/USD&apikey={self.td_key}", timeout=15)
+                    if "price" not in d:
+                        raise FetchError(f"Twelve Data: {str(d.get('message', 'geen prijs'))[:80]}")
+                    self._spot = float(d["price"])
+                else:
+                    d = http_json(f"{BINANCE_PRICE}?symbol=PAXGUSDT", timeout=15)
+                    self._spot = float(d["price"]) + self.offset
+            except (FetchError, KeyError, ValueError) as e:
                 self.errors.append(f"Live goudprijs niet beschikbaar ({e})")
-                self._spot = {}
-        return self._spot.get("price")
+                self._spot = 0.0
+        return self._spot or None
 
     def gold(self, interval, limit, start=None):
         key = ("gold", interval, limit, start)
@@ -93,29 +106,16 @@ class Market:
             else:
                 cs = _binance("PAXGUSDT", interval, limit,
                               start.timestamp() * 1000 if start else None)
-                cs = self._scaled(cs)
+                cs = self._shifted(cs)
         except FetchError as e:
             self.errors.append(f"Candles {interval} niet beschikbaar ({e})")
         self._cache[key] = cs
         return cs
 
-    def _scaled(self, cs):
-        """Schaal PAXG naar de spotprijs, zoals op de goudprijswebsite."""
-        if self._scale is None:
-            sp = self.spot()
-            try:
-                last = _binance("PAXGUSDT", "1m", 1)[-1]["c"]
-            except (FetchError, IndexError):
-                last = None
-            if sp and last:
-                self._scale = sp / last
-                self.notes.append(f"PAXG-candles geschaald met factor {self._scale:.4f} "
-                                  f"(PAXG {last:.2f} vs spot {sp:.2f}).")
-            else:
-                self._scale = 1.0
-                self.notes.append("PAXG-candles niet geschaald: spotprijs ontbrak.")
-        s = self._scale
-        return [{"t": c["t"], "o": c["o"] * s, "h": c["h"] * s, "l": c["l"] * s, "c": c["c"] * s} for c in cs]
+    def _shifted(self, cs):
+        """PAXG-candles plus de vaste correctie naar de brokerkoers."""
+        o = self.offset
+        return [{"t": c["t"], "o": c["o"] + o, "h": c["h"] + o, "l": c["l"] + o, "c": c["c"] + o} for c in cs]
 
     def eurusd(self, interval="1h", limit=150):
         key = ("eurusd", interval, limit)

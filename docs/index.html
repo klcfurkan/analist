@@ -242,9 +242,11 @@ function latestReport(){ return ((S.idx && S.idx.reports) || [])[0]; }
 // ---------- live prijs en grafiekdata (zelfde bronnen als de goudprijswebsite) ----------
 async function price(){
   try {
-    const d = await (await fetch("https://api.gold-api.com/price/XAU", {cache:"no-store"})).json();
-    S.spot = d.price;
-    document.getElementById("px").textContent = usd(d.price);
+    // PAXG + correctie naar de brokerkoers (zelfde bron en correctie als de analyses)
+    const d = await (await fetch("https://data-api.binance.vision/api/v3/ticker/price?symbol=PAXGUSDT", {cache:"no-store"})).json();
+    const off = (S.cfg && S.cfg.market && S.cfg.market.paxg_offset_usd) || 0;
+    S.spot = +d.price + off;
+    document.getElementById("px").textContent = usd(S.spot);
     const c = S.market && S.market.change_today;
     const el = document.getElementById("pxc");
     if (c != null) { el.className = "chip " + (c > 0.02 ? "up" : c < -0.02 ? "down" : "flat"); el.textContent = (c > 0 ? "▲ +" : c < 0 ? "▼ " : "") + c.toFixed(2).replace(".", ",") + "% vandaag"; }
@@ -253,9 +255,8 @@ async function price(){
 async function candles(){
   try {
     const rows = await (await fetch("https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=48", {cache:"no-store"})).json();
-    const last = +rows[rows.length - 1][4];
-    const k = S.spot ? S.spot / last : 1;   // geschaald naar de spotprijs
-    S.candles = rows.map(r => ({t: r[0], c: +r[4] * k}));
+    const off = (S.cfg && S.cfg.market && S.cfg.market.paxg_offset_usd) || 0;   // correctie naar brokerkoers
+    S.candles = rows.map(r => ({t: r[0], c: +r[4] + off}));
     const el = document.getElementById("chart"); if (el) el.innerHTML = chartSVG();
     bindChart();
   } catch(e) { const el = document.getElementById("chart"); if (el) el.innerHTML = `<p class="empty">Grafiek niet beschikbaar.</p>`; }
@@ -511,7 +512,7 @@ function vInfo(){
     <li>30 min na rood nieuws (FOMC 45 min): houdt de beweging stand?</li></ul></section>
     <section class="card"><h2>Bronnen en beperkingen</h2><ul class="r small">
     <li>Kalender: Forex Factory. Cijfers: BLS (CPI, PPI, NFP, werkloosheid, lonen); bij andere events alleen de koersreactie.</li>
-    <li>Koers: gold-api.com; grafiek en techniek op PAXG (Binance), geschaald naar de spotprijs. Niet exact de koers of spread van je broker.</li>
+    <li>Koers, grafiek en techniek: PAXG (Binance) plus een vaste correctie, afgestemd op de koers in je Vantage MT5. Kan een paar dollar afwijken; controleer niveaus vóór instap in MT5.</li>
     <li>Dollar: EUR/USD. Rente: US Treasury (dagcijfers).</li>
     <li>Er is geen quotum: geen goede kans = niet handelen.</li></ul></section>
     <section class="card"><h2>Status</h2>
@@ -541,7 +542,7 @@ setInterval(() => document.querySelectorAll("[data-cd]").forEach(el => el.textCo
 setInterval(() => { if (!location.hash.startsWith("#rapport/")) load(); }, 60000);
 setInterval(() => { S.candles = null; }, 10 * 60000);
 setInterval(price, 15000);
-price().then(load);
+load().then(price);
 </script>
 </body>
 </html>

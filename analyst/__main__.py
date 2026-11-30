@@ -70,7 +70,7 @@ def cmd_plan():
 
     mk = st.read("market.json", {}) or {}
     if not mk.get("updated") or now - parse_iso(mk["updated"]) >= timedelta(minutes=29):
-        ctx = analysis.build_context(Market(), now, cfg)
+        ctx = analysis.build_context(Market.from_cfg(cfg), now, cfg)
         st.write("market.json", analysis.market_summary(ctx))
 
     schedule, cls = calendar.build_schedule(cal, cfg, now)
@@ -96,7 +96,7 @@ def run_moment(m, cfg, st, now):
     news = st.read("news.json", {}) or {}
     _, cls = calendar.build_schedule(cal, cfg, now)
     cluster = next((c for c in cls if c["id"] == m["cluster"]), None)
-    market = Market()
+    market = Market.from_cfg(cfg)
     kind = m["kind"]
 
     if kind == "daily":
@@ -269,7 +269,7 @@ def cmd_selftest():
         return f"{len(calendar.fetch_ff())} events in de weekfeed"
 
     def mkt():
-        m = Market()
+        m = Market.from_cfg(load_cfg())
         p, h1, r = m.spot(), m.gold("1h", 50), m.rates()
         if m.errors:
             raise RuntimeError("; ".join(m.errors))
