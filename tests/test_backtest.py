@@ -55,13 +55,17 @@ class TestBacktest(unittest.TestCase):
         rel = backtest.build_events(weeks, CFG)
         c = [x for x in calendar.clusters(rel) if x["time"].startswith("2026-10-02")][0]
         t = dt("2026-10-02T12:30:00")
-        m1 = candles(t, 240, [-0.8] * 70)   # synthetisch: goud zakt gestaag
+        m1 = candles(t, 240, [-1.5] + [-0.8] * 69)   # synthetisch: goud zakt gestaag
         row = backtest.evaluate_cluster(c, m1, 1.5)
         self.assertEqual(row["call"], "omlaag")
         self.assertTrue(row["hits"]["5"] and row["hits"]["60"])
         self.assertGreater(row["A"]["usd"], 0)
         self.assertEqual(row["A"]["exit"], "doel")
         self.assertIsNotNone(row["B"]["usd"])
+        self.assertEqual(row["C"]["side"], "SELL")   # eerste minuut omlaag -> meegaan = SELL
+        s = backtest.summarize([row])
+        self.assertEqual(s["C"]["trades"], 1)
+        self.assertIn("helften", s)
 
     def test_in_line_number_is_no_trade(self):
         weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],

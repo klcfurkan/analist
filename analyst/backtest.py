@@ -15,7 +15,11 @@ Zonder vooruit te kijken:
   Optie B  wachten op bevestiging: instappen zodra goud binnen 3 minuten
            0,5x de normale kwartierbeweging de goede kant op is, maar niet als
            het al verder dan 2,5x is gegaan
-  Beide met dezelfde uitstapregels als live: stop 1x ATR(M15), doel 1,5x;
+  Optie C  meegaan met de eerste beweging: na 1 minuut instappen in de richting
+           waarin goud al 0,3x de normale kwartierbeweging bewoog (ook zonder cijfer)
+  Optie D  tegen de eerste piek in: schoot goud in de eerste 2 minuten meer dan
+           1x de normale kwartierbeweging één kant op, dan na 2 minuten de andere kant op
+  Alle opties met dezelfde uitstapregels als live: stop 1x ATR(M15), doel 1,5x;
   na 5 min niet in de plus = sluiten; wel 1x in de plus = stop naar instap,
   uiterlijk na 15 min sluiten. Raakt een minuut zowel stop als doel, dan telt
   de stop (voorzichtig).
@@ -153,14 +157,11 @@ def evaluate_cluster(cluster, m1, spread):
     s, parts, conflict = analysis.surprise(cluster, acts)
     p = cluster["primary"]
     row = {"time": cluster["time"], "title": cluster["title"], "impact": cluster["impact"],
-           "primary": p["title"], "forecast": p["forecast"],
+           "primary": p["title"], "group": ev.classify(p["title"])["group"], "forecast": p["forecast"],
            "actual": (ev.fmt_value(acts[p["id"]]["value"], p["unit"]) if p["id"] in acts else None),
            "surprise": round(s, 2) if s is not None else None, "conflict": conflict}
-    if s is None:
-        row["call"] = "geen cijfer"
-        return row
-    side = 0 if abs(s) < 0.5 else (1 if s > 0 else -1)
-    row["call"] = {1: "omhoog", -1: "omlaag", 0: "niet handelen"}[side]
+    side = 0 if s is None or abs(s) < 0.5 else (1 if s > 0 else -1)
+    row["call"] = "geen cijfer" if s is None else {1: "omhoog", -1: "omlaag", 0: "niet handelen"}[side]
     t_ms = parse_iso(cluster["time"]).timestamp() * 1000
     after = [c for c in m1 if c["t"] >= t_ms]
     a15 = atr15_before(m1, t_ms)
@@ -172,6 +173,21 @@ def evaluate_cluster(cluster, m1, spread):
     row["moves"] = {str(h): round(after[min(h, len(after)) - 1]["c"] - ref, 2) for h in HORIZONS}
     row["max_up"] = round(max(c["h"] for c in after[:15]) - ref, 2)
     row["max_down"] = round(ref - min(c["l"] for c in after[:15]), 2)
+    # optie C: meegaan met de eerste minuut
+    first = after[0]["c"] - ref
+    row["C"] = {"usd": None, "exit": "eerste minuut te klein"}
+    if abs(first) >= 0.3 * a15:
+        cs = 1 if first > 0 else -1
+        pnl, why = simulate(after, cs, after[0]["c"], a15, spread, start_idx=1)
+        row["C"] = {"usd": round(pnl, 2), "exit": why, "side": "BUY" if cs > 0 else "SELL"}
+    # optie D: tegen een grote eerste piek in
+    up2 = max(c["h"] for c in after[:2]) - ref
+    dn2 = ref - min(c["l"] for c in after[:2])
+    row["D"] = {"usd": None, "exit": "geen grote piek"}
+    if max(up2, dn2) >= a15:
+        ds = -1 if up2 >= dn2 else 1
+        pnl, why = simulate(after, ds, after[1]["c"], a15, spread, start_idx=2)
+        row["D"] = {"usd": round(pnl, 2), "exit": why, "side": "BUY" if ds > 0 else "SELL"}
     if side == 0:
         return row
     row["hits"] = {h: (v * side > 0) for h, v in row["moves"].items()}
@@ -207,6 +223,27 @@ def summarize(rows, eurusd=1.09):
                     "gemiddeld_eur_001": round(sum(xs) / len(xs) / eurusd, 2) if xs else 0.0}
     nt = [r for r in rows if r.get("call") == "niet handelen" and r.get("moves")]
     out["niet_handelen_gem_beweging_15m"] = round(sum(abs(r["moves"]["15"]) for r in nt) / len(nt), 2) if nt else None
+
+    def opt_stats(rs, opt):
+        xs = [r[opt]["usd"] for r in rs if r.get(opt) and r[opt].get("usd") is not None]
+        return {"trades": len(xs), "winst": sum(1 for x in xs if x > 0),
+                "totaal_eur_001": round(sum(xs) / eurusd, 2) if xs else 0.0}
+    for opt in ("C", "D"):
+        out[opt] = opt_stats(rows, opt)
+        xs = [r[opt]["usd"] for r in rows if r.get(opt) and r[opt].get("usd") is not None]
+        out[opt]["gemiddeld_eur_001"] = round(sum(xs) / len(xs) / eurusd, 2) if xs else 0.0
+    # eerste en tweede helft van de periode (een echte voorsprong moet in beide zichtbaar zijn)
+    srt = sorted(rows, key=lambda r: r["time"])
+    half = len(srt) // 2
+    out["helften"] = {name: {opt: opt_stats(part, opt) for opt in ("A", "B", "C", "D")}
+                      for name, part in (("eerste", srt[:half]), ("tweede", srt[half:]))}
+    # per soort nieuws en per impact
+    out["per_soort"] = {}
+    for g in sorted({r.get("group") or "overig" for r in rows}):
+        part = [r for r in rows if (r.get("group") or "overig") == g]
+        out["per_soort"][g] = {opt: opt_stats(part, opt) for opt in ("A", "C", "D")}
+    out["per_impact"] = {imp: {opt: opt_stats([r for r in rows if r.get("impact") == imp], opt)
+                               for opt in ("A", "C", "D")} for imp in ("High", "Medium")}
     return out
 
 
@@ -244,10 +281,9 @@ def run(cfg, market, start, end, log=print):
         t = parse_iso(c["time"])
         if t > datetime.now(UTC) - timedelta(minutes=70):
             continue
-        has_number = any(e.get("actual_v") is not None and e["forecast_v"] is not None for e in c["events"])
-        m1 = fetch_minutes(market, t) if has_number else []
+        m1 = fetch_minutes(market, t)
         rows.append(evaluate_cluster(c, m1, spread))
-        if has_number and market.td_key:
+        if market.td_key:
             time.sleep(8)   # Twelve Data: max 8 verzoeken per minuut
     return {"generated": iso(datetime.now(UTC)), "period": [start, end], "source": market.source,
             "spread_news_usd": spread, "summary": summarize(rows), "rows": rows}

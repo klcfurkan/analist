@@ -338,6 +338,7 @@ def cmd_backtest(start, end):
     cfg, st = load_cfg(), store()
     res = backtest.run(cfg, Market.from_cfg(cfg), start, end)
     st.write("backtest.json", res)
+    st.write(f"backtest_{start}_{end}.json", res)
     print(json.dumps(res["summary"], ensure_ascii=False, indent=1))
     for r in res["rows"]:   # ook in het log, als reserve
         print("RIJ " + json.dumps(r, ensure_ascii=False))
