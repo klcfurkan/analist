@@ -11,13 +11,16 @@ CFG = json.loads((ROOT / "config.json").read_text())
 T = dt("2026-12-04T13:30:00")
 
 
-def nfp_cluster(forecast="92K", ur="4.1%"):
+def nfp_cluster(forecast="92K", ur="4.1%", impact=None):
     raw = [{"title": "Non-Farm Employment Change", "country": "USD", "date": "2026-12-04T08:30:00-05:00",
             "impact": "High", "forecast": forecast, "previous": "165K"},
            {"title": "Unemployment Rate", "country": "USD", "date": "2026-12-04T08:30:00-05:00",
             "impact": "High", "forecast": ur, "previous": "4.1%"}]
     rel, _ = calendar.select(calendar.normalize(raw), CFG)
-    return calendar.clusters(rel)[0]
+    c = calendar.clusters(rel)[0]
+    if impact:   # beslislogica los van de regels voor rood/oranje testen
+        c["impact"] = impact
+    return c
 
 
 def post(cluster, values, path, stage="post", minutes=5):
@@ -35,8 +38,23 @@ def post(cluster, values, path, stage="post", minutes=5):
 class TestDecisions(unittest.TestCase):
     """ATR(M15) van de nep-markt is ±2 dollar; de paden zijn in dollars per minuut."""
 
-    def test_strong_nfp_and_falling_gold_gives_sell(self):
+    def test_red_post_points_to_plan_entry_not_new_trade(self):
         r = post(nfp_cluster(), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
+                 [-1.0, -1.0, -0.5, 0.2, -0.3])
+        self.assertEqual(r["conclusion"]["action"], "NO TRADE")
+        self.assertEqual(r["plan"]["bias"], "bearish")
+        self.assertIn("SELL", r["plan"]["headline"])
+        self.assertIn("14:45", r["plan"]["headline"])   # 15 minuten na 14:30
+        self.assertIsNone(r["signal"])
+
+    def test_orange_is_always_no_trade(self):
+        r = post(nfp_cluster(impact="Medium"), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
+                 [-1.0, -1.0, -0.5, 0.2, -0.3])
+        self.assertEqual(r["conclusion"]["action"], "NO TRADE")
+        self.assertIn("terugtest", r["reasons"][0])
+
+    def test_strong_nfp_and_falling_gold_gives_sell(self):
+        r = post(nfp_cluster(impact="Low"), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
                  [-1.0, -1.0, -0.5, 0.2, -0.3])
         self.assertEqual(r["conclusion"]["action"], "SELL")
         self.assertEqual(r["conclusion"]["direction"], "bearish")
@@ -69,7 +87,7 @@ class TestDecisions(unittest.TestCase):
         self.assertEqual(r["conclusion"]["action"], "NO TRADE")
 
     def test_weak_nfp_rising_gold_gives_buy(self):
-        r = post(nfp_cluster(), {"Non-Farm Employment Change": -20, "Unemployment Rate": 4.3},
+        r = post(nfp_cluster(impact="Low"), {"Non-Farm Employment Change": -20, "Unemployment Rate": 4.3},
                  [1.0, 0.8, 0.6, -0.2, 0.3])
         self.assertEqual(r["conclusion"]["action"], "BUY")
 
@@ -78,9 +96,9 @@ class TestDecisions(unittest.TestCase):
         self.assertEqual(r["conclusion"]["action"], "NO TRADE")
 
     def test_confirm_without_number_strong_move(self):
-        r = post(nfp_cluster(), {}, [-0.4] * 30, stage="confirm", minutes=30)
+        r = post(nfp_cluster(impact="Low"), {}, [-0.4] * 30, stage="confirm", minutes=30)
         self.assertEqual(r["conclusion"]["action"], "NO TRADE")  # > 3,5× ATR = doorgeschoten
-        r = post(nfp_cluster(), {}, [-0.15] * 25, stage="confirm", minutes=30)
+        r = post(nfp_cluster(impact="Low"), {}, [-0.15] * 25, stage="confirm", minutes=30)
         self.assertEqual(r["conclusion"]["action"], "SELL")
         self.assertEqual(r["conclusion"]["probability"], "laag")
 

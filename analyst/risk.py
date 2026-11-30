@@ -44,6 +44,10 @@ def size(acc, entry, stop, target, price, eurusd, news=False):
     too_small = lots < acc["min_lot"]
     if too_small:
         lots = acc["min_lot"]
+        # binnen het maximum (risk_max_eur) is de kleinste positie wel acceptabel
+        max_b = acc.get("risk_max_eur")
+        if max_b and _to_acc(risk_dist * oz * lots, eurusd, acc) <= float(max_b):
+            too_small = False
 
     def money(l):
         loss = _to_acc(risk_dist * oz * l, eurusd, acc)
@@ -96,8 +100,9 @@ def describe(sz, acc):
          + (f", mogelijke winst {money(sz['gain'], cur)}" if sz["gain"] is not None else "")
          + f", spread ±{money(sz['spread_cost'], cur)}, marge {money(sz['margin'], cur)}.")
     if sz["too_small"]:
-        s += (f" Let op: zelfs de kleinste positie ({lots_str(acc['min_lot'])}) riskeert hier meer dan je "
-              f"ingestelde {money(sz['risk_budget'], cur)}.")
+        limit = acc.get("risk_max_eur") or sz["risk_budget"]
+        s += (f" Let op: zelfs de kleinste positie ({lots_str(acc['min_lot'])}) riskeert hier "
+              f"{money(sz['loss'], cur)}, meer dan je maximum van {money(limit, cur)}.")
     return s
 
 
