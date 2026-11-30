@@ -77,6 +77,11 @@ na de melding op het dashboard verschijnen.
 
 ## Instellingen
 
+- `account`: je Vantage-account (type, valuta, saldo, risico per trade, leverage, spread, sluittijd). Alleen
+  gebruikt om lotsize, risico, mogelijke winst, spreadkosten en marge in euro's uit te rekenen.
+- `tactics`: welke trades het systeem uitwerkt: instappen op het nieuws (`news_entry`, met
+  `news_entry_hold_minutes`), na bevestiging (`after_confirmation`) en dagtrades (`day_trade`).
+
 In [`config.json`](config.json), aan te passen via GitHub op je iPhone:
 
 - `warning_minutes`: waarschuwing vooraf per impact (`High` = rood, `Medium` = oranje), 15/30/60.

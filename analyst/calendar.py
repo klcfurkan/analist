@@ -79,7 +79,7 @@ def clusters(relevant):
 # ---------- planning ----------
 
 # hoe lang na het geplande moment een analyse nog zinvol is (minuten)
-GRACE = {"daily": 120, "warning": 25, "post": 20, "confirm": 30, "eval": 90}
+GRACE = {"daily": 120, "warning": 25, "ready": 4, "post": 20, "confirm": 30, "eval": 90}
 
 
 def _is_speech(cluster):
@@ -115,6 +115,9 @@ def build_schedule(calendar, cfg, now):
                             "at": iso(at), "impact": c["impact"], "title": c["title"]})
 
         add("warning", t - timedelta(minutes=warn))
+        ready = int(cfg["warning_minutes"].get("ready_minutes", 0) or 0)
+        if ready and ready < warn and not speech:
+            add("ready", t - timedelta(minutes=ready))
         if not speech:
             add("post", t + timedelta(minutes=5))
         if high or speech:

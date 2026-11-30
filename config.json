@@ -1,38 +1,79 @@
 {
   "_uitleg": "Instellingen van de analist. Pas waarden aan via GitHub (ook op je iPhone) en commit; de volgende run gebruikt ze.",
-
   "timezone": "Europe/Amsterdam",
   "dashboard_url": "https://klcfurkan.github.io/analist/",
-
+  "account": {
+    "_uitleg": "Je handelsaccount. Alleen gebruikt om lotsize, risico en marge uit te rekenen; het systeem kan niet bij je account. Waarden met 'controleren' staan in MT5: rechtermuisklik op XAUUSD > Specificatie.",
+    "broker": "Vantage",
+    "type": "Standard",
+    "currency": "EUR",
+    "balance": 100,
+    "risk_pct": 15,
+    "leverage": 500,
+    "_leverage": "controleren",
+    "contract_oz": 100,
+    "min_lot": 0.01,
+    "lot_step": 0.01,
+    "spread_normal_usd": 0.3,
+    "spread_news_usd": 1.5,
+    "_spread": "schatting, controleren in MT5 (Market Watch, kolom Spread)",
+    "stop_out_pct": 50,
+    "_stop_out": "controleren",
+    "close_before": "22:45",
+    "_close_before": "geen posities 's nachts open (swap); rollover bij Vantage rond 23:00 NL"
+  },
+  "tactics": {
+    "_uitleg": "Welke soorten trades het systeem uitwerkt.",
+    "news_entry": true,
+    "_news_entry": "Instappen op het moment van het nieuws en na 1-5 minuten sluiten.",
+    "news_entry_hold_minutes": 2,
+    "after_confirmation": true,
+    "day_trade": true,
+    "_day_trade": "Dagtrade-idee in de analyse van 08:00, ook op dagen zonder nieuws."
+  },
   "calendar": {
     "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",
-    "currencies": ["USD"],
-    "impacts": ["High", "Medium"],
-    "context": {"EUR": ["High"], "CNY": ["High"], "All": ["High", "Medium"]},
+    "currencies": [
+      "USD"
+    ],
+    "impacts": [
+      "High",
+      "Medium"
+    ],
+    "context": {
+      "EUR": [
+        "High"
+      ],
+      "CNY": [
+        "High"
+      ],
+      "All": [
+        "High",
+        "Medium"
+      ]
+    },
     "refresh_minutes": 60
   },
-
   "warning_minutes": {
-    "_uitleg": "Waarschuwing vooraf in minuten. Kies 15, 30 of 60.",
+    "_uitleg": "Waarschuwing vooraf in minuten (15, 30 of 60). ready_minutes = laatste 'klaarzetten'-melding vlak voor het nieuws (0 = uit).",
     "High": 30,
-    "Medium": 30
+    "Medium": 30,
+    "ready_minutes": 5
   },
-
   "daily_report": {
     "enabled": true,
     "time": "08:00",
     "weekdays_only": true
   },
-
   "notifications": {
     "_uitleg": "Welke meldingen je via ntfy krijgt. Het ntfy-kanaal staat als geheim (NTFY_TOPIC) in GitHub, niet hier.",
     "daily": true,
     "warning": true,
     "post": true,
     "confirm": true,
-    "medium_events": true
+    "medium_events": true,
+    "ready": true
   },
-
   "market": {
     "_uitleg": "Zonder TWELVEDATA_API_KEY gebruikt het systeem PAXG-candles van Binance, geschaald naar de spotprijs.",
     "round_level_step": 25

@@ -93,6 +93,11 @@ main{max-width:720px;margin:0 auto;padding:14px 14px calc(96px + env(safe-area-i
 .lv span{display:block;font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.05em}
 .lv b{font:650 14px var(--mono)}
 .note{font-size:13px;color:var(--muted);margin-top:10px}
+.grp{font-size:13px;font-weight:750;margin:14px 0 8px;color:var(--soft)} .grp:first-of-type{margin-top:0}
+.lv b.neg{color:var(--down)} .lv b.pos{color:var(--up)}
+details.more{margin-top:8px} details.more summary{font-size:13px;font-weight:650;color:var(--gold);cursor:pointer}
+details.more p{margin-top:6px}
+.riskw{margin-top:12px;font-size:13px;padding:10px 12px;border-radius:12px;background:var(--gold-bg);color:var(--ink)}
 
 /* samenvatting */
 ul.sum{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
@@ -204,7 +209,7 @@ const fmtT = (iso, opt) => new Intl.DateTimeFormat("nl-NL", Object.assign({timeZ
 const when = iso => fmtT(iso, {weekday:"short", day:"numeric", month:"short", hour:"2-digit", minute:"2-digit"});
 const hm = iso => fmtT(iso, {hour:"2-digit", minute:"2-digit"});
 const usd = (v, d=2) => v == null ? "—" : "$" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:d, maximumFractionDigits:d});
-const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", post:"Na de cijfers (T+5)", confirm:"Bevestiging", eval:"Evaluatie"};
+const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", ready:"Klaarzetten", post:"Na de cijfers (T+5)", confirm:"Bevestiging", eval:"Evaluatie"};
 const LABEL = {BUY:"Kopen overwegen", SELL:"Verkopen overwegen", "NO TRADE":"Niet handelen"};
 const advCls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
 const BIAS = {bullish:"BULLISH", bearish:"BEARISH", neutraal:"NEUTRAAL"};
@@ -222,6 +227,7 @@ async function getJSON(name){
 async function load(){
   const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json"};
   await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
+  try { S.cfg = await (await fetch((qs.get("cfg") || "https://raw.githubusercontent.com/klcfurkan/analist/main/config.json") + "?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})).json(); } catch(e) {}
   const latest = latestReport();
   if (latest) { try { await report(latest.id); } catch(e) {} }
   document.getElementById("upd").textContent = S.status && S.status.planner ? "bijgewerkt " + hm(S.status.planner) : "nog geen data";
@@ -295,15 +301,28 @@ function hero(r, compact){
     ${!compact && (p.bias_reasons || []).length ? `<ul class="why">${p.bias_reasons.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
   </section>`;
 }
+const KINDS = {nieuws:"Instappen op het nieuws", bevestiging:"Na bevestiging", dagtrade:"Dagtrade"};
+const eur = v => v == null ? "—" : "€" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:2, maximumFractionDigits:2});
+function stepCard(s){
+  const z = s.size || {};
+  return `<div class="step ${esc(s.side)}"><div class="h"><span class="side">${s.side === "BUY" ? "▲ BUY" : "▼ SELL"} · ${esc(s.when)}</span>${s.preferred ? `<span class="tag">voorkeur</span>` : ""}</div>
+    ${s.cond ? `<p class="small"><b>Als ${esc(s.cond)}</b></p>` : ""}
+    <div class="lv"><div><span>Lotsize</span><b>${z.lots != null ? z.lots.toFixed(2).replace(".", ",") : "—"}</b></div>
+      <div><span>Risico</span><b class="neg">${eur(z.loss)}</b></div><div><span>Winst</span><b class="pos">${eur(z.gain)}</b></div></div>
+    <div class="lv"><div><span>Instap</span><b>${usd(s.entry, 0)}</b></div><div><span>Stop</span><b>${s.stop != null ? usd(s.stop, 0) : "—"}</b></div><div><span>Doel</span><b>${usd(s.target, 0)}</b></div></div>
+    <details class="more"><summary>Uitleg en kosten</summary><p class="small">${esc(s.text)}</p>
+      ${z.lots != null ? `<p class="xs muted" style="margin-top:6px">Spread ±${eur(z.spread_cost)} · marge ${eur(z.margin)} (${Math.round(z.margin_pct)}% van je account) · ${eur(z.per_dollar)} per $1 beweging · ter vergelijking 0,10 lot: risico ${eur(z.loss_01)}, marge ${eur(z.margin_01)}${s.rr != null ? " · risico : winst = 1 : " + s.rr.toFixed(1).replace(".", ",") : ""}</p>` : ""}</details>
+  </div>`;
+}
 function planSteps(r){
-  const p = r.plan; if (!p || !(p.steps || []).length) return "";
-  return `<section class="card"><p class="k">Plan${p.time ? " voor " + esc(p.time) : ""}</p><div class="steps">${p.steps.map(s => `
-    <div class="step ${esc(s.side)}"><div class="h"><span class="side">${s.side === "BUY" ? "▲ BUY" : "▼ SELL"}${s.when === "nu" ? " · nu" : " · scalp"}</span>${s.preferred ? `<span class="tag">voorkeur</span>` : ""}</div>
-      <p class="small">${esc(s.text)}</p>
-      <div class="lv"><div><span>Instap</span><b>${usd(s.entry, 0)}</b></div><div><span>Doel</span><b>${usd(s.target, 0)}</b></div>
-      <div><span>Stop</span><b>${s.stop != null ? usd(s.stop, 0) : "zie tekst"}</b></div></div>
-      ${s.rr != null ? `<p class="xs muted" style="margin-top:6px">Risico : winst = 1 : ${s.rr.toFixed(1).replace(".", ",")}${s.rr < 1 ? " — winst kleiner dan risico" : ""}</p>` : ""}
-    </div>`).join("")}</div>${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}</section>`;
+  const p = r.plan; if (!p) return "";
+  const warn = (p.risk_notes || []).length ? `<p class="riskw">⚠️ ${esc(p.risk_notes.join(" "))}</p>` : "";
+  if (!(p.steps || []).length) return warn ? `<section class="card">${warn}</section>` : "";
+  const groups = {};
+  p.steps.forEach(s => (groups[s.kind || "bevestiging"] = groups[s.kind || "bevestiging"] || []).push(s));
+  return `<section class="card"><p class="k">Plan${p.time ? " voor " + esc(p.time) : ""}</p>
+    ${Object.entries(groups).map(([k, xs]) => `<p class="grp">${esc(KINDS[k] || k)}</p><div class="steps">${xs.map(stepCard).join("")}</div>`).join("")}
+    ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}${warn}</section>`;
 }
 function summary(r){
   const xs = r.summary || []; if (!xs.length) return "";
@@ -381,7 +400,7 @@ function eventCard(){
   const p = c.events[0];
   const done = S.done || {};
   const ms = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id && m.kind !== "eval");
-  const label = {warning:"Vooraf", post:"Cijfers", confirm:"Bevestiging"};
+  const label = {warning:"Vooraf", ready:"Klaar", post:"Cijfers", confirm:"Bevestiging"};
   const items = ms.map(m => ({at:m.at, name:label[m.kind], done:!!done[m.id]}));
   items.splice(items.findIndex(i => i.name === "Cijfers") >= 0 ? items.findIndex(i => i.name === "Cijfers") : items.length, 0, {at:c.time, name:"Nieuws", done:Date.now() > new Date(c.time).getTime()});
   items.forEach(i => { if (i.name === "Cijfers") i.name = "T+5"; });
@@ -448,7 +467,7 @@ function vAgenda(){
   const cl = clusters().filter(c => new Date(c.time).getTime() > now);
   const ctx = ((S.cal && S.cal.context) || []).filter(e => new Date(e.time).getTime() > now);
   const sched = (S.sched && S.sched.moments) || [];
-  const K = {warning:"Vooraf", post:"T+5", confirm:"Bevestiging"};
+  const K = {warning:"Vooraf", ready:"Klaarzetten", post:"T+5", confirm:"Bevestiging"};
   let h = `<section class="card"><p class="k">Rode en oranje USD-events</p>`;
   h += cl.length ? cl.map(c => {
     const plan = sched.filter(m => m.cluster === c.id && m.kind !== "eval").map(m => `${K[m.kind]} ${hm(m.at)}`).join(" · ");
@@ -462,17 +481,32 @@ function vAgenda(){
   return h;
 }
 
+function accountCard(){
+  const a = S.cfg && S.cfg.account; if (!a) return "";
+  const budget = a.balance * a.risk_pct / 100, after4 = a.balance * Math.pow(1 - a.risk_pct / 100, 4);
+  return `<section class="card"><h2>Jouw account</h2>
+    <div class="row"><span>Broker / type</span><span>${esc(a.broker)} · ${esc(a.type)}</span></div>
+    <div class="row"><span>Saldo</span><span>${eur(a.balance)}</span></div>
+    <div class="row"><span>Risico per trade</span><span>${a.risk_pct}% = ${eur(budget)}</span></div>
+    <div class="row"><span>Leverage</span><span>1:${a.leverage}${a._leverage ? " (controleren)" : ""}</span></div>
+    <div class="row"><span>Spread normaal / bij nieuws</span><span>${usd(a.spread_normal_usd)} / ${usd(a.spread_news_usd)} (schatting)</span></div>
+    <div class="row"><span>Posities sluiten vóór</span><span>${esc(a.close_before)} (geen swap)</span></div>
+    ${a.risk_pct > 5 ? `<p class="riskw">⚠️ Na 4 verliezen op rij is ${eur(a.balance)} nog ${eur(after4)}.</p>` : ""}
+    <p class="xs muted" style="margin-top:8px">Aanpassen in config.json op GitHub. Het systeem gebruikt dit alleen om te rekenen; het kan niet bij je account.</p></section>`;
+}
 function vInfo(){
   const st = S.status || {};
-  return `<section class="card"><h2>Hoe lees je het?</h2><ul class="r">
+  return accountCard() + `<section class="card"><h2>Hoe lees je het?</h2><ul class="r">
     <li><b>BULLISH / BEARISH / NEUTRAAL</b> bovenaan: de kant die de markt nu de wind mee heeft (trend, dollar, rente). Dit is geen voorspelling van het cijfer.</li>
-    <li><b>Plan</b>: wanneer een BUY- of SELL-scalp zinvol is. "Voorkeur" = het scenario dat met de richting meewerkt.</li>
+    <li><b>Plan</b>, in drie soorten: <b>instappen op het nieuws</b> (direct na het cijfer, na 2 minuten sluiten), <b>na bevestiging</b> (als cijfer en koers dezelfde kant op gaan) en een <b>dagtrade</b> (trend en niveaus, ook zonder nieuws). "Voorkeur" = het scenario dat met de richting meewerkt.</li>
+    <li><b>Lotsize, risico en winst</b> zijn uitgerekend met jouw account en risico. Lots worden altijd naar beneden afgerond.</li>
     <li><b>Advies nu</b>: vóór het nieuws altijd NO TRADE. Na de cijfers alleen BUY of SELL als cijfer én koers dezelfde kant op wijzen.</li>
     <li><b>Plafond</b> (weerstand): prijs waar een stijging vaak stokt. <b>Vloer</b> (steun): prijs waar een daling vaak stopt.</li>
     <li><b>Zekerheid</b>: laag of middel. "Hoog" bestaat nog niet: de regels zijn nog niet getest op historische data.</li></ul></section>
     <section class="card"><h2>Wanneer krijg je wat?</h2><ul class="r">
     <li>Werkdagen 08:00: dagelijkse analyse.</li>
     <li>30 min vóór rood/oranje nieuws: voorbeschouwing met plan (instelbaar 15/30/60).</li>
+    <li>5 min vóór het nieuws: <b>klaarzetten</b>, een vers spiekbriefje met actuele prijzen en lotsize.</li>
     <li>5 min na het nieuws: cijfer vs verwachting, koersreactie en advies.</li>
     <li>30 min na rood nieuws (FOMC 45 min): houdt de beweging stand?</li></ul></section>
     <section class="card"><h2>Bronnen en beperkingen</h2><ul class="r small">
