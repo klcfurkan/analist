@@ -332,13 +332,18 @@ def cmd_selftest():
         print(f"{'OK  ' if ok else 'FOUT'} {name}: {msg} ({dur:.1f}s)")
 
 
-def cmd_backtest(start, end):
-    """Terugtest over een periode (YYYYMMDD YYYYMMDD); resultaat in backtest.json."""
+def cmd_backtest(start, end, currencies="USD", impacts="High,Medium"):
+    """Terugtest over een periode (YYYYMMDD YYYYMMDD), optioneel andere valuta's en impacts."""
     from . import backtest
     cfg, st = load_cfg(), store()
+    cfg["calendar"]["currencies"] = [c.strip() for c in currencies.split(",") if c.strip()]
+    cfg["calendar"]["impacts"] = [c.strip() for c in impacts.split(",") if c.strip()]
     res = backtest.run(cfg, Market.from_cfg(cfg), start, end)
-    st.write("backtest.json", res)
-    st.write(f"backtest_{start}_{end}.json", res)
+    res["currencies"], res["impacts"] = cfg["calendar"]["currencies"], cfg["calendar"]["impacts"]
+    tag = "" if currencies == "USD" else "_" + currencies.replace(",", "-")
+    if not tag:
+        st.write("backtest.json", res)
+    st.write(f"backtest_{start}_{end}{tag}.json", res)
     print(json.dumps(res["summary"], ensure_ascii=False, indent=1))
     for r in res["rows"]:   # ook in het log, als reserve
         print("RIJ " + json.dumps(r, ensure_ascii=False))
@@ -347,7 +352,7 @@ def cmd_backtest(start, end):
 
 def main(argv):
     if argv and argv[0] == "backtest":
-        cmd_backtest(*(argv[1:3] if len(argv) >= 3 else ("20260831", "20261128")))
+        cmd_backtest(*(argv[1:5] if len(argv) >= 3 else ("20260831", "20261128")))
         return 0
     if not argv or argv[0] not in ("plan", "window", "run", "selftest"):
         print(__doc__)

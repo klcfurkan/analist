@@ -100,6 +100,20 @@ class TestDecisions(unittest.TestCase):
         self.assertIn("14:30", r["plan"]["headline"])
 
 
+class TestForeign(unittest.TestCase):
+    def test_foreign_number_flips_gold_direction(self):
+        raw = [{"title": "Unemployment Rate", "country": "EUR", "date": "2026-12-04T05:00:00-05:00",
+                "impact": "High", "forecast": "6.0%", "previous": "6.0%"}]
+        cfg = json.loads(json.dumps(CFG))
+        cfg["calendar"]["currencies"] = ["EUR"]
+        rel, _ = calendar.select(calendar.normalize(raw), cfg)
+        c = calendar.clusters(rel)[0]
+        e = c["events"][0]
+        s, _, _ = analysis.surprise(c, {e["id"]: {"value": 6.3}})
+        # hogere werkloosheid in de eurozone -> zwakkere euro -> sterkere dollar -> slecht voor goud
+        self.assertLess(s, 0)
+
+
 class TestActuals(unittest.TestCase):
     def test_compute(self):
         obs = {(2026, 10): 100.0, (2026, 11): 100.3, (2025, 11): 97.0}
