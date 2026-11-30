@@ -1,0 +1,32 @@
+name: Analyse nu
+
+# Handmatig: maakt direct een verse dagelijkse analyse (met melding) en zet
+# die op het dashboard. Actions → Analyse nu → Run workflow.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: window
+  cancel-in-progress: false
+
+jobs:
+  analyse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Analyse maken
+        env:
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BLS_API_KEY: ${{ secrets.BLS_API_KEY }}
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst run daily

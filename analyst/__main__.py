@@ -233,6 +233,7 @@ def cmd_run(which):
     report = run_moment(m, cfg, st, now)
     if report:
         print(json.dumps(report["conclusion"], ensure_ascii=False, indent=1))
+        st.publish(f"Handmatige analyse {m['id']}")
 
 
 def cmd_selftest():
