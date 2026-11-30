@@ -9,7 +9,7 @@
     "currency": "EUR",
     "balance": 100,
     "risk_pct": 15,
-    "leverage": 500,
+    "leverage": 200,
     "contract_oz": 100,
     "min_lot": 0.01,
     "lot_step": 0.01,
@@ -20,7 +20,7 @@
     "_stop_out": "controleren",
     "close_before": "22:45",
     "_close_before": "geen posities 's nachts open (swap); rollover bij Vantage rond 23:00 NL",
-    "_gecontroleerd": "Type (Standard), valuta (EUR) en leverage (1:500) bevestigd op 30-11-2026. Spread, contractgrootte en stop-out nog te controleren."
+    "_gecontroleerd": "Type (Standard), valuta (EUR) bevestigd; leverage gewijzigd naar 1:200 op 30-11-2026. Spread, contractgrootte en stop-out nog te controleren."
   },
   "tactics": {
     "_uitleg": "Welke soorten trades het systeem uitwerkt.",
