@@ -1,54 +1,56 @@
 {
- "updated": "2026-11-30T12:49:56Z",
- "price": 3652.43435,
+ "updated": "2026-11-30T13:29:44Z",
+ "price": 3637.95111,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -1.0763168724471472,
- "atr_h1": 12.385399919736328,
+ "change_today": -1.4685855095056932,
+ "atr_h1": 12.433552782612201,
  "atr_d1": 76.25021164798586,
  "support": [
-  "recente bodem",
-  3650.70093
+  "laagste punt vandaag",
+  3636.89264
  ],
  "resistance": [
-  "recente top",
-  3654.67439
+  "bodem Aziatische sessie",
+  3647.98135
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3661.59137,
+   "name": "recente bodem",
+   "price": 3650.70093,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3654.67439,
+   "name": "bodem Aziatische sessie",
+   "price": 3647.98135,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente bodem",
-   "price": 3650.70093,
+   "name": "laagste punt vandaag",
+   "price": 3636.89264,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "bodem Aziatische sessie",
-   "price": 3647.98135,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.652,43, 1,1% lager dan vannacht.",
+  "Goud staat op $3.637,95, 1,5% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $12 per uur."
  ],
- "eurusd_24h": -0.16460905349794386,
+ "eurusd_24h": -0.2011888431641462,
  "missing": [],
- "errors": [],
- "paxg_offset": 9.55
+ "errors": [
+  "Twelve Data 15m niet beschikbaar (https://api.twelvedata.com/time_series: HTTP 429); PAXG gebruikt."
+ ],
+ "paxg_offset": 7.54
 }
