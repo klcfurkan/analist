@@ -37,8 +37,8 @@
     "_news_entry": "Instappen direct na het cijfer. Doel 1,5x de stop. Na 5 min niet in de plus: sluiten. Wel in de plus: stop naar instap en uiterlijk na 15 min sluiten.",
     "news_entry_hold_minutes": 5,
     "after_confirmation": true,
-    "day_trade": true,
-    "_day_trade": "Dagtrade-idee in de analyse van 08:00, ook op dagen zonder nieuws.",
+    "day_trade": false,
+    "_day_trade": "Uit sinds 30-11-2026: terugtest 2021-2026 (6 jaar uurkoersen) toonde voor dagtrade-regels geen voordeel na kosten; de doorbraakregel die hier werd gebruikt was de slechtste (28% winst).",
     "news_entry_max_minutes": 15
   },
   "calendar": {
