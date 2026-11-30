@@ -51,13 +51,19 @@ class Store:
             return True
         self._git("add", "-A")
         if self._git("diff", "--cached", "--quiet", check=False).returncode == 0:
-            return True  # niets veranderd
+            print(f"Publiceren '{message}': niets veranderd")
+            return True
         self._git("-c", "user.name=github-actions[bot]",
                   "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
                   "commit", "-q", "-m", message)
-        for _ in range(5):
-            if self._git("push", "-q", "origin", "HEAD:data", check=False).returncode == 0:
+        for attempt in range(5):
+            res = self._git("push", "-q", "origin", "HEAD:data", check=False)
+            if res.returncode == 0:
+                print(f"Gepubliceerd: '{message}'" + (f" (poging {attempt + 1})" if attempt else ""))
                 return True
-            self._git("pull", "-q", "--rebase", "origin", "data", check=False)
+            print(f"Pushen mislukt (poging {attempt + 1}): {res.stderr.strip()[:200]}")
+            pull = self._git("pull", "-q", "--rebase", "origin", "data", check=False)
+            if pull.returncode != 0:
+                print(f"Bijwerken mislukt: {pull.stderr.strip()[:200]}")
         print("WAARSCHUWING: pushen naar de data-branch is niet gelukt")
         return False
