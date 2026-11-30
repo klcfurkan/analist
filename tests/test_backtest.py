@@ -77,6 +77,29 @@ class TestBacktest(unittest.TestCase):
         self.assertEqual(row["call"], "omhoog")      # omgedraaid: koers omhoog verwacht
         self.assertTrue(row["hits"]["5"])
 
+    def test_fx_prices_keep_precision(self):
+        weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
+                 [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "250K")]]
+        rel = backtest.build_events(weeks, CFG)
+        c = [x for x in calendar.clusters(rel) if x["time"].startswith("2026-10-02")][0]
+        t = dt("2026-10-02T12:30:00")
+        m1 = candles(t, 240, [-0.0004] + [-0.0002] * 69, base=1.0850)
+        for x in m1:   # kleinere ranges zoals bij EUR/USD
+            mid = (x["o"] + x["c"]) / 2
+            x["h"], x["l"] = max(x["h"], mid + 0.0001) if x["h"] - mid < 0.5 else mid + 0.0001, \
+                min(x["l"], mid - 0.0001) if mid - x["l"] < 0.5 else mid - 0.0001
+        row = backtest.evaluate_cluster(c, m1, 0.0001)
+        self.assertGreater(row["atr15"], 0)
+        self.assertNotEqual(row["moves"]["15"], 0)
+
+    def test_foreign_titles_are_recognised(self):
+        from analyst import events
+        self.assertEqual(events.classify("Claimant Count Change")["polarity"], -1)
+        self.assertEqual(events.classify("Main Refinancing Rate")["key"], "cb_rate")
+        self.assertEqual(events.classify("German Prelim CPI m/m")["key"], "f_cpi")
+        self.assertEqual(events.classify("GDP m/m")["key"], "f_gdp")
+        self.assertEqual(events.classify("Core CPI m/m")["key"], "core_cpi_mm")   # US blijft specifiek
+
     def test_in_line_number_is_no_trade(self):
         weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
                  [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "110K")]]

@@ -194,17 +194,20 @@ def evaluate_cluster(cluster, m1, spread, flip=1):
         row["data"] = "onvoldoende koersdata"
         return row
     ref = after[0]["o"]
-    row["atr15"] = round(a15, 2)
-    row["moves"] = {str(h): round(after[min(h, len(after)) - 1]["c"] - ref, 2) for h in HORIZONS}
-    row["max_up"] = round(max(c["h"] for c in after[:15]) - ref, 2)
-    row["max_down"] = round(ref - min(c["l"] for c in after[:15]), 2)
+    nd = 2 if abs(ref) >= 50 else 6     # valutaparen (±1,08) hebben meer decimalen nodig dan goud
+    rnd = lambda x: round(x, nd)
+    row["atr15"] = rnd(a15)
+    row["moves"] = {str(h): rnd(after[min(h, len(after)) - 1]["c"] - ref) for h in HORIZONS}
+    row["max_up"] = rnd(max(c["h"] for c in after[:15]) - ref)
+    row["max_down"] = rnd(ref - min(c["l"] for c in after[:15]))
+    row["ref"] = rnd(ref)
     # optie C: meegaan met de eerste minuut
     first = after[0]["c"] - ref
     row["C"] = {"usd": None, "exit": "eerste minuut te klein"}
     if abs(first) >= 0.3 * a15:
         cs = 1 if first > 0 else -1
         pnl, why = simulate(after, cs, after[0]["c"], a15, spread, start_idx=1)
-        row["C"] = {"usd": round(pnl, 2), "exit": why, "side": "BUY" if cs > 0 else "SELL"}
+        row["C"] = {"usd": rnd(pnl), "exit": why, "side": "BUY" if cs > 0 else "SELL"}
     # optie D: tegen een grote eerste piek in
     up2 = max(c["h"] for c in after[:2]) - ref
     dn2 = ref - min(c["l"] for c in after[:2])
@@ -212,13 +215,13 @@ def evaluate_cluster(cluster, m1, spread, flip=1):
     if max(up2, dn2) >= a15:
         ds = -1 if up2 >= dn2 else 1
         pnl, why = simulate(after, ds, after[1]["c"], a15, spread, start_idx=2)
-        row["D"] = {"usd": round(pnl, 2), "exit": why, "side": "BUY" if ds > 0 else "SELL"}
+        row["D"] = {"usd": rnd(pnl), "exit": why, "side": "BUY" if ds > 0 else "SELL"}
     if side == 0:
         return row
     row["hits"] = {h: (v * side > 0) for h, v in row["moves"].items()}
     # optie A: direct
     pnl, why = simulate(after, side, ref, a15, spread)
-    row["A"] = {"usd": round(pnl, 2), "exit": why}
+    row["A"] = {"usd": rnd(pnl), "exit": why}
     # optie B: wachten op bevestiging (binnen 3 minuten)
     row["B"] = {"usd": None, "exit": "geen bevestiging binnen 3 min"}
     for i, c in enumerate(after[:3]):
@@ -228,7 +231,7 @@ def evaluate_cluster(cluster, m1, spread, flip=1):
             break
         if moved >= 0.5 * a15:
             pnl, why = simulate(after, side, c["c"], a15, spread, start_idx=i + 1)
-            row["B"] = {"usd": round(pnl, 2), "exit": why, "entry_min": i + 1}
+            row["B"] = {"usd": rnd(pnl), "exit": why, "entry_min": i + 1}
             break
     return row
 

@@ -97,6 +97,24 @@ CATALOG = [
      "Toespraak of verhoor van de Fed-voorzitter. Geen cijfer: de reactie hangt af van de toon."),
     ("fed_speaker", r"(FOMC Member|Fed Governor|Fed Vice Chair).*(Speaks|Testifies)", FED, 0, None, 0.3, 40, None,
      "Toespraak van een Fed-bestuurder."),
+    # ---- algemene namen, vooral voor cijfers uit andere landen (na de specifieke US-namen)
+    ("cb_rate", r"(Refinancing Rate|Bank Rate|Cash Rate|Overnight Rate|Policy Rate|Deposit Facility Rate|"
+                r"Libor Rate|Interest Rate Decision)", FED, 1, 0.25, 1.0, 95, None,
+     "Rentebesluit van een centrale bank. Hoger dan verwacht maakt de munt meestal sterker."),
+    ("f_claimant", r"Claimant Count", LABOR, -1, 10, 0.6, 70, None,
+     "Aantal nieuwe uitkeringsaanvragen (VK). Hoger dan verwacht is meestal slecht voor de munt."),
+    ("f_employment", r"Employment Change", LABOR, 1, 20, 0.8, 80, None,
+     "Banengroei. Sterker dan verwacht maakt de munt meestal sterker."),
+    ("f_earnings", r"(Average Earnings|Wage Price|Average Cash Earnings)", INFL, 1, 0.2, 0.6, 70, None,
+     "Loongroei: wijst op inflatiedruk."),
+    ("f_cpi", r"CPI", INFL, 1, 0.1, 0.9, 90, None,
+     "Inflatie. Hoger dan verwacht maakt renteverhogingen waarschijnlijker en de munt meestal sterker."),
+    ("f_gdp", r"GDP", GROWTH, 1, 0.2, 0.7, 75, None,
+     "Economische groei."),
+    ("f_retail", r"Retail Sales", GROWTH, 1, 0.5, 0.5, 60, None,
+     "Detailhandelsverkopen."),
+    ("f_pmi", r"PMI", GROWTH, 1, 1.0, 0.4, 50, None,
+     "Inkoopmanagersindex (boven 50 = groei)."),
 ]
 
 _COMPILED = [(re.compile(rx, re.I), dict(key=k, group=g, polarity=p, threshold=t, weight=w, rank=r,
