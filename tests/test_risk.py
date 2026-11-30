@@ -35,3 +35,36 @@ class TestRisk(unittest.TestCase):
         self.assertAlmostEqual(risk.streak(acc, 4), 100 * 0.85 ** 4)
         self.assertTrue(risk.warnings(acc))
         self.assertFalse(risk.warnings(risk.account({"account": dict(ACC, risk_pct=1)})))
+
+
+class TestFixedRisk(unittest.TestCase):
+    def test_fixed_amount_budget_and_warning(self):
+        acc = risk.account({"account": dict(ACC, balance=25.63, risk_eur=15)})
+        self.assertEqual(risk.budget(acc), 15.0)
+        sz = risk.size(acc, 3000, 2992, 3012, 3000, 1.10)
+        self.assertLessEqual(sz["loss"], 15.0)
+        w = risk.warnings(acc)[0]
+        self.assertIn("59%", w)
+        self.assertIn("Na 1 verlies", w)
+
+
+class TestNewsEntryMeasurement(unittest.TestCase):
+    def test_measures_hold_times_in_direction_of_number(self):
+        from unittest import mock
+        import json
+        from pathlib import Path
+        from analyst import __main__ as cli
+        from tests.helpers import FakeMarket
+        from tests.test_analysis import T, nfp_cluster
+        cfg = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text())
+        c = nfp_cluster()
+        acts = {e["id"]: {"value": v, "period": "2026-11", "source": "test"}
+                for e, v in zip(c["events"], (250, 4.0))}
+        mk = FakeMarket(T, [-1.0] * 30)   # synthetisch: goud zakt $1 per minuut
+        with mock.patch.object(cli, "actuals_for", lambda evs, t: (acts, [])), \
+                mock.patch.object(cli, "load_cfg", lambda: cfg):
+            res = cli.news_entry_test(c, mk, cfg)
+        self.assertEqual(res["side"], "SELL")
+        # na 5 minuten: $5 gezakt min $1,50 spread = $3,50 winst per ounce
+        self.assertAlmostEqual(res["by_min"]["5"]["usd"], 5.0 - cfg["account"]["spread_news_usd"], places=2)
+        self.assertGreater(res["by_min"]["30"]["usd"], res["by_min"]["5"]["usd"])

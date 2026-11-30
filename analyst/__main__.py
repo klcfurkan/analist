@@ -70,8 +70,11 @@ def cmd_plan():
 
     mk = st.read("market.json", {}) or {}
     if not mk.get("updated") or now - parse_iso(mk["updated"]) >= timedelta(minutes=29):
-        ctx = analysis.build_context(Market.from_cfg(cfg), now, cfg)
-        st.write("market.json", analysis.market_summary(ctx))
+        mkt = Market.from_cfg(cfg)
+        ctx = analysis.build_context(mkt, now, cfg)
+        summ = analysis.market_summary(ctx)
+        summ["paxg_offset"] = mkt.paxg_offset()   # het dashboard toont PAXG + deze correctie
+        st.write("market.json", summ)
 
     schedule, cls = calendar.build_schedule(cal, cfg, now)
     st.write("schedule.json", {"updated": iso(now), "moments": schedule})
@@ -158,11 +161,54 @@ def run_moment(m, cfg, st, now):
     return report
 
 
+HOLDS = (1, 2, 5, 15, 30)
+
+
+def news_entry_test(cluster, market, cfg):
+    """Meet wat 'instappen op het nieuws' had opgeleverd bij 1, 2, 5, 15 en 30 minuten vasthouden.
+
+    Richting = de kant die het cijfer aangeeft (alleen bij een duidelijke afwijking).
+    Instap = eerste koers na publicatie; kosten = spread bij nieuws. Bedragen per 0,01 lot.
+    """
+    from . import risk as rk
+    t = parse_iso(cluster["time"])
+    acts, _ = actuals_for(cluster["events"], t)
+    s, _, _ = analysis.surprise(cluster, acts)
+    if s is None or abs(s) < 0.5:
+        return None
+    side = 1 if s > 0 else -1
+    m1 = market.gold("1m", 45, start=t - timedelta(minutes=2))
+    t_ms = t.timestamp() * 1000
+    after = [c for c in m1 if c["t"] >= t_ms]
+    if len(after) < 3:
+        return None
+    acc = rk.account(cfg)
+    entry, spread = after[0]["o"], acc["spread_news_usd"]
+    eurusd = (market.eurusd("1h", 2) or [{}])[-1].get("c")
+    res = {}
+    for h in HOLDS:
+        if len(after) >= h:
+            net = side * (after[h - 1]["c"] - entry) - spread
+            res[str(h)] = {"usd": round(net, 2), "eur_001": round(net / (eurusd or 1.0), 2)}
+    return {"cluster": cluster["id"], "title": cluster["title"], "time": cluster["time"],
+            "side": "BUY" if side > 0 else "SELL", "surprise": round(s, 2), "entry": entry, "by_min": res}
+
+
 def evaluate(m, cluster, st, market, now):
-    """Stille evaluatie: hoe bewoog goud na een BUY/SELL-signaal?"""
+    """Stille evaluatie: hoe bewoog goud na een BUY/SELL-signaal, en wat deed de nieuws-instap?"""
     idx = st.read("index.json", {"reports": []}) or {"reports": []}
     price = market.spot()
     changed = False
+    if cluster is not None:
+        try:
+            test = news_entry_test(cluster, market, load_cfg())
+        except Exception as e:  # meting mag de rest niet tegenhouden
+            print(f"Meting nieuws-instap mislukt: {e}")
+            test = None
+        if test:
+            tests = st.read("tests.json", {"news_entry": []}) or {"news_entry": []}
+            tests["news_entry"] = [x for x in tests["news_entry"] if x["cluster"] != test["cluster"]] + [test]
+            st.write("tests.json", tests)
     for r in idx["reports"]:
         sig = r.get("signal")
         if r.get("cluster") != m["cluster"] or not sig or "outcome" in sig or not price:

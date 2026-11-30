@@ -225,7 +225,7 @@ async function getJSON(name){
   return r.json();
 }
 async function load(){
-  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json"};
+  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json", tests:"tests.json"};
   await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
   try { S.cfg = await (await fetch((qs.get("cfg") || "https://raw.githubusercontent.com/klcfurkan/analist/main/config.json") + "?t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})).json(); } catch(e) {}
   const latest = latestReport();
@@ -239,13 +239,17 @@ async function report(id){
 }
 function latestReport(){ return ((S.idx && S.idx.reports) || [])[0]; }
 
+// correctie PAXG -> XAU/USD: actueel uit market.json (Twelve Data), anders uit config.json
+function paxgOffset(){
+  if (S.market && typeof S.market.paxg_offset === "number") return S.market.paxg_offset;
+  return (S.cfg && S.cfg.market && S.cfg.market.paxg_offset_usd) || 0;
+}
 // ---------- live prijs en grafiekdata (zelfde bronnen als de goudprijswebsite) ----------
 async function price(){
   try {
     // PAXG + correctie naar de brokerkoers (zelfde bron en correctie als de analyses)
     const d = await (await fetch("https://data-api.binance.vision/api/v3/ticker/price?symbol=PAXGUSDT", {cache:"no-store"})).json();
-    const off = (S.cfg && S.cfg.market && S.cfg.market.paxg_offset_usd) || 0;
-    S.spot = +d.price + off;
+    S.spot = +d.price + paxgOffset();
     document.getElementById("px").textContent = usd(S.spot);
     const c = S.market && S.market.change_today;
     const el = document.getElementById("pxc");
@@ -255,7 +259,7 @@ async function price(){
 async function candles(){
   try {
     const rows = await (await fetch("https://data-api.binance.vision/api/v3/klines?symbol=PAXGUSDT&interval=1h&limit=48", {cache:"no-store"})).json();
-    const off = (S.cfg && S.cfg.market && S.cfg.market.paxg_offset_usd) || 0;   // correctie naar brokerkoers
+    const off = paxgOffset();   // correctie naar de echte XAU/USD-koers
     S.candles = rows.map(r => ({t: r[0], c: +r[4] + off}));
     const el = document.getElementById("chart"); if (el) el.innerHTML = chartSVG();
     bindChart();
@@ -453,12 +457,25 @@ async function vReport(id){
   return h + `<p class="xs muted">Analyse, geen advies op maat. Het systeem plaatst nooit zelf trades; jij beslist.</p>`;
 }
 
+function testsCard(){
+  const xs = (S.tests && S.tests.news_entry) || [];
+  const holds = ["1", "2", "5", "15", "30"];
+  const rows = holds.map(h => {
+    const v = xs.map(x => x.by_min[h]).filter(Boolean);
+    if (!v.length) return null;
+    const avg = v.reduce((a, b) => a + b.eur_001, 0) / v.length, wins = v.filter(b => b.usd > 0).length;
+    return `<div class="row"><span>${h} min vasthouden</span><span>${avg >= 0 ? "+" : ""}${eur(avg)} gem. · ${wins}/${v.length} winst</span></div>`;
+  }).filter(Boolean);
+  return `<section class="card"><p class="k">Instappen op het nieuws · gemeten</p>
+    ${rows.length ? rows.join("") + `<p class="xs muted" style="margin-top:8px">Per 0,01 lot, na aftrek van de geschatte spread bij nieuws, over ${xs.length} event${xs.length === 1 ? "" : "s"}. Pas na 15–20 events zegt dit iets.</p>`
+      : `<p class="empty">Nog geen metingen. Na elk rood of oranje cijfer met een duidelijke afwijking meet het systeem wat instappen op het nieuws had opgeleverd bij 1, 2, 5, 15 en 30 minuten vasthouden.</p>`}</section>`;
+}
 function vReports(){
   const rs = (S.idx && S.idx.reports) || [];
-  if (!rs.length) return `<section class="card"><p class="empty">Nog geen rapporten.</p></section>`;
+  if (!rs.length) return testsCard() + `<section class="card"><p class="empty">Nog geen rapporten.</p></section>`;
   const days = {};
   rs.forEach(r => { const d = fmtT(r.created, {weekday:"long", day:"numeric", month:"long"}); (days[d] = days[d] || []).push(r); });
-  return Object.entries(days).map(([d, xs]) => `<section class="card"><p class="k">${esc(d)}</p><div class="list">${xs.map(r => {
+  return testsCard() + Object.entries(days).map(([d, xs]) => `<section class="card"><p class="k">${esc(d)}</p><div class="list">${xs.map(r => {
     const rep = S.reports[r.id]; const b = (rep && rep.plan && rep.plan.bias) || (r.direction_plain === "omhoog" ? "bullish" : r.direction_plain === "omlaag" ? "bearish" : "neutraal");
     return `<a href="#rapport/${esc(r.id)}"><span class="dotb ${b}"></span><span class="tt"><b>${esc(r.title)}</b><span class="xs muted">${esc(hm(r.created))} · ${esc(KIND[r.kind] || r.kind)}${r.signal && r.signal.outcome ? " · na 60 min " + (r.signal.outcome.correct ? "goede kant op" : "verkeerde kant op") : ""}</span></span><span class="adv ${advCls(r.action)}">${esc(r.label || LABEL[r.action])}</span></a>`; }).join("")}</div></section>`).join("");
 }
@@ -484,15 +501,18 @@ function vAgenda(){
 
 function accountCard(){
   const a = S.cfg && S.cfg.account; if (!a) return "";
-  const budget = a.balance * a.risk_pct / 100, after4 = a.balance * Math.pow(1 - a.risk_pct / 100, 4);
+  const budget = a.risk_eur || a.balance * a.risk_pct / 100;
+  const nLoss = Math.floor(a.balance / budget);
   return `<section class="card"><h2>Jouw account</h2>
     <div class="row"><span>Broker / type</span><span>${esc(a.broker)} · ${esc(a.type)}</span></div>
     <div class="row"><span>Saldo</span><span>${eur(a.balance)}</span></div>
-    <div class="row"><span>Risico per trade</span><span>${a.risk_pct}% = ${eur(budget)}</span></div>
+    <div class="row"><span>Risico per trade</span><span>${eur(budget)}${a.risk_max_eur ? " (max " + eur(a.risk_max_eur) + ")" : ""}</span></div>
+    ${a.server ? `<div class="row"><span>Server</span><span>${esc(a.server)}</span></div>` : ""}
+    <div class="row"><span>Margin call / stop-out</span><span>${a.margin_call_pct}% / ${a.stop_out_pct}%</span></div>
     <div class="row"><span>Leverage</span><span>1:${a.leverage}${a._leverage ? " (controleren)" : ""}</span></div>
     <div class="row"><span>Spread normaal / bij nieuws</span><span>${usd(a.spread_normal_usd)} / ${usd(a.spread_news_usd)} (schatting)</span></div>
     <div class="row"><span>Posities sluiten vóór</span><span>${esc(a.close_before)} (geen swap)</span></div>
-    ${a.risk_pct > 5 ? `<p class="riskw">⚠️ Na 4 verliezen op rij is ${eur(a.balance)} nog ${eur(after4)}.</p>` : ""}
+    ${budget / a.balance > 0.05 ? `<p class="riskw">⚠️ Risico ${eur(budget)} is ${Math.round(budget / a.balance * 100)}% van je saldo. ${nLoss ? `Na ${nLoss} ${nLoss === 1 ? "verlies" : "verliezen"} op rij is er nog ${eur(a.balance - nLoss * budget)} over.` : "Eén verlies kan je hele saldo kosten."}</p>` : ""}
     <p class="xs muted" style="margin-top:8px">Aanpassen in config.json op GitHub. Het systeem gebruikt dit alleen om te rekenen; het kan niet bij je account.</p></section>`;
 }
 function vInfo(){

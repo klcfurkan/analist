@@ -35,7 +35,7 @@ def size(acc, entry, stop, target, price, eurusd, news=False):
     spread = acc["spread_news_usd"] if news else acc["spread_normal_usd"]
     oz = acc["contract_oz"]
     risk_dist = abs(entry - stop) + spread
-    risk_budget = acc["balance"] * acc["risk_pct"] / 100
+    risk_budget = budget(acc)
     per_lot_loss = _to_acc(risk_dist * oz, eurusd, acc)
     raw = risk_budget / per_lot_loss if per_lot_loss else 0
     step = acc["lot_step"]
@@ -62,8 +62,17 @@ def size(acc, entry, stop, target, price, eurusd, news=False):
     }
 
 
+def budget(acc):
+    """Risico per trade: vast bedrag (risk_eur) of percentage van het saldo (risk_pct)."""
+    if acc.get("risk_eur"):
+        return float(acc["risk_eur"])
+    return acc["balance"] * acc["risk_pct"] / 100
+
+
 def streak(acc, n=4):
     """Saldo na n verliezen op rij met het ingestelde risico."""
+    if acc.get("risk_eur"):
+        return max(0.0, acc["balance"] - n * float(acc["risk_eur"]))
     return acc["balance"] * (1 - acc["risk_pct"] / 100) ** n
 
 
@@ -94,7 +103,12 @@ def describe(sz, acc):
 
 def warnings(acc):
     out = []
-    if acc["risk_pct"] > 5:
-        out.append(f"Je risico staat op {acc['risk_pct']:g}% per trade. Na 4 verliezen op rij is je account "
-                   f"{money(acc['balance'], acc['currency'])} nog {money(streak(acc, 4), acc['currency'])}.")
+    b, cur = budget(acc), acc["currency"]
+    pct = b / acc["balance"] * 100 if acc["balance"] else 100
+    if pct > 5:
+        n = int(acc["balance"] // b) if b else 0
+        out.append(f"Je risico is {money(b, cur)} per trade: {pct:.0f}% van je saldo van {money(acc['balance'], cur)}. "
+                   + (f"Na {n} {'verlies' if n == 1 else 'verliezen'} op rij is er nog "
+                      f"{money(acc['balance'] - n * b, cur)} over." if n else
+                      "Eén verlies kan je hele saldo kosten."))
     return out
