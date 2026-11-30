@@ -107,11 +107,55 @@ OTHER = dict(key="other", group="overig", polarity=0, threshold=None, weight=0.3
              explain="Geen vaste regel voor dit event. Het systeem kijkt alleen naar de prijsreactie.")
 
 
+# korte omschrijving in gewone taal, voor de samenvatting bovenaan een rapport
+PLAIN = {
+    "core_cpi_mm": "de kerninflatie (prijsstijging zonder voedsel en energie)",
+    "cpi_mm": "de inflatie (prijsstijging per maand)",
+    "core_cpi_yy": "de kerninflatie op jaarbasis",
+    "cpi_yy": "de inflatie op jaarbasis",
+    "nfp": "het aantal nieuwe banen in de VS",
+    "unemployment": "de werkloosheid",
+    "ahe_mm": "de loonstijging",
+    "core_ppi_mm": "de producentenprijzen",
+    "ppi_mm": "de producentenprijzen",
+    "core_pce_mm": "de inflatiemaatstaf van de Fed (kern-PCE)",
+    "pce_mm": "de PCE-inflatie",
+    "gdp": "de economische groei",
+    "gdp_price": "de prijsontwikkeling in de economie",
+    "core_retail": "de winkelverkopen",
+    "retail": "de winkelverkopen",
+    "ism_mfg": "de stemming in de industrie",
+    "ism_srv": "de stemming in de dienstensector",
+    "ism_prices": "de prijsdruk volgens inkoopmanagers",
+    "jolts": "het aantal vacatures",
+    "adp": "de banengroei volgens ADP",
+    "claims": "het aantal nieuwe WW-aanvragen",
+    "eci": "de loonkosten",
+    "uom_infl": "de inflatieverwachting van consumenten",
+    "uom_sent": "het consumentenvertrouwen",
+    "cb_conf": "het consumentenvertrouwen",
+    "durable": "de orders voor duurzame goederen",
+    "flash_pmi": "de voorlopige stemming bij inkoopmanagers",
+    "regional": "een regionale industrie-index",
+    "fed_rate": "het rentebesluit van de Fed",
+    "fomc_statement": "de verklaring van de Fed",
+    "fomc_press": "de persconferentie van de Fed",
+    "fomc_minutes": "de notulen van de Fed",
+    "fomc_projections": "de renteverwachtingen van de Fed",
+    "fed_chair": "een toespraak van de Fed-voorzitter",
+    "fed_speaker": "een toespraak van een Fed-bestuurder",
+}
+
+
 def classify(title):
     for rx, info in _COMPILED:
         if rx.search(title):
-            return dict(info)
-    return dict(OTHER)
+            out = dict(info)
+            break
+    else:
+        out = dict(OTHER)
+    out["plain"] = PLAIN.get(out["key"], title)
+    return out
 
 
 _NUM = re.compile(r"^\s*([<>]?)(-?\d+(?:\.\d+)?)\s*([%KMBT]?)\s*$", re.I)

@@ -41,6 +41,11 @@ class TestDecisions(unittest.TestCase):
         self.assertEqual(r["conclusion"]["action"], "SELL")
         self.assertEqual(r["conclusion"]["direction"], "bearish")
         self.assertIsNotNone(r["signal"])
+        step = r["plan"]["steps"][0]
+        self.assertEqual((r["plan"]["bias"], step["side"]), ("bearish", "SELL"))
+        self.assertGreater(step["stop"], 3000.0)  # net boven de prijs vlak vóór het nieuws
+        self.assertLess(step["target"], step["entry"])
+        self.assertTrue(r["summary"] and r["conclusion"]["label"] == "Verkopen overwegen")
 
     def test_reaction_against_the_number_is_no_trade(self):
         r = post(nfp_cluster(), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
@@ -56,7 +61,7 @@ class TestDecisions(unittest.TestCase):
         r = post(nfp_cluster(), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
                  [-5.0, -4.0, -3.0, -2.0, -1.0])
         self.assertEqual(r["conclusion"]["action"], "NO TRADE")
-        self.assertTrue(any("groot" in x for x in r["reasons"]))
+        self.assertTrue(any("ver bewogen" in x for x in r["reasons"]))
 
     def test_retraced_spike_is_no_trade(self):
         r = post(nfp_cluster(), {"Non-Farm Employment Change": 250, "Unemployment Rate": 4.0},
@@ -91,6 +96,8 @@ class TestDecisions(unittest.TestCase):
         self.assertTrue(any("Hoger" in t for t in titles) and any("Lager" in t for t in titles))
         title, msg = analysis.notification(r, CFG)
         self.assertIn("over 30 min", title)
+        self.assertEqual({x["side"] for x in r["plan"]["steps"]}, {"BUY", "SELL"})
+        self.assertIn("14:30", r["plan"]["headline"])
 
 
 class TestActuals(unittest.TestCase):

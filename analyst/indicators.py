@@ -49,12 +49,12 @@ def trend_label(price, e20, e50, e200=None):
     if None in (price, e20, e50):
         return "onbekend"
     if price > e20 > e50 and (e200 is None or e50 > e200):
-        return "stijgend"
+        return "omhoog"
     if price < e20 < e50 and (e200 is None or e50 < e200):
-        return "dalend"
+        return "omlaag"
     if price > e50:
-        return "licht stijgend / zijwaarts"
-    return "licht dalend / zijwaarts"
+        return "zijwaarts, licht omhoog"
+    return "zijwaarts, licht omlaag"
 
 
 def _day(ts_ms):
@@ -100,25 +100,30 @@ def swings(candles, left=3, right=3, max_age=72):
     return highs, lows
 
 
-def nearest_levels(price, named, step=25):
-    """Dichtstbijzijnde steun (onder) en weerstand (boven), met naam.
+def nearest_levels(price, named, step=25, min_gap=None):
+    """Dichtstbijzijnde vloeren (steun, onder de prijs) en plafonds (weerstand, erboven).
 
-    named: lijst van (naam, prijs). Ronde getallen worden toegevoegd.
+    named: lijst van (naam, prijs) in volgorde van belang. Ronde getallen worden
+    toegevoegd. Niveaus die (bijna) samenvallen worden samengevoegd onder de
+    belangrijkste naam; `min_gap` is de afstand waaronder dat gebeurt.
     """
-    lv = [(n, p) for n, p in named if p is not None]
+    lv = [(n, p, i) for i, (n, p) in enumerate(named) if p is not None]
     base = int(price // step) * step
     for k in range(-2, 4):
         r = base + k * step
-        lv.append((f"rond getal {r:.0f}", float(r)))
-    # niveaus die (bijna) samenvallen samenvoegen: 'high vandaag + swing-high H1'
+        lv.append((f"rond getal ${r:,.0f}".replace(",", "."), float(r), 100 + abs(k)))
+    gap = min_gap or max(0.5, price * 0.0002)
     lv.sort(key=lambda x: x[1])
-    merged = []
-    for n, p in lv:
-        if merged and abs(p - merged[-1][1]) <= max(0.5, price * 0.0002):
-            if n not in merged[-1][0]:
-                merged[-1] = (merged[-1][0] + " + " + n, merged[-1][1])
+    groups = []
+    for item in lv:
+        if groups and item[1] - groups[-1][-1][1] <= gap:
+            groups[-1].append(item)
         else:
-            merged.append((n, p))
+            groups.append([item])
+    merged = []
+    for g in groups:
+        best = min(g, key=lambda x: x[2])
+        merged.append((best[0], best[1]))
     above = [x for x in merged if x[1] > price * 1.0002]
     below = sorted([x for x in merged if x[1] < price * 0.9998], key=lambda x: -x[1])
     return below[:3], above[:3]

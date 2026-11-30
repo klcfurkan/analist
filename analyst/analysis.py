@@ -64,13 +64,14 @@ def build_context(market, now, cfg):
     lv = ind.session_levels(h1, now) if h1 else {}
     ctx["levels"] = lv
     sw_hi, sw_lo = ind.swings(h1) if h1 else ([], [])
-    named = [("high vandaag", lv.get("today_high")), ("low vandaag", lv.get("today_low")),
-             ("high gisteren", lv.get("yday_high")), ("low gisteren", lv.get("yday_low")),
-             ("high vorige week", lv.get("pweek_high")), ("low vorige week", lv.get("pweek_low")),
-             ("high Aziatische sessie", lv.get("asia_high")), ("low Aziatische sessie", lv.get("asia_low"))]
-    named += [("swing-high H1", p) for p in sw_hi[-4:]] + [("swing-low H1", p) for p in sw_lo[-4:]]
+    named = [("hoogste punt vorige week", lv.get("pweek_high")), ("laagste punt vorige week", lv.get("pweek_low")),
+             ("hoogste punt gisteren", lv.get("yday_high")), ("laagste punt gisteren", lv.get("yday_low")),
+             ("hoogste punt vandaag", lv.get("today_high")), ("laagste punt vandaag", lv.get("today_low")),
+             ("top Aziatische sessie", lv.get("asia_high")), ("bodem Aziatische sessie", lv.get("asia_low"))]
+    named += [("recente top", p) for p in sw_hi[-4:]] + [("recente bodem", p) for p in sw_lo[-4:]]
     step = cfg.get("market", {}).get("round_level_step", 25)
-    ctx["supports"], ctx["resistances"] = ind.nearest_levels(price, named, step) if price else ([], [])
+    gap = 0.15 * ctx["atr_h1"] if ctx["atr_h1"] else None
+    ctx["supports"], ctx["resistances"] = ind.nearest_levels(price, named, step, gap) if price else ([], [])
 
     # bewegingen
     today = now.astimezone(UTC).date()
@@ -125,8 +126,73 @@ def market_summary(ctx):
         "change_today": ctx["change_today"], "atr_h1": ctx["atr_h1"], "atr_d1": ctx["atr_d1"],
         "support": ctx["supports"][0] if ctx["supports"] else None,
         "resistance": ctx["resistances"][0] if ctx["resistances"] else None,
+        "watch": watch_list(ctx), "summary": market_sentences(ctx),
         "eurusd_24h": ctx["eurusd_24h"], "missing": ctx["missing"], "errors": ctx["errors"],
     }
+
+
+# ======================================================================
+# gewone taal
+# ======================================================================
+
+LABEL = {"BUY": "Kopen overwegen", "SELL": "Verkopen overwegen", "NO TRADE": "Niet handelen"}
+DIR_PLAIN = {"bullish": "omhoog", "bearish": "omlaag", "neutraal": "geen duidelijke richting"}
+
+
+def _pct_words(x, since):
+    if x is None:
+        return ""
+    if abs(x) < 0.05:
+        return f"vrijwel gelijk aan {since}"
+    return f"{num(abs(x), 1)}% {'hoger' if x > 0 else 'lager'} dan {since}"
+
+
+def dollar_sentence(ctx):
+    e = ctx.get("eurusd_24h")
+    if e is None:
+        return None
+    if e < -0.1:
+        return "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud."
+    if e > 0.1:
+        return "De dollar is het afgelopen etmaal zwakker geworden; dat helpt goud meestal."
+    return "De dollar is het afgelopen etmaal stabiel."
+
+
+def market_sentences(ctx):
+    out = []
+    if ctx["price"]:
+        out.append(f"Goud staat op {usd(ctx['price'])}, {_pct_words(ctx['change_today'], 'vannacht')}.")
+    out.append(f"Korte termijn (uurgrafiek): {ctx['trend_h1']}. Lange termijn (daggrafiek): {ctx['trend_d1']}.")
+    d = dollar_sentence(ctx)
+    if d:
+        out.append(d)
+    if ctx["atr_h1"]:
+        out.append(f"Een normale beweging is nu ongeveer {usd(ctx['atr_h1'], 0)} per uur.")
+    return out
+
+
+def watch_list(ctx):
+    """Belangrijke prijzen met uitleg, van hoog naar laag."""
+    out = []
+    for i, lv in enumerate(ctx["resistances"][:2]):
+        out.append({"type": "plafond", "name": lv[0], "price": lv[1],
+                    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging "
+                            "waarschijnlijker." if i == 0 else "Volgend plafond."})
+    for i, lv in enumerate(ctx["supports"][:2]):
+        out.append({"type": "vloer", "name": lv[0], "price": lv[1],
+                    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling "
+                            "waarschijnlijker." if i == 0 else "Volgende vloer."})
+    out.sort(key=lambda x: -x["price"])
+    return out
+
+
+def finalize(r):
+    """Voegt de leesbare velden toe die het dashboard en de meldingen gebruiken."""
+    c = r["conclusion"]
+    c["label"] = LABEL[c["action"]]
+    d = c["direction"].split(" ")[0]
+    c["direction_plain"] = DIR_PLAIN.get(d, c["direction"])
+    return r
 
 
 # ======================================================================
@@ -134,7 +200,9 @@ def market_summary(ctx):
 # ======================================================================
 
 def _lvl(x):
-    return f"{x[0]} · {usd(x[1])}" if x else "n.b."
+    if not x:
+        return "n.b."
+    return x[0] if x[0].startswith("rond getal") else f"{x[0]} · {usd(x[1])}"
 
 
 def _dist(ctx, level):
@@ -148,11 +216,12 @@ def _dist(ctx, level):
 def section_market(ctx):
     rows = [
         ["Prijs (XAU/USD)", usd(ctx["price"])],
-        ["Vandaag", pct(ctx["change_today"])],
-        ["24 uur", pct(ctx["change_24h"])],
-        ["5 dagen", pct(ctx["change_5d"])],
-        ["Trend H1", ctx["trend_h1"]],
-        ["Trend D1", ctx["trend_d1"]],
+        ["Sinds vannacht", pct(ctx["change_today"])],
+        ["Afgelopen 24 uur", pct(ctx["change_24h"])],
+        ["Afgelopen 5 dagen", pct(ctx["change_5d"])],
+        ["Korte termijn (uurgrafiek)", ctx["trend_h1"]],
+        ["Lange termijn (daggrafiek)", ctx["trend_d1"]],
+        ["Normale beweging per uur / dag", f"{usd(ctx['atr_h1'], 0)} / {usd(ctx['atr_d1'], 0)}"],
     ]
     return {"title": "Marktbeeld", "rows": rows}
 
@@ -173,11 +242,12 @@ def section_technical(ctx):
         ["Aziatische sessie", f"{usd(lv.get('asia_high'))} / {usd(lv.get('asia_low'))}"],
     ]
     for i, s in enumerate(ctx["resistances"]):
-        rows.append([f"Weerstand {i + 1}", f"{_lvl(s)} (+{_dist(ctx, s)})"])
+        rows.append([f"Plafond {i + 1} (weerstand)", f"{_lvl(s)} (+{_dist(ctx, s)})"])
     for i, s in enumerate(ctx["supports"]):
-        rows.append([f"Steun {i + 1}", f"{_lvl(s)} (−{_dist(ctx, s)})"])
-    text = [f"Bron candles: {ctx['source']}."] + ctx["notes"]
-    return {"title": "Technische details", "rows": rows, "text": text}
+        rows.append([f"Vloer {i + 1} (steun)", f"{_lvl(s)} (−{_dist(ctx, s)})"])
+    text = ["ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = "
+            "snel gestegen, onder 30 = snel gedaald.", f"Bron candles: {ctx['source']}."] + ctx["notes"]
+    return {"title": "Technische details", "rows": rows, "text": text, "collapsed": True}
 
 
 def section_macro(ctx):
@@ -189,24 +259,24 @@ def section_macro(ctx):
         ch = f" ({num(r['chg5'], 2, True)} in 5 dagen)" if r["chg5"] is not None else ""
         rows.append([f"Rente {r['name']} ({r['date']})", f"{num(r['value'], 2)}%{ch}"])
     text = []
-    if ctx["eurusd_24h"] is not None:
-        usd_dir = "sterker" if ctx["eurusd_24h"] < -0.1 else ("zwakker" if ctx["eurusd_24h"] > 0.1 else "stabiel")
-        text.append(f"De dollar is de afgelopen 24 uur {usd_dir} (EUR/USD {pct(ctx['eurusd_24h'])}). "
-                    "Een sterkere dollar drukt meestal op goud.")
+    if dollar_sentence(ctx):
+        text.append(dollar_sentence(ctx) + f" (EUR/USD {pct(ctx['eurusd_24h'])}; als EUR/USD daalt, wordt de "
+                    "dollar sterker.)")
     real = ctx["rates"].get("DFII10")
     if real and real["chg5"] is not None:
         d = "gestegen" if real["chg5"] > 0.03 else ("gedaald" if real["chg5"] < -0.03 else "vrijwel gelijk")
         text.append(f"De reële 10-jaarsrente is in 5 dagen {d}. Hogere reële rente maakt goud (dat geen rente "
                     "oplevert) meestal minder aantrekkelijk.")
     text.append("Rentecijfers zijn dagwaarden met één werkdag vertraging.")
-    return {"title": "Dollar en rente", "rows": rows, "text": text}
+    return {"title": "Dollar en rente", "rows": rows, "text": text, "collapsed": True}
 
 
 def section_news(news, limit=6):
     items = (news or {}).get("items", [])[:limit]
     if not items:
-        return {"title": "Relevant nieuws", "text": ["Geen relevant nieuws gevonden in de laatste 48 uur."]}
-    return {"title": "Relevant nieuws", "links": [{"t": i["t"], "u": i["u"], "s": i["s"], "ts": i["ts"],
+        return {"title": "Relevant nieuws", "text": ["Geen relevant nieuws gevonden in de laatste 48 uur."],
+                "collapsed": True}
+    return {"title": "Relevant nieuws", "collapsed": True, "links": [{"t": i["t"], "u": i["u"], "s": i["s"], "ts": i["ts"],
                                                     "cat": i["cat"]} for i in items]}
 
 
@@ -310,20 +380,23 @@ def scenarios(cluster, ctx):
     return out
 
 
-def positioning_notes(ctx):
+def positioning_notes(ctx, plain=False):
+    """Waarschuwingen over hoe ver goud al bewogen heeft. plain=True: zonder vaktermen."""
     notes = []
     m4 = ctx.get("move_4h_atr")
     if m4 is not None and abs(m4) >= 1.5:
-        notes.append(f"Goud is de afgelopen 4 uur al {num(abs(m4), 1)}× ATR(H1) "
-                     f"{'gestegen' if m4 > 0 else 'gedaald'}: mogelijk deels ingeprijsd, met risico op een "
-                     "tegenbeweging bij een cijfer in lijn.")
+        d = "gestegen" if m4 > 0 else "gedaald"
+        notes.append(f"Goud is de afgelopen 4 uur al flink {d}: een deel van het nieuws kan al in de prijs zitten."
+                     + ("" if plain else f" ({num(abs(m4), 1)}× de normale uurbeweging, ATR H1)"))
     r = ctx.get("range_today_atr")
     if r is not None and r >= 1.0:
-        notes.append(f"De dagrange is al {num(r, 1)}× de gemiddelde dagrange: extra volatiliteit, "
-                     "meer kans op grillige reacties.")
+        notes.append("Goud beweegt vandaag al meer dan op een gemiddelde dag: reacties kunnen grillig zijn."
+                     + ("" if plain else f" (dagrange {num(r, 1)}× ATR D1)"))
     rsi = ctx.get("rsi_h1")
     if rsi is not None and (rsi >= 70 or rsi <= 30):
-        notes.append(f"RSI(H1) staat op {num(rsi, 0)}: {'overbought' if rsi >= 70 else 'oversold'}.")
+        notes.append(f"Goud is de laatste uren {'snel gestegen' if rsi >= 70 else 'snel gedaald'}; "
+                     "een adempauze ligt voor de hand."
+                     + ("" if plain else f" (RSI H1 {num(rsi, 0)})"))
     return notes
 
 
@@ -375,14 +448,14 @@ def decide(cluster, s, parts, conflict, rx, ctx, stage):
     room = abs(nxt[1] - rx["price"]) / rx["atr15"] if nxt else None
 
     if numeric:
-        reasons.append(f"Verrassing: {size_label(s)} (score {num(s, 2, True)}; + = gunstig voor goud).")
+        reasons.append(f"Het cijfer: {size_label(s)} (verrassingsscore {num(s, 1, True)}; plus = gunstig voor goud).")
         if conflict:
             unc.append("De cijfers spreken elkaar tegen (bijv. sterke banen maar hogere werkloosheid).")
     else:
         unc.append("Geen werkelijk cijfer beschikbaar: de beoordeling rust alleen op de prijsreactie.")
-    reasons.append(f"Reactie: {usd(abs(rx['move']))} {'omhoog' if d > 0 else 'omlaag' if d < 0 else 'vlak'} "
-                   f"sinds publicatie ({num(R, 1, True)}× ATR M15), spike {num(rx['spike_up_atr'], 1)}× omhoog / "
-                   f"{num(rx['spike_down_atr'], 1)}× omlaag, teruggedraaid {rx['retrace'] * 100:.0f}%.")
+    reasons.append(f"Reactie: goud {usd(abs(rx['move']))} {'omhoog' if d > 0 else 'omlaag' if d < 0 else 'vlak'} "
+                   f"sinds de publicatie, {num(abs(R), 1)}× een normale kwartierbeweging (ATR M15). "
+                   f"Van de eerste uitschieter is {rx['retrace'] * 100:.0f}% teruggegeven.")
 
     def no(reason, change):
         reasons.append(reason)
@@ -414,7 +487,8 @@ def decide(cluster, s, parts, conflict, rx, ctx, stage):
         exp_dir = d
 
     if abs(R) > 3.5:
-        return no(f"Beweging al groot ({num(abs(R), 1)}× ATR M15): risico op instappen aan het einde.",
+        return no(f"Goud is al ver bewogen ({num(abs(R), 1)}× een normale kwartierbeweging): je stapt dan "
+                  "mogelijk in aan het einde van de beweging.",
                   "Een terugval naar een steun/weerstand die houdt, kan later een betere instap geven.")
     if rx["retrace"] > 0.5:
         return no("De eerste spike is grotendeels teruggedraaid.",
@@ -428,7 +502,8 @@ def decide(cluster, s, parts, conflict, rx, ctx, stage):
     prob = "middel" if strong else "laag"
     reasons.append(f"Cijfer en reactie wijzen dezelfde kant op ({DIR_NL[exp_dir]}) en de beweging houdt stand.")
     if nxt:
-        reasons.append(f"Eerstvolgend niveau in die richting: {_lvl(nxt)} ({num(room, 1)}× ATR M15 ruimte).")
+        reasons.append(f"Eerstvolgende prijs waar het kan stokken: {_lvl(nxt)} "
+                       f"({num(room, 1)}× een normale kwartierbeweging ruimte).")
     changes.append(f"Vervalt als goud terugkeert naar het niveau van vóór de publicatie ({usd(rx['ref'])}).")
     if nxt:
         changes.append(f"Sterker bij doorbraak van {_lvl(nxt)}; zwakker als goud daar keert.")
@@ -436,6 +511,136 @@ def decide(cluster, s, parts, conflict, rx, ctx, stage):
     unc.append("De beslisregels zijn nog niet getest op historische data: behandel dit als een onderbouwde "
                "inschatting, niet als bewezen voordeel.")
     return action, DIR_NL[exp_dir], prob, reasons, unc, changes
+
+
+# ======================================================================
+# richting en plan (de kop bovenaan elk rapport)
+# ======================================================================
+
+_TREND = {"omhoog": 1.0, "zijwaarts, licht omhoog": 0.5, "zijwaarts, licht omlaag": -0.5, "omlaag": -1.0}
+
+
+def pre_bias(ctx):
+    """Voorkeursrichting vóór het nieuws, uit trend, dollar en rente.
+
+    Dit zegt niets over het cijfer zelf; het geeft aan welk scenario de markt
+    de wind mee heeft. Niet gekalibreerd: zekerheid is daarom altijd 'laag'.
+    """
+    score, why = 0.0, []
+    for key, name in (("trend_h1", "korte termijn"), ("trend_d1", "lange termijn")):
+        v = _TREND.get(ctx.get(key), 0)
+        score += v
+        if v:
+            why.append(f"Trend {name}: {ctx[key]}.")
+    e = ctx.get("eurusd_24h")
+    if e is not None and abs(e) > 0.15:
+        score += 0.5 if e > 0 else -0.5
+        why.append("De dollar is zwakker geworden (gunstig voor goud)." if e > 0
+                   else "De dollar is sterker geworden (ongunstig voor goud).")
+    real = (ctx.get("rates") or {}).get("DFII10")
+    if real and real.get("chg5") is not None and abs(real["chg5"]) > 0.05:
+        score += 0.5 if real["chg5"] < 0 else -0.5
+        why.append("De reële rente daalt (gunstig voor goud)." if real["chg5"] < 0
+                   else "De reële rente stijgt (ongunstig voor goud).")
+    bias = "bullish" if score >= 1.5 else "bearish" if score <= -1.5 else "neutraal"
+    if not why:
+        why.append("Trend, dollar en rente geven geen duidelijke richting.")
+    return bias, score, why
+
+
+def _step(side, when, entry, stop, target, text, preferred=False):
+    rr = None
+    if entry and stop and target and abs(entry - stop) > 0:
+        rr = abs(target - entry) / abs(entry - stop)
+    return {"side": side, "when": when, "entry": entry, "stop": stop, "target": target, "rr": rr,
+            "text": text, "preferred": preferred}
+
+
+def pick_target(ctx, entry, side, min_dist):
+    """Eerste niveau minstens `min_dist` voorbij de instap; anders instap ± min_dist."""
+    if entry is None:
+        return None, "n.b."
+    pool = ctx["resistances"] if side == "BUY" else ctx["supports"]
+    for name, price in pool:
+        if (price - entry if side == "BUY" else entry - price) >= min_dist:
+            return price, f"{name} · {usd(price)}"
+    if not min_dist:
+        return None, "geen duidelijk niveau"
+    tgt = entry + min_dist if side == "BUY" else entry - min_dist
+    return tgt, f"{usd(tgt)} (één normale uurbeweging verder)"
+
+
+def event_plan(cluster, ctx, cfg):
+    """Plan voor het nieuwsmoment: wanneer BUY, wanneer SELL."""
+    tz = cfg["timezone"]
+    t = parse_iso(cluster["time"])
+    hhmm = fmt_local(t, tz, False)
+    p = cluster["primary"]
+    info = ev.classify(p["title"])
+    bias, score, why = pre_bias(ctx)
+    up1 = ctx["resistances"][0] if ctx["resistances"] else None
+    dn1 = ctx["supports"][0] if ctx["supports"] else None
+    steps = []
+    if info["polarity"] and p["forecast_v"] is not None and info["threshold"]:
+        f, th, u = p["forecast_v"], info["threshold"], p["unit"]
+        bull_val = ev.fmt_value(f - th, u) if info["polarity"] > 0 else ev.fmt_value(f + th, u)
+        bear_val = ev.fmt_value(f + th, u) if info["polarity"] > 0 else ev.fmt_value(f - th, u)
+        bull_cond = f"{info['plain']} {'lager' if info['polarity'] > 0 else 'hoger'} uitvalt dan verwacht (≤ {bull_val})" \
+            if info["polarity"] > 0 else f"{info['plain']} hoger uitvalt dan verwacht (≥ {bull_val})"
+        bear_cond = f"{info['plain']} {'hoger' if info['polarity'] > 0 else 'lager'} uitvalt dan verwacht " \
+                    f"({'≥' if info['polarity'] > 0 else '≤'} {bear_val})"
+    elif info["group"] == ev.FED:
+        bull_cond, bear_cond = "de Fed een milde toon aanslaat", "de Fed een strenge toon aanslaat"
+    else:
+        bull_cond, bear_cond = "het nieuws goud omhoog duwt", "het nieuws goud omlaag duwt"
+    stop_txt = "stop net onder de prijs van vlak vóór het nieuws"
+    md = ctx.get("atr_h1") or 0
+    b_in, s_in = (up1[1] if up1 else ctx["price"]), (dn1[1] if dn1 else ctx["price"])
+    b_tg, b_txt = pick_target(ctx, b_in, "BUY", md)
+    s_tg, s_txt = pick_target(ctx, s_in, "SELL", md)
+    steps.append(_step("BUY", hhmm, b_in, None, b_tg,
+                       f"Als {bull_cond} én goud boven {_lvl(up1)} komt. Doel: {b_txt}. "
+                       f"Risico: {stop_txt}.", bias == "bullish"))
+    steps.append(_step("SELL", hhmm, s_in, None, s_tg,
+                       f"Als {bear_cond} én goud onder {_lvl(dn1)} zakt. Doel: {s_txt}. "
+                       f"Risico: stop net boven de prijs van vlak vóór het nieuws.", bias == "bearish"))
+    if bias == "bearish":
+        steps.reverse()
+    side = {"bullish": "BUY", "bearish": "SELL"}.get(bias)
+    if side:
+        head = (f"Om {hhmm}: kans op een {side}-scalp als het cijfer meewerkt. "
+                f"De markt heeft de wind mee voor {'stijgingen' if side == 'BUY' else 'dalingen'}.")
+    else:
+        head = f"Om {hhmm}: geen voorkeur. Scalp alleen de kant die het cijfer kiest."
+    return {"bias": bias, "score": round(score, 1), "bias_reasons": why, "headline": head,
+            "time": hhmm, "steps": steps,
+            "note": "Geen positie vóór het cijfer: dan is het een gok en zijn spread en slippage het hoogst. "
+                    "Stap pas in als het cijfer en de koers allebei de kant van je scenario op gaan."}
+
+
+def trade_plan(action, rx, ctx, reasons, changes):
+    """Plan na publicatie: concreet scalp-voorstel of 'geen trade'."""
+    if action == "NO TRADE" or not rx:
+        bias = "neutraal"
+        if rx and abs(rx["R"]) >= 0.5:
+            bias = "bullish" if rx["move"] > 0 else "bearish"
+        return {"bias": bias, "headline": "Nu geen trade. " + (changes[0] if changes else ""),
+                "bias_reasons": reasons[-1:], "steps": []}
+    side = action
+    entry = rx["price"]
+    # stop voorbij de prijs van vlak vóór het nieuws, met een halve kwartierbeweging marge
+    stop = rx["ref"] + (-0.5 if side == "BUY" else 0.5) * rx["atr15"]
+    target, t_txt = pick_target(ctx, entry, side, rx["atr15"])
+    step = _step(side, "nu", entry, stop, target,
+                 f"{side}-scalp rond {usd(entry)}. Stop: {usd(stop)} (net {'onder' if side == 'BUY' else 'boven'} "
+                 f"de prijs van vlak vóór het nieuws, {usd(rx['ref'])}). Doel: {t_txt}.", True)
+    head = f"{side}-scalp nu: {'kopen' if side == 'BUY' else 'verkopen'} rond {usd(entry)}"
+    if step["rr"] is not None:
+        head += f", risico/opbrengst 1 : {num(step['rr'], 1)}"
+        if step["rr"] < 1:
+            head += " (opbrengst kleiner dan risico: alleen met kleinere stop of niet)"
+    return {"bias": "bullish" if side == "BUY" else "bearish", "headline": head + ".",
+            "bias_reasons": reasons[-2:], "steps": [step]}
 
 
 # ======================================================================
@@ -453,33 +658,44 @@ def _base(kind, moment, now, cluster=None):
 def daily_report(moment, now, ctx, today_clusters, context_events, news, cfg):
     tz = cfg["timezone"]
     r = _base("daily", moment, now)
-    bias = 1 if "stijgend" in ctx["trend_h1"] and "stijgend" in ctx["trend_d1"] else \
-        -1 if "dalend" in ctx["trend_h1"] and "dalend" in ctx["trend_d1"] else 0
+    bias = 1 if ctx["trend_h1"] == "omhoog" and ctx["trend_d1"] == "omhoog" else \
+        -1 if ctx["trend_h1"] == "omlaag" and ctx["trend_d1"] == "omlaag" else 0
     if today_clusters:
-        nxt = ", ".join(f"{c['title']} om {fmt_local(parse_iso(c['time']), tz, False)}" for c in today_clusters[:4])
-        head = f"Geen positie op voorhand. Kansen ontstaan rond de events van vandaag: {nxt}."
+        names = [f"{ev.classify(c['primary']['title'])['plain']} om {fmt_local(parse_iso(c['time']), tz, False)}"
+                 f" ({'rood' if c['impact'] == 'High' else 'oranje'})" for c in today_clusters[:4]]
+        head = "Nog niets doen: wacht op het nieuws van vandaag."
+        ev_line = "Vandaag belangrijk: " + "; ".join(names) + ". Vooraf krijg je een voorbeschouwing."
     else:
-        head = "Geen relevante USD-events vandaag: geen nieuwsgedreven kans."
+        head = "Vandaag geen belangrijk Amerikaans nieuws: geen moment om op te handelen."
+        ev_line = "Er staan vandaag geen rode of oranje USD-cijfers op de agenda."
     r["conclusion"] = {"action": "NO TRADE", "direction": DIR_NL[bias] + " (technisch)",
                        "probability": "laag",
-                       "opportunity": "Het systeem handelt alleen rond nieuws; de dagelijkse analyse is context.",
+                       "opportunity": "De analist zoekt alleen kansen rond nieuws. Dit overzicht is de achtergrond.",
                        "headline": head}
-    r["reasons"] = [f"Trend H1: {ctx['trend_h1']}; trend D1: {ctx['trend_d1']}.",
-                    f"Dichtstbijzijnde weerstand: {_lvl(ctx['resistances'][0] if ctx['resistances'] else None)}; "
-                    f"steun: {_lvl(ctx['supports'][0] if ctx['supports'] else None)}."] + positioning_notes(ctx)
-    r["uncertainties"] = ["De technische richting zegt weinig over de reactie op nieuws."]
-    r["changes_if"] = ["Na elk event volgt een eigen beoordeling met cijfers en prijsreactie."]
+    r["summary"] = market_sentences(ctx)[:3] + [ev_line]
+    r["watch"] = watch_list(ctx)
+    if today_clusters:
+        r["plan"] = event_plan(today_clusters[0], ctx, cfg)
+    else:
+        bias, score, why = pre_bias(ctx)
+        r["plan"] = {"bias": bias, "score": round(score, 1), "bias_reasons": why, "steps": [],
+                     "headline": "Vandaag geen nieuwsmoment om te scalpen. De volgende kansen staan in de agenda."}
+    r["reasons"] = [f"Korte termijn (uurgrafiek): {ctx['trend_h1']}; lange termijn (daggrafiek): {ctx['trend_d1']}.",
+                    f"Dichtstbijzijnde plafond: {_lvl(ctx['resistances'][0] if ctx['resistances'] else None)}; "
+                    f"vloer: {_lvl(ctx['supports'][0] if ctx['supports'] else None)}."] + positioning_notes(ctx)
+    r["uncertainties"] = ["De richting op de grafiek zegt weinig over hoe goud op nieuws reageert."]
+    r["changes_if"] = ["Rond elk event volgt een eigen beoordeling met de cijfers en de koersreactie."]
     rows = []
     for c in today_clusters:
         rows.append([f"{fmt_local(parse_iso(c['time']), tz, False)} {'🔴' if c['impact'] == 'High' else '🟠'}",
                      c["title"]])
     for e in context_events:
         rows.append([f"{fmt_local(parse_iso(e['time']), tz, False)} · context ({e['country']})", e["title"]])
-    r["sections"] = [{"title": "Events vandaag", "rows": rows or [["—", "Geen relevante events"]]},
+    r["sections"] = [{"title": "Agenda vandaag", "rows": rows or [["—", "Geen relevante events"]]},
                      section_market(ctx), section_macro(ctx), section_technical(ctx), section_news(news)]
     r["missing"] = ctx["missing"] + ctx["errors"]
     r["price"] = ctx["price"]
-    return r
+    return finalize(r)
 
 
 def warning_report(moment, now, ctx, cluster, news, cfg):
@@ -492,10 +708,24 @@ def warning_report(moment, now, ctx, cluster, news, cfg):
         "action": "NO TRADE", "direction": "afhankelijk van het cijfer", "probability": "n.v.t.",
         "opportunity": "Vóór de publicatie geen positie: de richting hangt af van de uitkomst en spreads zijn "
                        "rond de publicatie het hoogst.",
-        "headline": f"{p['title']} " + (f"over {mins} min ({fmt_local(t, tz, False)})" if mins <= 90
-                                         else f"op {fmt_local(t, tz)}") +
-                    f". Verwachting {p['forecast'] or 'n.b.'}"
-                    f", vorige {p['previous'] or 'n.b.'}. Zie de scenario's; beoordeling volgt op T+5."}
+        "headline": "Wacht de cijfers af. Daarna volgt een beoordeling."}
+    info = ev.classify(p["title"])
+    when = f"over {mins} minuten ({fmt_local(t, tz, False)})" if mins <= 90 else f"op {fmt_local(t, tz)}"
+    summ = [f"{when[0].upper() + when[1:]} komt {info['plain']} ({p['title']})."]
+    if p["forecast"]:
+        summ.append(f"Verwacht: {p['forecast']}. Vorige keer: {p['previous'] or 'n.b.'}.")
+    if info["polarity"]:
+        good, bad = ("lager", "hoger") if info["polarity"] > 0 else ("hoger", "lager")
+        summ.append(f"Valt het cijfer {bad} uit dan verwacht, dan is dat meestal slecht voor goud; "
+                    f"{good} dan verwacht is meestal goed voor goud.")
+    elif info["group"] == ev.FED:
+        summ.append("Een strenge toon (rente langer hoog) is meestal slecht voor goud, een milde toon meestal goed.")
+    summ += [n for n in positioning_notes(ctx, plain=True)][:1]
+    summ.append(f"Advies: nog niet handelen. Vlak na de cijfers is de koers grillig en de spread hoog. "
+                f"De beoordeling volgt om {fmt_local(t + timedelta(minutes=5), tz, False)}.")
+    r["summary"] = summ
+    r["watch"] = watch_list(ctx)
+    r["plan"] = event_plan(cluster, ctx, cfg)
     r["reasons"] = ["Een positie vóór het cijfer is een gok op de uitkomst."] + positioning_notes(ctx)
     r["uncertainties"] = ["Revisies van eerdere cijfers en onderliggende details kunnen de reactie bepalen.",
                           "Rond de publicatie kunnen spreads sterk oplopen en kan slippage optreden."]
@@ -506,7 +736,7 @@ def warning_report(moment, now, ctx, cluster, news, cfg):
                      section_market(ctx), section_macro(ctx), section_technical(ctx), section_news(news, 4)]
     r["missing"] = ctx["missing"] + ctx["errors"]
     r["price"] = ctx["price"]
-    return r
+    return finalize(r)
 
 
 def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cfg, previous=None):
@@ -520,10 +750,12 @@ def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cf
         lead = f"{p['title']}: {ev.fmt_value(a['value'], p['unit'])} (verwacht {p['forecast'] or 'n.b.'})."
     else:
         lead = f"{p['title']}: werkelijk cijfer niet automatisch beschikbaar."
-    verb = {"BUY": "BUY overwegen", "SELL": "SELL overwegen", "NO TRADE": "NO TRADE"}[action]
     r["conclusion"] = {"action": action, "direction": direction, "probability": prob,
                        "opportunity": reasons[-1] if reasons else "",
-                       "headline": f"{lead} {verb}."}
+                       "headline": f"{lead} {LABEL[action]}."}
+    r["summary"] = post_sentences(cluster, actuals, s, rx, action, reasons, ctx)
+    r["watch"] = watch_list(ctx)
+    r["plan"] = trade_plan(action, rx, ctx, reasons, changes)
     if previous and previous.get("conclusion", {}).get("action") != action:
         unc.insert(0, f"Conclusie gewijzigd t.o.v. T+5 ({previous['conclusion']['action']} → {action}).")
     r["reasons"], r["uncertainties"], r["changes_if"] = reasons, unc, changes
@@ -554,7 +786,43 @@ def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cf
     r["price"] = rx["price"] if rx else ctx["price"]
     r["signal"] = {"action": action, "price": r["price"], "ref": rx["ref"] if rx else None} \
         if action != "NO TRADE" else None
-    return r
+    return finalize(r)
+
+
+def post_sentences(cluster, actuals, s, rx, action, reasons, ctx):
+    p = cluster["primary"]
+    info = ev.classify(p["title"])
+    a = actuals.get(p["id"])
+    out = []
+    if a and p["forecast_v"] is not None:
+        diff = a["value"] - p["forecast_v"]
+        how = ("precies zoals verwacht" if diff == 0 else
+               f"{'hoger' if diff > 0 else 'lager'} dan verwacht" if s is None or abs(s) < 1.5 else
+               f"veel {'hoger' if diff > 0 else 'lager'} dan verwacht")
+        out.append(f"{info['plain'][0].upper() + info['plain'][1:]} kwam uit op {ev.fmt_value(a['value'], p['unit'])}"
+                   f" (verwacht {p['forecast']}): {how}.")
+    else:
+        out.append(f"Het werkelijke cijfer van {info['plain']} kwam niet automatisch binnen; "
+                   "de beoordeling kijkt alleen naar de koers.")
+    if s is not None:
+        if abs(s) < 0.5:
+            out.append("Per saldo zit het nieuws dicht bij de verwachting: geen duidelijke richting voor goud.")
+        else:
+            out.append(f"Per saldo is dit meestal {'goed' if s > 0 else 'slecht'} nieuws voor goud.")
+    if rx:
+        d = "gestegen" if rx["move"] > 0 else "gedaald"
+        line = (f"Goud is sinds de publicatie {usd(abs(rx['move']))} {d} "
+                f"(ongeveer {num(abs(rx['R']), 1)}× een normale kwartierbeweging)")
+        if rx["retrace"] > 0.5:
+            line += ", maar heeft het grootste deel van de eerste uitschieter alweer teruggegeven"
+        out.append(line + ".")
+    if action == "NO TRADE":
+        out.append("Advies: niet handelen. " + (reasons[-1] if reasons else ""))
+    else:
+        side = "boven" if action == "BUY" else "onder"
+        out.append(f"Advies: {LABEL[action].lower()}, zolang goud {side} {usd(rx['ref'])} blijft "
+                   "(de prijs van vlak vóór de cijfers). Let op: de spread bij je broker is nu hoger dan normaal.")
+    return out
 
 
 def notification(report, cfg):
@@ -567,11 +835,15 @@ def notification(report, cfg):
     elif report["kind"] == "warning":
         t = parse_iso(report["event_time"])
         mins = max(0, round((t - parse_iso(report["created"])).total_seconds() / 60))
-        title = f"{dot} {report['title']} over {mins} min ({fmt_local(t, tz, False)})"
+        when = f"over {mins} min ({fmt_local(t, tz, False)})" if mins <= 90 else fmt_local(t, tz)
+        title = f"{dot} {report['title']} {when}"
     else:
         stage = "T+5" if report["kind"] == "post" else "Bevestiging"
-        title = f"{dot} {stage}: {c['action']} · {report['title']}"
-    msg = c["headline"]
+        title = f"{dot} {stage}: {c['label']} · {report['title']}"
+    lines = report.get("summary") or [c["headline"]]
+    plan = report.get("plan") or {}
+    head = plan.get("headline") or f"{c['label']} ({c['action']})."
+    msg = f"{plan.get('bias', '').upper()} · {head}\n" + " ".join(lines[:2])
     if c["action"] != "NO TRADE":
-        msg += f"\nRichting {c['direction']} · kans {c['probability']}"
+        msg += f"\nRichting {c['direction_plain']} · zekerheid {c['probability']}"
     return title, msg
