@@ -1,53 +1,53 @@
 {
- "updated": "2026-11-30T09:32:22Z",
- "price": 3683.969971,
+ "updated": "2026-11-30T10:10:38Z",
+ "price": 3680.370117,
  "source": "Binance PAXG/USDT (geschaald naar spot)",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -1.0857889940109278,
- "atr_h1": 14.08219031395259,
- "atr_d1": 86.42675181561421,
+ "change_today": -1.1959139831611676,
+ "atr_h1": 13.638130672350133,
+ "atr_d1": 86.43853378178119,
  "support": [
-  "recente bodem",
-  3679.969488072973
+  "laagste punt vandaag",
+  3677.6421431690314
  ],
  "resistance": [
   "recente top",
-  3691.8194034098487
+  3692.3226838223536
  ],
  "watch": [
   {
    "type": "plafond",
    "name": "recente top",
-   "price": 3696.5068379506074,
+   "price": 3697.010757368906,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
    "name": "recente top",
-   "price": 3691.8194034098487,
+   "price": 3692.3226838223536,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente bodem",
-   "price": 3679.969488072973,
+   "name": "laagste punt vandaag",
+   "price": 3677.6421431690314,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "laagste punt vandaag",
-   "price": 3677.140863781136,
+   "name": "rond getal $3.675",
+   "price": 3675.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.683,97, 1,1% lager dan vannacht.",
+  "Goud staat op $3.680,37, 1,2% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal stabiel.",
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $14 per uur."
  ],
- "eurusd_24h": -0.045716375605742154,
+ "eurusd_24h": -0.13718675690505,
  "missing": [],
  "errors": []
 }
