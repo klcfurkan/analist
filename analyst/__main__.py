@@ -332,7 +332,20 @@ def cmd_selftest():
         print(f"{'OK  ' if ok else 'FOUT'} {name}: {msg} ({dur:.1f}s)")
 
 
+def cmd_backtest(start, end):
+    """Terugtest over een periode (YYYYMMDD YYYYMMDD); resultaat in backtest.json."""
+    from . import backtest
+    cfg, st = load_cfg(), store()
+    res = backtest.run(cfg, Market.from_cfg(cfg), start, end)
+    st.write("backtest.json", res)
+    print(json.dumps(res["summary"], ensure_ascii=False, indent=1))
+    st.publish(f"Terugtest {start}-{end}")
+
+
 def main(argv):
+    if argv and argv[0] == "backtest":
+        cmd_backtest(*(argv[1:3] if len(argv) >= 3 else ("20260831", "20261128")))
+        return 0
     if not argv or argv[0] not in ("plan", "window", "run", "selftest"):
         print(__doc__)
         return 1

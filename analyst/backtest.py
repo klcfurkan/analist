@@ -1,0 +1,237 @@
+"""Terugtest van de beslisregels op rode en oranje USD-events uit het verleden.
+
+Zonder vooruit te kijken:
+- Verwachting (forecast): uit een gearchiveerde Forex Factory-weekfeed
+  (Internet Archive), zoals die tijdens die week bekend was.
+- Werkelijk cijfer: de 'previous' bij de eerstvolgende publicatie van hetzelfde
+  event. Bij sommige cijfers (NFP, JOLTS, retail) is dat al een eerste herziening.
+- Voorspelling: alleen uit cijfer vs verwachting (dezelfde regels als live):
+  omhoog, omlaag of niet handelen. Geen koersdata.
+- Daarna pas de koers (XAU/USD 1 minuut, Twelve Data; anders PAXG): klopte de
+  richting na 5, 15, 30 en 60 minuten, en wat hadden de opties opgeleverd na
+  spread?
+
+  Optie A  direct instappen na het cijfer (instap = eerste koers + spread)
+  Optie B  wachten op bevestiging: instappen zodra goud binnen 3 minuten
+           0,5x de normale kwartierbeweging de goede kant op is, maar niet als
+           het al verder dan 2,5x is gegaan
+  Beide met dezelfde uitstapregels als live: stop 1x ATR(M15), doel 1,5x;
+  na 5 min niet in de plus = sluiten; wel 1x in de plus = stop naar instap,
+  uiterlijk na 15 min sluiten. Raakt een minuut zowel stop als doel, dan telt
+  de stop (voorzichtig).
+"""
+import json
+import time
+from datetime import datetime, timedelta
+
+from . import analysis
+from . import calendar as cal
+from . import events as ev
+from .util import UTC, FetchError, http, http_json, iso, parse_iso
+
+CDX = "https://web.archive.org/cdx/search/cdx"
+FF = "nfs.faireconomy.media/ff_calendar_thisweek.json"
+HORIZONS = (5, 15, 30, 60)
+
+
+# ---------------------------------------------------------------- kalender uit het archief
+
+def snapshots(start, end):
+    """Tijdstempels van gearchiveerde weekfeeds tussen start en end (datum-strings YYYYMMDD)."""
+    url = (f"{CDX}?url={FF}&from={start}&to={end}&output=json&filter=statuscode:200"
+           f"&fl=timestamp,digest&collapse=digest")
+    rows = http_json(url, timeout=60, retries=2)
+    return [r[0] for r in rows[1:]] if rows else []
+
+
+def fetch_snapshot(ts):
+    raw = http(f"https://web.archive.org/web/{ts}id_/https://{FF}", timeout=60, retries=2)
+    text = raw.decode("utf-8", "replace").lstrip()
+    if not text.startswith("["):
+        raise FetchError(f"archief {ts}: geen JSON")
+    return json.loads(text)
+
+
+def week_key(dt):
+    """Forex Factory-week: zondag t/m zaterdag (New Yorkse tijd ~ UTC-5)."""
+    d = (dt - timedelta(hours=5)).date()
+    return (d - timedelta(days=(d.weekday() + 1) % 7)).isoformat()
+
+
+def pick_weekly(stamps):
+    """Per week de laatste snapshot (die bevat de hele week met verwachtingen)."""
+    by = {}
+    for ts in stamps:
+        dt = datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=UTC)
+        by[week_key(dt)] = ts
+    return [by[k] for k in sorted(by)]
+
+
+def build_events(raw_weeks, cfg):
+    """Alle relevante USD-events met verwachting en (afgeleid) werkelijk cijfer."""
+    seen, allev = set(), []
+    for raw in raw_weeks:
+        for e in cal.normalize(raw):
+            k = (e["title"], e["country"], e["time"])
+            if k in seen:
+                continue
+            seen.add(k)
+            allev.append(e)
+    allev.sort(key=lambda e: e["time"])
+    # werkelijk = 'previous' bij de volgende publicatie van hetzelfde event
+    for i, e in enumerate(allev):
+        e["actual_v"] = None
+        for nxt in allev[i + 1:]:
+            if nxt["title"] == e["title"] and nxt["country"] == e["country"] and nxt["time"] > e["time"]:
+                e["actual_v"] = nxt["previous_v"]
+                e["actual_src"] = f"previous bij {nxt['time'][:10]}"
+                break
+    rel, _ = cal.select(allev, cfg)
+    return rel
+
+
+# ---------------------------------------------------------------- koersen
+
+def fetch_minutes(market, t, before_min=240, after_min=65):
+    """1-minuutcandles rond tijdstip t (XAU/USD via Twelve Data, anders PAXG)."""
+    start = t - timedelta(minutes=before_min)
+    cs = market.gold("1m", before_min + after_min, start=start)
+    end_ms = (t + timedelta(minutes=after_min)).timestamp() * 1000
+    return [c for c in cs if c["t"] <= end_ms]
+
+
+def atr15_before(m1, t_ms):
+    """ATR(14) op kwartiercandles opgebouwd uit 1-minuutdata vóór t."""
+    from .indicators import atr
+    pre = [c for c in m1 if c["t"] < t_ms]
+    buckets = {}
+    for c in pre:
+        buckets.setdefault(int(c["t"] // 900000), []).append(c)
+    q = [{"o": v[0]["o"], "h": max(x["h"] for x in v), "l": min(x["l"] for x in v), "c": v[-1]["c"]}
+         for _, v in sorted(buckets.items()) if len(v) >= 10]
+    return atr(q) if len(q) >= 15 else None
+
+
+def simulate(after, side, entry, atr15, spread, start_idx=0):
+    """Uitstapregels toepassen vanaf after[start_idx]. Geeft netto $ per ounce en reden."""
+    sl = entry - side * atr15
+    tp = entry + side * 1.5 * atr15
+    be = False
+    for i in range(start_idx, len(after)):
+        c = after[i]
+        mins = i - start_idx + 1
+        lo_hit = (c["l"] <= sl) if side > 0 else (c["h"] >= sl)
+        hi_hit = (c["h"] >= tp) if side > 0 else (c["l"] <= tp)
+        if lo_hit:
+            return side * (sl - entry) - spread, "stop" if not be else "stop op instap"
+        if hi_hit:
+            return side * (tp - entry) - spread, "doel"
+        pnl = side * (c["c"] - entry)
+        if not be and pnl >= atr15:
+            be, sl = True, entry
+        if mins >= 5 and not be and pnl <= 0:
+            return pnl - spread, "5 min niet in de plus"
+        if mins >= 15:
+            return pnl - spread, "15 min"
+    last = after[-1]["c"] if after else entry
+    return side * (last - entry) - spread, "einde data"
+
+
+def evaluate_cluster(cluster, m1, spread):
+    """Voorspelling uit het nieuws + uitkomst uit de koers voor één cluster."""
+    acts = {e["id"]: {"value": e["actual_v"], "period": "", "source": e.get("actual_src", "")}
+            for e in cluster["events"] if e.get("actual_v") is not None}
+    s, parts, conflict = analysis.surprise(cluster, acts)
+    p = cluster["primary"]
+    row = {"time": cluster["time"], "title": cluster["title"], "impact": cluster["impact"],
+           "primary": p["title"], "forecast": p["forecast"],
+           "actual": (ev.fmt_value(acts[p["id"]]["value"], p["unit"]) if p["id"] in acts else None),
+           "surprise": round(s, 2) if s is not None else None, "conflict": conflict}
+    if s is None:
+        row["call"] = "geen cijfer"
+        return row
+    side = 0 if abs(s) < 0.5 else (1 if s > 0 else -1)
+    row["call"] = {1: "omhoog", -1: "omlaag", 0: "niet handelen"}[side]
+    t_ms = parse_iso(cluster["time"]).timestamp() * 1000
+    after = [c for c in m1 if c["t"] >= t_ms]
+    a15 = atr15_before(m1, t_ms)
+    if len(after) < 20 or not a15:
+        row["data"] = "onvoldoende koersdata"
+        return row
+    ref = after[0]["o"]
+    row["atr15"] = round(a15, 2)
+    row["moves"] = {str(h): round(after[min(h, len(after)) - 1]["c"] - ref, 2) for h in HORIZONS}
+    row["max_up"] = round(max(c["h"] for c in after[:15]) - ref, 2)
+    row["max_down"] = round(ref - min(c["l"] for c in after[:15]), 2)
+    if side == 0:
+        return row
+    row["hits"] = {h: (v * side > 0) for h, v in row["moves"].items()}
+    # optie A: direct
+    pnl, why = simulate(after, side, ref, a15, spread)
+    row["A"] = {"usd": round(pnl, 2), "exit": why}
+    # optie B: wachten op bevestiging (binnen 3 minuten)
+    row["B"] = {"usd": None, "exit": "geen bevestiging binnen 3 min"}
+    for i, c in enumerate(after[:3]):
+        moved = side * (c["c"] - ref)
+        if moved > 2.5 * a15:
+            row["B"]["exit"] = "te ver bewogen, overgeslagen"
+            break
+        if moved >= 0.5 * a15:
+            pnl, why = simulate(after, side, c["c"], a15, spread, start_idx=i + 1)
+            row["B"] = {"usd": round(pnl, 2), "exit": why, "entry_min": i + 1}
+            break
+    return row
+
+
+def summarize(rows, eurusd=1.09):
+    traded = [r for r in rows if r.get("hits")]
+    out = {"events": len(rows), "met_cijfer": sum(1 for r in rows if r.get("surprise") is not None),
+           "voorspeld_richting": len(traded),
+           "niet_handelen": sum(1 for r in rows if r.get("call") == "niet handelen")}
+    out["richting_klopt"] = {str(h): (sum(1 for r in traded if r["hits"][str(h)]), len(traded)) for h in HORIZONS}
+    big = [r for r in traded if abs(r["surprise"]) >= 1.5]
+    out["grote_verrassing"] = {str(h): (sum(1 for r in big if r["hits"][str(h)]), len(big)) for h in HORIZONS}
+    for opt in ("A", "B"):
+        xs = [r[opt]["usd"] for r in traded if r.get(opt) and r[opt]["usd"] is not None]
+        out[opt] = {"trades": len(xs), "winst": sum(1 for x in xs if x > 0),
+                    "totaal_eur_001": round(sum(xs) / eurusd, 2) if xs else 0.0,
+                    "gemiddeld_eur_001": round(sum(xs) / len(xs) / eurusd, 2) if xs else 0.0}
+    nt = [r for r in rows if r.get("call") == "niet handelen" and r.get("moves")]
+    out["niet_handelen_gem_beweging_15m"] = round(sum(abs(r["moves"]["15"]) for r in nt) / len(nt), 2) if nt else None
+    return out
+
+
+def run(cfg, market, start, end, log=print):
+    stamps = snapshots(start, end)
+    weeks = pick_weekly(stamps)
+    log(f"{len(stamps)} archiefversies, {len(weeks)} weken")
+    raws = []
+    for ts in weeks:
+        try:
+            raws.append(fetch_snapshot(ts))
+        except FetchError as e:
+            log(f"  overgeslagen {ts}: {e}")
+        time.sleep(1.5)
+    try:  # de huidige week levert 'previous' (= werkelijk) voor de laatste publicaties
+        raws.append(cal.fetch_ff())
+    except (FetchError, ValueError) as e:
+        log(f"  huidige week niet beschikbaar: {e}")
+    rel = build_events(raws, cfg)
+    s_dt = datetime.strptime(start, "%Y%m%d").replace(tzinfo=UTC)
+    e_dt = datetime.strptime(end, "%Y%m%d").replace(tzinfo=UTC) + timedelta(days=1)
+    rel = [e for e in rel if s_dt <= parse_iso(e["time"]) < e_dt]
+    clusters = cal.clusters(rel)
+    log(f"{len(rel)} rode/oranje USD-events in {len(clusters)} momenten")
+    spread = cfg.get("account", {}).get("spread_news_usd", 1.5)
+    rows = []
+    for c in clusters:
+        t = parse_iso(c["time"])
+        if t > datetime.now(UTC) - timedelta(minutes=70):
+            continue
+        has_number = any(e.get("actual_v") is not None and e["forecast_v"] is not None for e in c["events"])
+        m1 = fetch_minutes(market, t) if has_number else []
+        rows.append(evaluate_cluster(c, m1, spread))
+        if has_number and market.td_key:
+            time.sleep(8)   # Twelve Data: max 8 verzoeken per minuut
+    return {"generated": iso(datetime.now(UTC)), "period": [start, end], "source": market.source,
+            "spread_news_usd": spread, "summary": summarize(rows), "rows": rows}

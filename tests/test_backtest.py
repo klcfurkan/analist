@@ -1,0 +1,73 @@
+import json
+import unittest
+from datetime import timedelta
+from pathlib import Path
+
+from analyst import backtest, calendar
+from tests.helpers import dt
+
+CFG = json.loads((Path(__file__).resolve().parent.parent / "config.json").read_text())
+
+
+def ff(title, date, forecast, previous, impact="High"):
+    return {"title": title, "country": "USD", "date": date, "impact": impact,
+            "forecast": forecast, "previous": previous}
+
+
+def candles(t, pre, path, base=3000.0):
+    """Synthetische 1-minuutcandles: `pre` vlakke minuten vóór t, daarna het pad."""
+    out, p = [], base
+    start = t - timedelta(minutes=pre)
+    for i in range(pre):
+        ts = start + timedelta(minutes=i)
+        o = base + (0.5 if i % 2 else -0.5)
+        out.append({"t": int(ts.timestamp() * 1000), "o": o, "h": o + 1.0, "l": o - 1.0, "c": base})
+    for i, d in enumerate(path):
+        ts = t + timedelta(minutes=i)
+        out.append({"t": int(ts.timestamp() * 1000), "o": p, "h": max(p, p + d) + 0.1,
+                    "l": min(p, p + d) - 0.1, "c": p + d})
+        p += d
+    return out
+
+
+class TestBacktest(unittest.TestCase):
+    def test_actual_comes_from_next_previous(self):
+        weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
+                 [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "180K")]]
+        rel = backtest.build_events(weeks, CFG)
+        first = [e for e in rel if e["time"].startswith("2026-10-02")][0]
+        self.assertEqual(first["actual_v"], 180.0)
+        self.assertIsNone([e for e in rel if e["time"].startswith("2026-11-06")][0]["actual_v"])
+
+    def test_pick_weekly_takes_last_snapshot_per_week(self):
+        got = backtest.pick_weekly(["20261019120000", "20261022120000", "20261027120000"])
+        self.assertEqual(got, ["20261022120000", "20261027120000"])
+
+    def test_strong_number_and_falling_gold(self):
+        weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
+                 [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "250K")]]
+        rel = backtest.build_events(weeks, CFG)
+        c = [x for x in calendar.clusters(rel) if x["time"].startswith("2026-10-02")][0]
+        t = dt("2026-10-02T12:30:00")
+        m1 = candles(t, 240, [-0.8] * 70)   # synthetisch: goud zakt gestaag
+        row = backtest.evaluate_cluster(c, m1, 1.5)
+        self.assertEqual(row["call"], "omlaag")
+        self.assertTrue(row["hits"]["5"] and row["hits"]["60"])
+        self.assertGreater(row["A"]["usd"], 0)
+        self.assertEqual(row["A"]["exit"], "doel")
+        self.assertIsNotNone(row["B"]["usd"])
+
+    def test_in_line_number_is_no_trade(self):
+        weeks = [[ff("Non-Farm Employment Change", "2026-10-02T08:30:00-04:00", "100K", "80K")],
+                 [ff("Non-Farm Employment Change", "2026-11-06T08:30:00-05:00", "120K", "110K")]]
+        rel = backtest.build_events(weeks, CFG)
+        c = [x for x in calendar.clusters(rel) if x["time"].startswith("2026-10-02")][0]
+        row = backtest.evaluate_cluster(c, candles(dt("2026-10-02T12:30:00"), 240, [1.0] * 70), 1.5)
+        self.assertEqual(row["call"], "niet handelen")
+        self.assertNotIn("A", row)
+
+    def test_stop_wins_when_both_hit_in_same_minute(self):
+        after = [{"t": 0, "o": 100, "h": 120, "l": 80, "c": 100}]
+        pnl, why = backtest.simulate(after, 1, 100, 10, 1.0)
+        self.assertEqual(why, "stop")
+        self.assertAlmostEqual(pnl, -11.0)

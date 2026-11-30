@@ -1,0 +1,34 @@
+name: Terugtest
+
+# Handmatig: test de beslisregels op rode en oranje USD-events uit het verleden
+# en zet het resultaat in backtest.json op de data-branch.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Begindatum (JJJJMMDD)"
+        default: "20260831"
+      end:
+        description: "Einddatum (JJJJMMDD)"
+        default: "20261128"
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Terugtest
+        env:
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          PYTHONUNBUFFERED: "1"
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst backtest "${{ inputs.start }}" "${{ inputs.end }}"
