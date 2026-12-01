@@ -927,6 +927,13 @@ def fx_warning_report(moment, now, ctx, cluster, cfg, kind):
 
 
 def warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
+    r = _warning_report(moment, now, ctx, cluster, news, cfg, kind)
+    if ctx.get("lean"):
+        r["lean"] = ctx["lean"]
+    return r
+
+
+def _warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
     if cluster.get("currency", "USD") != "USD":
         return fx_warning_report(moment, now, ctx, cluster, cfg, kind)
     tz = cfg["timezone"]
@@ -1144,4 +1151,6 @@ def notification(report, cfg):
             msg += "\n" + plan["note"].split(". ")[0] + "."
     if c["action"] != "NO TRADE":
         msg += f"\nRichting {c['direction_plain']} · zekerheid {c['probability']}"
+    for ln in report.get("lean") or []:
+        msg += f"\nGedwongen keuze vooraf (niet getest): {ln['side'] or 'geen'} {ln['symbol']} ({ln['strength']})"
     return title, msg

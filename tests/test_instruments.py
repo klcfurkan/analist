@@ -50,3 +50,12 @@ class TestFxPlan(unittest.TestCase):
         p = analysis.fx_plan(c, {"price": 1.10, "atr_m15": 0.0005, "eurusd": 1.1}, CFG)
         by_cond = {s["side"]: s["cond"] for s in p["steps"]}
         self.assertIn("≥", by_cond["BUY"])    # hogere inflatie -> sterkere euro -> EUR/USD omhoog
+
+
+class TestLean(unittest.TestCase):
+    def test_forced_choice(self):
+        self.assertEqual(ins.lean(None, "XAUUSD", "omlaag", "omlaag")["side"], "SELL")
+        self.assertEqual(ins.lean(None, "XAUUSD", "omlaag", "omlaag")["strength"], "duidelijk")
+        self.assertEqual(ins.lean(None, "USDCHF", "zijwaarts, licht omhoog", "omlaag")["side"], "SELL")
+        self.assertEqual(ins.lean(None, "USDCHF", "zijwaarts, licht omhoog", "omlaag")["strength"], "zwak")
+        self.assertIsNone(ins.lean(None, "BTCUSD", "omhoog", "omlaag")["side"])

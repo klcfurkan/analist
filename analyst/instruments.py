@@ -88,6 +88,34 @@ def context(market, sym, now=None):
             "missing": missing, "errors": list(market.errors), "notes": [], "source": sym}
 
 
+TREND_SCORE = {"omhoog": 1.0, "zijwaarts, licht omhoog": 0.5, "zijwaarts, licht omlaag": -0.5, "omlaag": -1.0}
+
+
+def lean(market, sym, h1_label=None, d1_label=None):
+    """Gedwongen keuze vóór het cijfer, alleen uit de trend (uur + dag).
+
+    NIET GETEST: de terugtest gaat over instappen ná het cijfer. Dit is een
+    voorkeur op verzoek, geen signaal met een bewezen voordeel.
+    """
+    if h1_label is None or d1_label is None:
+        h1 = candles(market, sym, "1h", 250)
+        d1 = candles(market, sym, "1d", 210)
+        price = h1[-1]["c"] if h1 else None
+        e = lambda cs, n: ind.ema([c["c"] for c in cs], n)
+        h1_label = ind.trend_label(price, e(h1, 20), e(h1, 50), e(h1, 200)) if h1 else "onbekend"
+        d1_label = ind.trend_label(price, e(d1, 20), e(d1, 50), e(d1, 200)) if d1 else "onbekend"
+    score = TREND_SCORE.get(h1_label, 0) + TREND_SCORE.get(d1_label, 0)
+    side = "BUY" if score > 0 else "SELL" if score < 0 else None
+    strength = "duidelijk" if abs(score) >= 1.5 else "zwak" if side else "geen"
+    if side:
+        text = (f"{side} {sym}: trend uur {h1_label}, dag {d1_label}. "
+                f"{'Beide wijzen dezelfde kant op.' if strength == 'duidelijk' else 'Zwakke voorkeur: de trends zijn niet eensgezind.'}")
+    else:
+        text = f"Geen keuze voor {sym}: trend uur {h1_label}, dag {d1_label} heffen elkaar op."
+    return {"symbol": sym, "side": side, "score": score, "strength": strength,
+            "h1": h1_label, "d1": d1_label, "text": text}
+
+
 def _usd_per_unit(sym, price, contract):
     """Waarde in dollars van 1,0 koersbeweging per lot."""
     if sym.startswith("USD") and is_fx(sym):

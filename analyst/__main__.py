@@ -116,12 +116,19 @@ def run_moment(m, cfg, st, now):
         ctx = ins.context(market, ins.PAIRS[cluster["currency"]][0], now)
         eu = market.eurusd("1h", 2)
         ctx["eurusd"] = eu[-1]["c"] if eu else None
+        sym = ins.PAIRS[cluster["currency"]][0]
+        ctx["lean"] = [ins.lean(market, sym)] if kind == "ready" else []
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("warning", "ready"):
         ctx = analysis.build_context(market, now, cfg)
         if cfg.get("tactics", {}).get("btc") and cluster["impact"] == "High":
             from . import instruments as ins
             ctx["btc"] = ins.context(market, "BTCUSD", now)
+        if kind == "ready" and cluster["impact"] == "High":
+            from . import instruments as ins
+            ctx["lean"] = [ins.lean(market, "XAUUSD", ctx.get("trend_h1"), ctx.get("trend_d1"))]
+            if ctx.get("btc"):
+                ctx["lean"].append(ins.lean(market, "BTCUSD"))
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("post", "confirm") and cluster.get("currency", "USD") != "USD":
         from . import instruments as ins
@@ -396,7 +403,22 @@ def cmd_backtest(start, end, currencies="USD", impacts="High,Medium", instrument
     st.publish(f"Terugtest {start}-{end}")
 
 
+def cmd_lean(symbols):
+    """Toont de gedwongen keuze (trend uur + dag) voor de opgegeven markten. Niet getest."""
+    from . import instruments as ins
+    cfg = load_cfg()
+    market = Market.from_cfg(cfg)
+    for sym in symbols:
+        ln = ins.lean(market, sym)
+        print("VOORKEUR " + json.dumps(ln, ensure_ascii=False))
+    for e in market.errors:
+        print("FOUT", e)
+
+
 def main(argv):
+    if argv and argv[0] == "lean":
+        cmd_lean(argv[1:] or ["XAUUSD", "BTCUSD"])
+        return 0
     if argv and argv[0] == "backtest":
         cmd_backtest(*(argv[1:6] if len(argv) >= 3 else ("20260831", "20261128")))
         return 0
