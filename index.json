@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0730Z-CHF_lean8",
+   "kind": "lean",
+   "created": "2026-12-01T23:30:02Z",
+   "title": "🇨🇭 CHF: CPI m/m",
+   "impact": "High",
+   "event_time": "2026-12-02T07:30:00Z",
+   "cluster": "20261202T0730Z-CHF",
+   "action": "BUY",
+   "direction": "bullish",
+   "probability": "laag",
+   "headline": "BUY USDCHF (duidelijk)",
+   "label": "Kopen overwegen",
+   "direction_plain": "omhoog",
+   "summary": [
+    "Advies 8 uur voor 🇨🇭 CHF: CPI m/m (wo 2 dec 08:30): BUY USDCHF (duidelijk)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0030Z-AUD_lean1",
    "kind": "lean",
    "created": "2026-12-01T23:30:00Z",
@@ -172,5 +191,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-01T23:30:00Z"
+ "updated": "2026-12-01T23:30:02Z"
 }
