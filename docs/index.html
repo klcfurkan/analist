@@ -281,15 +281,20 @@ async function candles(){
 }
 
 // ---------- hulpjes ----------
+const VLAG = {EUR:"🇪🇺", GBP:"🇬🇧", JPY:"🇯🇵", CAD:"🇨🇦", AUD:"🇦🇺", NZD:"🇳🇿", CHF:"🇨🇭", USD:"🇺🇸"};
+const PAIR = {EUR:"EURUSD", GBP:"GBPUSD", JPY:"USDJPY", CAD:"USDCAD", AUD:"AUDUSD", NZD:"NZDUSD", CHF:"USDCHF", USD:"XAUUSD"};
 function clusters(){
+  // per tijdstip én land, net als het systeem: andere landen krijgen een eigen plan op hun valutapaar
   const rel = (S.cal && S.cal.relevant) || []; const by = {};
-  rel.forEach(e => (by[e.time] = by[e.time] || []).push(e));
-  return Object.keys(by).sort().map(t => {
-    const evs = by[t].sort((a,b) => (a.impact !== "High") - (b.impact !== "High") || (a.forecast_v == null) - (b.forecast_v == null) || b.rank - a.rank);
-    return {time:t, id:new Date(t).toISOString().replace(/[-:]/g, "").slice(0, 13) + "Z", events:evs,
-            impact: evs.some(e => e.impact === "High") ? "High" : "Medium"};
+  rel.forEach(e => { const k = e.time + "|" + (e.country || "USD"); (by[k] = by[k] || []).push(e); });
+  return Object.keys(by).sort().map(k => {
+    const [t, cur] = k.split("|");
+    const evs = by[k].sort((a,b) => (a.impact !== "High") - (b.impact !== "High") || (a.forecast_v == null) - (b.forecast_v == null) || b.rank - a.rank);
+    return {time:t, currency:cur, id:new Date(t).toISOString().replace(/[-:]/g, "").slice(0, 13) + "Z" + (cur === "USD" ? "" : "-" + cur),
+            events:evs, impact: evs.some(e => e.impact === "High") ? "High" : "Medium"};
   });
 }
+const instName = sym => ({XAUUSD:"goud", BTCUSD:"BTC"})[sym] || sym;
 const nextCluster = () => clusters().find(c => new Date(c.time).getTime() > Date.now() - 45 * 60000);
 function countdown(iso){
   const d = new Date(iso).getTime() - Date.now();
@@ -324,13 +329,13 @@ const KINDS = {nieuws:"Optie A · direct instappen", wachten:"Optie B · wachten
 const eur = v => v == null ? "—" : "€" + Number(v).toLocaleString("nl-NL", {minimumFractionDigits:2, maximumFractionDigits:2});
 function optionLine(s){
   const z = s.size || {}, buy = s.side === "BUY", lots = z.lots != null ? z.lots.toFixed(2).replace(".", ",") : "—";
-  if (s.kind === "nieuws") return `<b>${esc(s.side)} ${lots} lot direct</b> zodra je het cijfer ziet (${esc(s.when)}).`;
+  if (s.kind === "nieuws") return `<b>${esc(s.side)} ${lots} lot ${esc(instName(s.instrument || "XAUUSD"))} direct</b> zodra je het cijfer ziet (${esc(s.when)}).${s.instrument && !["XAUUSD","BTCUSD"].includes(s.instrument) ? " Alleen bij een lage spread (zie voorwaarde)." : ""}`;
   if (s.kind === "wachten") return `<b>Wacht</b> tot XAUUSD ${buy ? "boven" : "onder"} <b class="num">${usd(s.trigger)}</b> ${buy ? "komt" : "zakt"}, dan <b>${esc(s.side)} ${lots} lot</b>. Al ${buy ? "boven" : "onder"} <span class="num">${usd(s.too_late)}</span>? Te laat, niet doen.`;
   return esc(s.text);
 }
 function stepCard(s){
   const z = s.size || {};
-  return `<div class="step ${esc(s.side)}"><div class="h"><span class="side">${esc(KINDS[s.kind] || s.kind)}</span></div>
+  return `<div class="step ${esc(s.side)}"><div class="h"><span class="side">${esc(KINDS[s.kind] || s.kind)} · ${esc(instName(s.instrument || "XAUUSD"))}</span></div>
     <p class="small">${optionLine(s)}</p>
     <div class="lv"><div><span>Lotsize</span><b>${z.lots != null ? z.lots.toFixed(2).replace(".", ",") : "—"}</b></div>
       <div><span>Risico</span><b class="neg">${eur(z.loss)}</b></div><div><span>Winst</span><b class="pos">${eur(z.gain)}</b></div></div>
@@ -434,7 +439,7 @@ function eventCard(){
   items.splice(items.findIndex(i => i.name === "Cijfers") >= 0 ? items.findIndex(i => i.name === "Cijfers") : items.length, 0, {at:c.time, name:"Nieuws", done:Date.now() > new Date(c.time).getTime()});
   items.forEach(i => { if (i.name === "Cijfers") i.name = "T+5"; });
   const nextI = items.findIndex(i => !i.done);
-  return `<section class="card"><p class="k">Volgend nieuws <span class="imp ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span></p>
+  return `<section class="card"><p class="k">Volgend nieuws <span class="imp ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span><span class="grow">${VLAG[c.currency] || ""} ${esc(c.currency === "USD" ? "goud · BTC" : PAIR[c.currency])}</span></p>
     <div class="evt">${c.events.map(e => esc(e.title)).join("<br>")}</div>
     <p class="small muted">${esc(when(c.time))} (Nederlandse tijd)</p>
     <div class="cd" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</div>
@@ -510,11 +515,11 @@ function vAgenda(){
   const ctx = ((S.cal && S.cal.context) || []).filter(e => new Date(e.time).getTime() > now);
   const sched = (S.sched && S.sched.moments) || [];
   const K = {warning:"Vooraf", ready:"Klaarzetten", post:"T+5", confirm:"Bevestiging"};
-  let h = `<section class="card"><p class="k">Rode en oranje USD-events</p>`;
+  let h = `<section class="card"><p class="k">Nieuws met een plan</p>`;
   h += cl.length ? cl.map(c => {
     const plan = sched.filter(m => m.cluster === c.id && m.kind !== "eval").map(m => `${K[m.kind]} ${hm(m.at)}`).join(" · ");
     return `<div style="padding:12px 0;border-top:1px solid var(--rule)"><div class="ev"><span class="imp ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span><div>
-      <b>${esc(when(c.time))}</b>${c.events.map(e => `<div class="small">${esc(e.title)} <span class="xs muted">· verw. ${esc(e.forecast || "n.b.")} · vorig ${esc(e.previous || "n.b.")}</span></div>`).join("")}
+      <b>${esc(when(c.time))}</b> <span class="xs muted">${VLAG[c.currency] || ""} ${esc(c.currency === "USD" ? (c.impact === "High" ? "goud · BTC" : "alleen info") : PAIR[c.currency])}</span>${c.events.map(e => `<div class="small">${esc(e.title)} <span class="xs muted">· verw. ${esc(e.forecast || "n.b.")} · vorig ${esc(e.previous || "n.b.")}</span></div>`).join("")}
       ${plan ? `<div class="xs muted" style="margin-top:4px">Analyses: ${esc(plan)}</div>` : ""}</div></div></div>`;
   }).join("") : `<p class="empty">Geen events meer deze week.</p>`;
   h += `</section>`;

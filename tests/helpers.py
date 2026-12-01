@@ -30,6 +30,8 @@ class FakeMarket:
     def __init__(self, event_time, path, base=3000.0):
         """path: lijst met prijsveranderingen per minuut na de publicatie."""
         self.errors, self.notes = [], []
+        self._cache = {}
+        self.td_key = None
         self.event_time = event_time
         self.base = base
         self.path = path

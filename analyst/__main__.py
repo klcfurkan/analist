@@ -111,9 +111,24 @@ def run_moment(m, cfg, st, now):
     elif cluster is None:
         print(f"Cluster {m['cluster']} niet meer in de kalender; overgeslagen.")
         return None
+    elif kind in ("warning", "ready") and cluster.get("currency", "USD") != "USD":
+        from . import instruments as ins
+        ctx = ins.context(market, ins.PAIRS[cluster["currency"]][0], now)
+        eu = market.eurusd("1h", 2)
+        ctx["eurusd"] = eu[-1]["c"] if eu else None
+        report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("warning", "ready"):
         ctx = analysis.build_context(market, now, cfg)
+        if cfg.get("tactics", {}).get("btc") and cluster["impact"] == "High":
+            from . import instruments as ins
+            ctx["btc"] = ins.context(market, "BTCUSD", now)
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
+    elif kind in ("post", "confirm") and cluster.get("currency", "USD") != "USD":
+        from . import instruments as ins
+        sym = ins.PAIRS[cluster["currency"]][0]
+        ctx = ins.context(market, sym, now)
+        rx = analysis.reaction(market, parse_iso(cluster["time"]), now, sym)
+        report = analysis.post_report(m, now, ctx, cluster, {}, [], rx, kind, cfg)
     elif kind in ("post", "confirm"):
         t = parse_iso(cluster["time"])
         acts, errs = {}, []
@@ -321,7 +336,19 @@ def cmd_selftest():
             raise RuntimeError("; ".join(m.errors))
         return f"goud {p}, {len(h1)} candles, rente: {', '.join(r)}"
 
+    def markets():
+        from . import instruments as ins
+        m = Market.from_cfg(load_cfg())
+        out = []
+        for sym in ("BTCUSD", "EURUSD", "USDCAD"):
+            c = ins.context(m, sym)
+            if not c["price"] or not c["atr_m15"]:
+                raise RuntimeError(f"{sym}: geen koers ({'; '.join(m.errors) or 'onbekend'})")
+            out.append(f"{sym} {ins.fmt_price(sym, c['price'])} (kwartier {ins.fmt_dist(sym, c['atr_m15'])})")
+        return ", ".join(out)
+
     check("Meldingen (ntfy)", ntfy)
+    check("BTC en valutaparen", markets)
     check("BLS-key", bls)
     check("Kalender (Forex Factory)", cal)
     check("Marktdata en rente", mkt)
