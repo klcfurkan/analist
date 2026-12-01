@@ -1,22 +1,6 @@
 {
- "updated": "2026-12-01T14:48:54Z",
+ "updated": "2026-12-01T15:02:17Z",
  "moments": [
-  {
-   "id": "20261201T1500Z:warning",
-   "kind": "warning",
-   "cluster": "20261201T1500Z",
-   "at": "2026-12-01T14:30:00Z",
-   "impact": "Medium",
-   "title": "ISM Manufacturing PMI + JOLTS Job Openings"
-  },
-  {
-   "id": "20261201T1500Z:ready",
-   "kind": "ready",
-   "cluster": "20261201T1500Z",
-   "at": "2026-12-01T14:55:00Z",
-   "impact": "Medium",
-   "title": "ISM Manufacturing PMI + JOLTS Job Openings"
-  },
   {
    "id": "20261201T1500Z:post",
    "kind": "post",
