@@ -22,7 +22,8 @@ class TestSizing(unittest.TestCase):
         self.assertAlmostEqual(sz["loss"] / sz["lots"] * 0.01, 1.25, places=3)
 
     def test_btc_fine_sizing(self):
-        sz = ins.size(CFG, "BTCUSD", 60000, 59400, 60000, 1.10, spread=34)
+        cfg = json.loads(json.dumps(CFG)); cfg["account"].update(risk_eur=15, risk_max_eur=20)
+        sz = ins.size(cfg, "BTCUSD", 60000, 59400, 60000, 1.10, spread=34)
         self.assertGreaterEqual(sz["lots"], 0.02)      # €15 risico past bij ±$634 stop
         self.assertLessEqual(sz["loss"], 15.0 + 1e-9)
 
