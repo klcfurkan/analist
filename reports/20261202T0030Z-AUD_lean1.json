@@ -1,0 +1,107 @@
+{
+ "id": "20261202T0030Z-AUD_lean1",
+ "kind": "lean",
+ "moment": "20261202T0030Z-AUD:lean1",
+ "created": "2026-12-01T23:30:00Z",
+ "cluster": "20261202T0030Z-AUD",
+ "title": "🇦🇺 AUD: GDP q/q",
+ "event_time": "2026-12-02T00:30:00Z",
+ "impact": "High",
+ "hours": 1,
+ "conclusion": {
+  "action": "SELL",
+  "direction": "bearish",
+  "probability": "laag",
+  "headline": "SELL AUDUSD (duidelijk)",
+  "label": "Verkopen overwegen",
+  "direction_plain": "omlaag"
+ },
+ "advice": [
+  {
+   "entry": 0.66245,
+   "sl": 0.6637717480247269,
+   "tp": 0.6604673779629096,
+   "stop_dist": 0.001321748024726971,
+   "lots": 0.06,
+   "loss": 9.227679989293216,
+   "gain": 9.011713176212133,
+   "too_small": false,
+   "text": "SELL AUDUSD: trend uur zijwaarts, licht omlaag, dag omlaag.",
+   "symbol": "AUDUSD",
+   "price": 0.66245,
+   "side": "SELL",
+   "strength": "duidelijk",
+   "score": -1.5,
+   "h1": "zijwaarts, licht omlaag",
+   "d1": "omlaag",
+   "rsi": 42.326858816880076,
+   "atr_h1": 0.0008811653498179807,
+   "chg_1h": 0.00024999999999997247,
+   "chg_4h": -0.0005100000000000104,
+   "chg_24h": 0.0011999999999999789,
+   "day_high": 0.66618,
+   "day_low": 0.6609,
+   "against": []
+  }
+ ],
+ "summary": [
+  "Advies 1 uur voor 🇦🇺 AUD: GDP q/q (wo 2 dec 01:30): SELL AUDUSD (duidelijk).",
+  "SELL AUDUSD 0,06 lot · instap 0,66245 · SL 0,66377 · TP 0,66047 · risico €9,23",
+  "AUDUSD: trend uur zijwaarts, licht omlaag, dag omlaag; laatste 4 uur −5 pips."
+ ],
+ "watch": [],
+ "reasons": [
+  "Keuze = richting van de trend op de uur- en daggrafiek; bij gelijkspel beslissen de laatste 4 uur."
+ ],
+ "uncertainties": [
+  "Niet getest: deze keuze komt uit de trend, niet uit een terugtest. Het geteste plan blijft: instappen ná het cijfer (zie het spiekbriefje)."
+ ],
+ "changes_if": [
+  "Draait de trend, dan draait de keuze mee bij het volgende advies."
+ ],
+ "sections": [
+  {
+   "title": "Cijfers AUDUSD",
+   "rows": [
+    [
+     "Keuze",
+     "SELL (duidelijk)"
+    ],
+    [
+     "Koers",
+     "0,66245"
+    ],
+    [
+     "Stop loss / take profit",
+     "0,66377 / 0,66047"
+    ],
+    [
+     "Lotsize / risico",
+     "0.06 lot / €9.23"
+    ],
+    [
+     "Trend uur / dag",
+     "zijwaarts, licht omlaag / omlaag"
+    ],
+    [
+     "RSI (uur)",
+     "42"
+    ],
+    [
+     "Verandering 1u / 4u / 24u",
+     "+2 pips / −5 pips / +12 pips"
+    ],
+    [
+     "Hoog / laag 24 uur",
+     "0,66618 / 0,66090"
+    ],
+    [
+     "Normale beweging per uur",
+     "9 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.66245
+}
