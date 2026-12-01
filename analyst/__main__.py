@@ -166,17 +166,28 @@ def run_moment(m, cfg, st, now):
     idx["updated"] = iso(now)
     st.write("index.json", idx)
 
+    return report
+
+
+def notify_report(report, cfg, published=True):
+    """Melding pas sturen als het rapport online staat; anders wijst de link naar niets."""
+    if not report:
+        return
+    kind = report["kind"]
     n = cfg.get("notifications", {})
     wants = n.get(kind, True) and (report.get("impact") != "Medium" or n.get("medium_events", True))
     if wants and notify.quiet(now_utc(), cfg):
         print(f"Stille uren: geen melding voor {report['id']} (wel op het dashboard).")
         wants = False
-    if wants:
-        title, msg = analysis.notification(report, cfg)
-        url = cfg["dashboard_url"].rstrip("/") + f"/#rapport/{report['id']}"
-        prio = 4 if (report.get("impact") == "High" or report["conclusion"]["action"] != "NO TRADE") else 3
-        notify.send(title, msg, click=url, priority=prio)
-    return report
+    if not wants:
+        return
+    title, msg = analysis.notification(report, cfg)
+    url = cfg["dashboard_url"].rstrip("/") + f"/#rapport/{report['id']}"
+    if not published:   # liever een melding zonder werkende link dan geen melding vlak voor het nieuws
+        url = cfg["dashboard_url"]
+        msg += "\n(Rapport nog niet online: opslaan mislukte.)"
+    prio = 4 if (report.get("impact") == "High" or report["conclusion"]["action"] != "NO TRADE") else 3
+    notify.send(title, msg, click=url, priority=prio)
 
 
 HOLDS = (1, 2, 5, 15, 30)
@@ -270,7 +281,8 @@ def cmd_window():
                 print(f"FOUT bij {m['id']}: {e.__class__.__name__}: {e}")
                 report = None
             mark_done(st, m, now_utc(), report)
-            st.publish(f"Analyse {m['id']}")
+            ok = st.publish(f"Analyse {m['id']}")
+            notify_report(report, cfg, published=ok)
             done = st.read("done.json", {}) or {}
         nxt = calendar.upcoming(schedule, done, now_utc(), HORIZON_MIN)
         if not nxt and not calendar.due(schedule, done, now_utc()):
@@ -297,7 +309,8 @@ def cmd_run(which):
     report = run_moment(m, cfg, st, now)
     if report:
         print(json.dumps(report["conclusion"], ensure_ascii=False, indent=1))
-        st.publish(f"Handmatige analyse {m['id']}")
+        ok = st.publish(f"Handmatige analyse {m['id']}")
+        notify_report(report, cfg, published=ok)
 
 
 def cmd_selftest():

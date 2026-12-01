@@ -41,14 +41,33 @@ class Store:
         return subprocess.run(["git", "-C", str(self.root), *args], check=check,
                               capture_output=True, text=True)
 
+    def _clean_rebase(self):
+        """Een vastgelopen rebase afbreken, anders mislukt daarna elke pull en push."""
+        if (self.root / ".git" / "rebase-merge").exists() or (self.root / ".git" / "rebase-apply").exists():
+            self._git("rebase", "--abort", check=False)
+
+    def _sync(self):
+        """Haalt de laatste data-branch op en zet eigen commits erbovenop.
+
+        --autostash: niet-gecommitte bestanden (bijv. window.json) blokkeren de pull niet.
+        -X theirs: bij een conflict wint de eigen, nieuwere versie van het bestand.
+        """
+        self._clean_rebase()
+        r = self._git("pull", "-q", "--rebase", "--autostash", "-X", "theirs", "origin", "data", check=False)
+        if r.returncode != 0:
+            print(f"Bijwerken mislukt: {r.stderr.strip()[:300]}")
+            self._clean_rebase()
+        return r.returncode == 0
+
     def pull(self):
         if self.publish_enabled:
-            self._git("pull", "-q", "--rebase", "origin", "data", check=False)
+            self._sync()
 
     def publish(self, message):
         """Commit en push de data-map. Probeert opnieuw als een andere run net pushte."""
         if not self.publish_enabled:
             return True
+        self._clean_rebase()
         self._git("add", "-A")
         if self._git("diff", "--cached", "--quiet", check=False).returncode == 0:
             print(f"Publiceren '{message}': niets veranderd")
@@ -62,8 +81,6 @@ class Store:
                 print(f"Gepubliceerd: '{message}'" + (f" (poging {attempt + 1})" if attempt else ""))
                 return True
             print(f"Pushen mislukt (poging {attempt + 1}): {res.stderr.strip()[:200]}")
-            pull = self._git("pull", "-q", "--rebase", "origin", "data", check=False)
-            if pull.returncode != 0:
-                print(f"Bijwerken mislukt: {pull.stderr.strip()[:200]}")
+            self._sync()
         print("WAARSCHUWING: pushen naar de data-branch is niet gelukt")
         return False
