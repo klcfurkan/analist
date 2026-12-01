@@ -94,12 +94,22 @@ h2{font-size:17px;font-weight:700;margin-bottom:10px}
 .what{font-size:15px;color:var(--soft);margin-top:10px}
 .what b{color:var(--ink)}
 .outs{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.outs .oh{display:flex;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--raised);font-size:13px;font-weight:650;color:var(--soft)}
+.outs .oh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:9px 12px;background:var(--raised);font-size:13px;font-weight:650;color:var(--soft)}
 .outs .oh b{font-family:var(--mono);color:var(--ink)}
 .oc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
 .oc .if{font-size:14px;font-weight:650}
 .oc .then{font-size:14px;font-weight:750;text-align:right;white-space:nowrap}
 .oc .why{grid-column:1/-1;font-size:12.5px;color:var(--muted)}
+.act{display:inline-block;font-size:13px;font-weight:850;letter-spacing:.02em;padding:3px 9px;border-radius:8px;white-space:nowrap}
+.act.BUY{background:var(--up);color:#fff} .act.SELL{background:var(--down);color:#fff} .act.NONE{background:var(--raised);color:var(--soft);border:1px solid var(--line)}
+[data-theme="dark"] .act.BUY,[data-theme="dark"] .act.SELL{color:#0a0b0e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .act.BUY,:root:not([data-theme="light"]) .act.SELL{color:#0a0b0e}}
+.oc .acts{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
+.slot{margin-top:12px;border-radius:14px;padding:14px;border:1.5px solid var(--gold-2);background:var(--gold-bg)}
+.slot .st{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--gold)}
+.slot .sv{font-size:18px;font-weight:800;margin:4px 0 8px;line-height:1.3}
+.slot ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--soft)}
+.slot .kort{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--gold-2) 40%,transparent);font-size:14px;font-weight:650}
 .oc.up .then{color:var(--up)} .oc.down .then{color:var(--down)} .oc.flat .then{color:var(--muted)}
 .fc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .fc div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
@@ -406,26 +416,66 @@ function nowPrice(c, rep){
 }
 function outcomes(c, rep, withRows){
   const e = c.events[0], b = e.bounds, land = c.currency === "USD" ? "de VS" : LAND[c.currency];
-  let h = `<p class="what">Wat komt er uit: <b>${esc(e.plain || e.title)}</b> van ${esc(land)}.</p>`;
+  const pl = e.plain || e.title, own = /VS|Fed/.test(pl);
+  let h = `<p class="what">Wat komt er uit: <b>${esc(pl)}</b>${own ? "" : " van " + esc(land)}.</p>`;
   if (e.forecast || e.previous) h += `<div class="flow"><div><span>Vorige keer</span><b>${esc(nv(e.previous || "—"))}</b></div><i>→</i><div class="f"><span>Verwacht nu</span><b>${esc(nv(e.forecast || "—"))}</b></div></div>`;
   if (!b || !e.polarity) {
     return h + `<p class="foot">Hier is geen cijfer waar een duidelijke grens op past. De richting hangt af van wat er gezegd wordt.</p>`;
   }
   h += `<p class="xs muted">De markt rekent al op ${esc(nv(e.forecast))}, dus dat zit al in de koers. De koers beweegt pas echt als het cijfer daarvan afwijkt.</p>`;
-  if (!withRows) return h;
+  if (!withRows) return h + slot(c, rep);
   const hiStrong = e.polarity > 0, munt = MUNT[c.currency];
   const row = (cond, stronger) => {
     const mv = moveOf(c.currency, stronger), dir = mv[0][1];
-    return `<div class="oc ${dir === "omhoog" ? "up" : "down"}"><span class="if">${esc(cond)}</span><span class="then">${mv.map(m => `${esc(m[0])} ${dir === "omhoog" ? "▲" : "▼"}`).join(" · ")}</span>
-      <span class="why">${esc(munt.charAt(0).toUpperCase() + munt.slice(1))} wordt eerder ${stronger ? "sterker" : "zwakker"}, dus ${mv.map(m => m[0]).join(" en ")} eerder ${dir}.</span></div>`;
+    const side = dir === "omhoog" ? "BUY" : "SELL";
+    return `<div class="oc ${dir === "omhoog" ? "up" : "down"}"><span class="if">${esc(cond)}</span><span class="acts">${mv.map(m => `<span class="act ${side}">${side} ${esc(m[0])}</span>`).join("")}</span>
+      <span class="why">${esc(munt.charAt(0).toUpperCase() + munt.slice(1))} wordt eerder ${stronger ? "sterker" : "zwakker"}, dus ${mv.map(m => m[0]).join(" en ")} eerder ${dir}: ${side === "BUY" ? "kopen" : "verkopen"}.</span></div>`;
   };
   const np = nowPrice(c, rep);
-  h += `<div class="outs"><div class="oh"><span>Als het cijfer…</span>${np ? `<span>nu <b>${esc(np)}</b></span>` : ""}</div>
+  h += `<div class="outs"><div class="oh"><span style="white-space:nowrap">Als het cijfer…</span>${np ? `<span class="xs">nu <b>${esc(np)}</b></span>` : ""}</div>
     ${row(b.hi + " of hoger", hiStrong)}
-    <div class="oc flat"><span class="if">${esc(b.between.charAt(0).toUpperCase() + b.between.slice(1))}</span><span class="then">weinig</span><span class="why">Zoals verwacht: geen duidelijke richting, niets doen.</span></div>
+    <div class="oc flat"><span class="if">${esc(b.between.charAt(0).toUpperCase() + b.between.slice(1))}</span><span class="acts"><span class="act NONE">NIETS DOEN</span></span><span class="why">Zoals verwacht: de koers heeft geen duidelijke richting.</span></div>
     ${row(b.lo + " of lager", !hiStrong)}</div>
     <p class="xs muted" style="margin-top:8px">Dit is de waarschijnlijke richting, geen koersdoel: hoe ver de koers gaat, weet niemand vooraf.</p>`;
-  return h;
+  return h + slot(c, rep);
+}
+
+// ---------------------------------------------------------------- slotanalyse
+const TREND = {"omhoog":1, "zijwaarts, licht omhoog":0.5, "zijwaarts, licht omlaag":-0.5, "omlaag":-1};
+function goldLean(rep){
+  // zelfde regel als de analist (pre_bias): trend uur + dag + dollar; >= 1,5 = voorkeur
+  if (rep && rep.plan && rep.plan.bias) return {bias:rep.plan.bias, why:rep.plan.bias_reasons || []};
+  const m = S.market || {}; let sc = 0; const why = [];
+  [["trend_h1", "korte termijn"], ["trend_d1", "lange termijn"]].forEach(([k, n]) => { const v = TREND[m[k]] || 0; sc += v; if (v) why.push(`Trend ${n}: ${m[k]}.`); });
+  if (m.eurusd_24h != null && Math.abs(m.eurusd_24h) > 0.15) { sc += m.eurusd_24h > 0 ? 0.5 : -0.5; why.push(m.eurusd_24h > 0 ? "De dollar is zwakker geworden." : "De dollar is sterker geworden."); }
+  return {bias: sc >= 1.5 ? "bullish" : sc <= -1.5 ? "bearish" : "neutraal", why};
+}
+function btItem(c){
+  const it = ((S.bt && S.bt.items) || []);
+  if (c.currency === "USD") return it.find(i => /^Goud · rood/.test(i.name));
+  return it.find(i => /^Valutaparen · rood nieuws eigen land/.test(i.name));
+}
+function slot(c, rep){
+  const e = c.events[0], b = e.bounds; if (!b || !e.polarity) return "";
+  const usdNews = c.currency === "USD", sym = usdNews ? "goud of BTC" : PAIR[c.currency];
+  const hiStrong = e.polarity > 0;
+  const hiUp = usdNews ? !hiStrong : (BASE.includes(c.currency) ? hiStrong : !hiStrong);
+  const buyIf = hiUp ? b.hi + " of hoger" : b.lo + " of lager", sellIf = hiUp ? b.lo + " of lager" : b.hi + " of hoger";
+  let verdict, lines = [];
+  const lean = usdNews ? goldLean(rep) : {bias: (rep && rep.plan && rep.plan.bias) || "neutraal", why: []};
+  if (lean.bias === "bullish") { verdict = `Iets aantrekkelijker voor een BUY ${sym}`; lines.push(`De markt heeft de wind mee voor een stijging. ${lean.why.join(" ")} Een BUY-uitkomst (${buyIf}) gaat mét die stroom mee; een SELL-uitkomst ertegenin, dan kan de beweging kleiner zijn.`); }
+  else if (lean.bias === "bearish") { verdict = `Iets aantrekkelijker voor een SELL ${sym}`; lines.push(`De markt heeft de wind mee voor een daling. ${lean.why.join(" ")} Een SELL-uitkomst (${sellIf}) gaat mét die stroom mee; een BUY-uitkomst ertegenin, dan kan de beweging kleiner zijn.`); }
+  else { verdict = "Geen voorkeur vooraf: het cijfer beslist"; lines.push(usdNews ? `Trend en dollar wijzen niet duidelijk één kant op${lean.why.length ? " (" + lean.why.join(" ").replace(/\.$/, "") + ")" : ""}. BUY en SELL zijn vooraf even aantrekkelijk.` : "Voor valutaparen kijkt het systeem vooraf niet naar de trend; BUY en SELL zijn vooraf even aantrekkelijk."); }
+  lines.push("Stap nooit vóór het cijfer in: dan gok je op de uitkomst, met de hoogste spread.");
+  const bt = btItem(c);
+  if (bt) {
+    if (usdNews) lines.push(`Waarom dit werkt: in de terugtest koos het cijfer ${bt.direction} keer de goede kant (gemiddeld ${nlNum(bt.avg_r, 2)}R per trade).`);
+    else lines.push(`Let op: in de terugtest klopte de richting ${bt.direction} keer, maar alleen bij een lage spread bleef er winst over. Is de spread bij het nieuws hoger dan ${(S.cfg && S.cfg.tactics && S.cfg.tactics.fx_max_spread_pips) || 4} pips: overslaan.`);
+  }
+  if (c.impact !== "High") { verdict = "Niet aantrekkelijk: alleen ter info"; lines = ["Oranje nieuws gaf in de terugtest bij elke aanpak verlies. Geen trade."]; }
+  const kort = c.impact !== "High" ? "Kortom: niet handelen." :
+    `Kortom: ${buyIf} → <b class="up">BUY ${esc(sym)}</b> · ${sellIf} → <b class="down">SELL ${esc(sym)}</b> · ${esc(b.between)} → niets doen.`;
+  return `<div class="slot"><span class="st">Slotanalyse</span><p class="sv">${esc(verdict)}</p><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="kort">${kort}</p></div>`;
 }
 
 // ---------------------------------------------------------------- openingspagina
