@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-01T12:32:48Z",
- "price": 3667.43683,
+ "updated": "2026-12-01T13:12:34Z",
+ "price": 3665.15174,
  "source": "Twelve Data XAU/USD",
- "trend_h1": "zijwaarts, licht omhoog",
+ "trend_h1": "omhoog",
  "trend_d1": "omlaag",
- "change_today": 1.3075078520748074,
- "atr_h1": 16.57008370531957,
+ "change_today": 1.2443856269763298,
+ "atr_h1": 16.932429869225313,
  "atr_d1": 77.57389940386868,
  "support": [
   "recente top",
-  3665.81606
+  3656.70823
  ],
  "resistance": [
   "hoogste punt vandaag",
-  3669.85944
+  3677.28175
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "rond getal $3.675",
-   "price": 3675.0,
+   "name": "hoogste punt vorige week",
+   "price": 3689.084,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
    "name": "hoogste punt vandaag",
-   "price": 3669.85944,
+   "price": 3677.28175,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
    "name": "recente top",
-   "price": 3665.81606,
+   "price": 3656.70823,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3656.70823,
+   "name": "rond getal $3.650",
+   "price": 3650.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.667,44, 1,3% hoger dan vannacht.",
-  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "Goud staat op $3.665,15, 1,2% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal zwakker geworden; dat helpt goud meestal.",
   "Een normale beweging is nu ongeveer $17 per uur."
  ],
- "eurusd_24h": 0.15576323987538387,
+ "eurusd_24h": 0.11920044012470044,
  "missing": [],
  "errors": [],
- "paxg_offset": -2.7
+ "paxg_offset": 3.12
 }
