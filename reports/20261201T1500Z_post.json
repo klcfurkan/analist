@@ -1,0 +1,279 @@
+{
+ "id": "20261201T1500Z_post",
+ "kind": "post",
+ "moment": "20261201T1500Z:post",
+ "created": "2026-12-01T15:05:00Z",
+ "cluster": "20261201T1500Z",
+ "title": "ISM Manufacturing PMI + JOLTS Job Openings",
+ "event_time": "2026-12-01T15:00:00Z",
+ "impact": "Medium",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "neutraal",
+  "probability": "laag",
+  "opportunity": "Oranje nieuws: in de terugtest (mei–nov 2026, 33 trades) gaf handelen op oranje nieuws verlies, bij elke stopgrootte.",
+  "headline": "ISM Manufacturing PMI: werkelijk cijfer niet automatisch beschikbaar. Niet handelen.",
+  "label": "Niet handelen",
+  "direction_plain": "geen duidelijke richting"
+ },
+ "summary": [
+  "Het werkelijke cijfer van de stemming in de industrie kwam niet automatisch binnen; de beoordeling kijkt alleen naar de koers.",
+  "Goud is sinds de publicatie $14,52 gedaald (ongeveer 1,6× een normale kwartierbeweging).",
+  "Advies: niet handelen. Oranje nieuws: in de terugtest (mei–nov 2026, 33 trades) gaf handelen op oranje nieuws verlies, bij elke stopgrootte."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "recente top",
+   "price": 3656.70823,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "top Aziatische sessie",
+   "price": 3646.30811,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.625",
+   "price": 3625.0,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "laagste punt gisteren",
+   "price": 3609.19623,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "bearish",
+  "headline": "Nu geen trade. Alleen als de terugtest of de live meting later wel een voordeel laat zien.",
+  "bias_reasons": [
+   "Oranje nieuws: in de terugtest (mei–nov 2026, 33 trades) gaf handelen op oranje nieuws verlies, bij elke stopgrootte."
+  ],
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 15% van je saldo van €101,36. Na 6 verliezen op rij is er nog €11,36 over."
+  ]
+ },
+ "reasons": [
+  "Oranje nieuws: in de terugtest (mei–nov 2026, 33 trades) gaf handelen op oranje nieuws verlies, bij elke stopgrootte."
+ ],
+ "uncertainties": [
+  "De beweging van goud na oranje nieuws is meestal te klein om de spread terug te verdienen."
+ ],
+ "changes_if": [
+  "Alleen als de terugtest of de live meting later wel een voordeel laat zien."
+ ],
+ "sections": [
+  {
+   "title": "Cijfers vs verwachting",
+   "rows": [
+    [
+     "—",
+     "Geen vergelijkbare cijfers"
+    ]
+   ],
+   "text": [
+    "Drempels zijn vuistregels per type cijfer (bijv. 0,1 procentpunt bij CPI, 50K bij NFP), nog niet gekalibreerd."
+   ]
+  },
+  {
+   "title": "Koersreactie",
+   "rows": [
+    [
+     "Prijs vlak vóór publicatie",
+     "$3.651,31"
+    ],
+    [
+     "Nu",
+     "$3.636,79"
+    ],
+    [
+     "Beweging",
+     "$-14,52 (-1,57× ATR M15)"
+    ],
+    [
+     "High / low sinds publicatie",
+     "$3.661,12 / $3.636,36"
+    ],
+    [
+     "Teruggedraaid van de spike",
+     "3%"
+    ],
+    [
+     "ATR M15 (vóór publicatie)",
+     "$9,24"
+    ],
+    [
+     "Minuten data",
+     "4"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "di 1 dec 16:00 (Nederlandse tijd)"
+    ],
+    [
+     "🟠 ISM Manufacturing PMI",
+     "werkelijk n.b. · verwacht 55.0 · vorig 55.5"
+    ],
+    [
+     "🟠 JOLTS Job Openings",
+     "werkelijk n.b. · verwacht 7.44M · vorig 7.52M"
+    ]
+   ],
+   "text": [
+    "ISM Manufacturing PMI: Inkoopmanagersindex industrie (boven 50 = groei).",
+    "JOLTS Job Openings: Aantal openstaande vacatures (in miljoenen). Krappere arbeidsmarkt → meestal negatief voor goud."
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.636,50"
+    ],
+    [
+     "Sinds vannacht",
+     "+0,45%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "-0,15%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+1,93%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "zijwaarts, licht omlaag"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$18 / $78"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0876"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "-0,14% / -0,98%"
+    ],
+    [
+     "Rente 2-jaars (2026-11-30)",
+     "4,74% (+0,11 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars (2026-11-30)",
+     "4,93% (+0,01 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars reëel (2026-11-30)",
+     "2,78% (+0,01 in 5 dagen)"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,14%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "De reële 10-jaarsrente is in 5 dagen vrijwel gelijk. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.643,60 / $3.644,47 / $3.642,76"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.700,20 / $3.866,25 / $4.259,42"
+    ],
+    [
+     "RSI 14 (H1)",
+     "47"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$9,24 / $18,12 / $77,57"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "1,1×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "-1,3× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.677,28 / $3.588,60"
+    ],
+    [
+     "High / low gisteren",
+     "$3.700,96 / $3.609,20"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.646,31 / $3.588,60"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "top Aziatische sessie · $3.646,31 (+$9,81, 0,5× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "recente top · $3.656,71 (+$20,21, 1,1× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "recente top · $3.665,82 (+$29,32, 1,6× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "rond getal $3.625 (−$11,50, 0,6× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "laagste punt gisteren · $3.609,20 (−$27,30, 1,5× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "rond getal $3.600 (−$36,50, 2,0× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  }
+ ],
+ "missing": [],
+ "price": 3636.79119,
+ "signal": null
+}

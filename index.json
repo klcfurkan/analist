@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261201T1500Z_post",
+   "kind": "post",
+   "created": "2026-12-01T15:05:00Z",
+   "title": "ISM Manufacturing PMI + JOLTS Job Openings",
+   "impact": "Medium",
+   "event_time": "2026-12-01T15:00:00Z",
+   "cluster": "20261201T1500Z",
+   "action": "NO TRADE",
+   "direction": "neutraal",
+   "probability": "laag",
+   "headline": "ISM Manufacturing PMI: werkelijk cijfer niet automatisch beschikbaar. Niet handelen.",
+   "label": "Niet handelen",
+   "direction_plain": "geen duidelijke richting",
+   "summary": [
+    "Het werkelijke cijfer van de stemming in de industrie kwam niet automatisch binnen; de beoordeling kijkt alleen naar de koers."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261201T1500Z_ready",
    "kind": "ready",
    "created": "2026-12-01T14:56:00Z",
@@ -96,5 +115,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-01T14:56:00Z"
+ "updated": "2026-12-01T15:05:00Z"
 }
