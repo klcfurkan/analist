@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-01T10:33:59Z",
+ "updated": "2026-12-01T10:47:19Z",
  "moments": [
-  {
-   "id": "20261201T0815Z-AUD:eval",
-   "kind": "eval",
-   "cluster": "20261201T0815Z-AUD",
-   "at": "2026-12-01T09:15:00Z",
-   "impact": "High",
-   "title": "🇦🇺 AUD: RBA Gov Bullock Speaks"
-  },
   {
    "id": "20261201T1500Z:warning",
    "kind": "warning",
