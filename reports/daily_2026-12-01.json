@@ -1,0 +1,242 @@
+{
+ "id": "daily_2026-12-01",
+ "kind": "daily",
+ "moment": "daily:2026-12-01",
+ "created": "2026-12-01T07:01:41Z",
+ "cluster": null,
+ "title": "Dagelijkse analyse",
+ "event_time": null,
+ "impact": null,
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "neutraal (technisch)",
+  "probability": "laag",
+  "opportunity": "De analist zoekt alleen kansen rond nieuws. Dit overzicht is de achtergrond.",
+  "headline": "Nog niets doen: wacht op het nieuws van vandaag.",
+  "label": "Niet handelen",
+  "direction_plain": "geen duidelijke richting"
+ },
+ "summary": [
+  "Goud staat op $3.646,04, 0,7% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
+  "Vandaag belangrijk: de stemming in de industrie om 16:00 (oranje). Vooraf krijg je een voorbeschouwing."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "recente top",
+   "price": 3656.70823,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "rond getal $3.650",
+   "price": 3650.0,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "recente top",
+   "price": 3636.23141,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.625",
+   "price": 3625.0,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "neutraal",
+  "score": -1.0,
+  "bias_reasons": [
+   "Trend korte termijn: zijwaarts, licht omhoog.",
+   "Trend lange termijn: omlaag.",
+   "De dollar is sterker geworden (ongunstig voor goud)."
+  ],
+  "headline": "Vandaag draait het om het nieuws; geen aparte dagtrade. Rond 16:00 nieuws: geen dagtrade openen vlak ervoor; volg dan het nieuwsplan.",
+  "steps": [],
+  "note": "Dagtrades zijn gebaseerd op trend en prijsniveaus, niet op nieuws. Ook deze regels zijn nog niet getest op historische data.",
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 15% van je saldo van €101,36. Na 6 verliezen op rij is er nog €11,36 over."
+  ]
+ },
+ "reasons": [
+  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog; lange termijn (daggrafiek): omlaag.",
+  "Dichtstbijzijnde plafond: rond getal $3.650; vloer: recente top · $3.636,23."
+ ],
+ "uncertainties": [
+  "De richting op de grafiek zegt weinig over hoe goud op nieuws reageert."
+ ],
+ "changes_if": [
+  "Rond elk event volgt een eigen beoordeling met de cijfers en de koersreactie."
+ ],
+ "sections": [
+  {
+   "title": "Agenda vandaag",
+   "rows": [
+    [
+     "16:00 🟠",
+     "ISM Manufacturing PMI + JOLTS Job Openings"
+    ]
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.646,04"
+    ],
+    [
+     "Sinds vannacht",
+     "+0,72%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "-0,23%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+2,14%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "zijwaarts, licht omhoog"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$18 / $87"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0903"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "-0,23% / -0,75%"
+    ],
+    [
+     "Rente 2-jaars (2026-11-30)",
+     "4,74% (+0,11 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars (2026-11-30)",
+     "4,93% (+0,01 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars reëel (2026-11-30)",
+     "2,78% (+0,01 in 5 dagen)"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,23%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "De reële 10-jaarsrente is in 5 dagen vrijwel gelijk. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.635,27 / $3.642,02 / $3.642,36"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.709,51 / $3.873,53 / $4.187,91"
+    ],
+    [
+     "RSI 14 (H1)",
+     "53"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$9,62 / $17,94 / $86,83"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "0,7×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "+0,4× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.646,31 / $3.588,60"
+    ],
+    [
+     "High / low gisteren",
+     "$3.700,96 / $3.609,20"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.646,31 / $3.588,60"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "rond getal $3.650 (+$3,96, 0,2× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "recente top · $3.656,71 (+$10,67, 0,6× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "recente top · $3.665,82 (+$19,77, 1,1× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "recente top · $3.636,23 (−$9,81, 0,5× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "rond getal $3.625 (−$21,04, 1,2× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "laagste punt gisteren · $3.609,20 (−$36,85, 2,1× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Relevant nieuws",
+   "collapsed": true,
+   "links": [
+    {
+     "t": "Estonia's border shutdown with Russia poses dilemma for families",
+     "u": "https://www.bbc.co.uk/news/articles/ck0531v1551yo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796076204,
+     "cat": "economie"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "Twelve Data 1d niet beschikbaar (https://api.twelvedata.com/time_series: HTTP 429); PAXG gebruikt."
+ ],
+ "price": 3646.04222
+}
