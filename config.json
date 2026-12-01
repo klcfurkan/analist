@@ -104,7 +104,29 @@
     "post": true,
     "confirm": true,
     "medium_events": true,
-    "ready": true
+    "ready": true,
+    "quiet_hours": [
+      {
+        "nights": [
+          "zo",
+          "ma",
+          "di",
+          "wo",
+          "do"
+        ],
+        "start": "23:00",
+        "end": "07:00"
+      },
+      {
+        "nights": [
+          "vr",
+          "za"
+        ],
+        "start": "01:00",
+        "end": "10:00"
+      }
+    ],
+    "_quiet_hours": "Stille uren (Nederlandse tijd): geen meldingen, wel analyses op het dashboard. 'nights' = de nacht ná die dag; een start vóór 12:00 valt na middernacht."
   },
   "market": {
     "_uitleg": "Zonder TWELVEDATA_API_KEY: PAXG/USDT van Binance plus paxg_offset_usd. De correctie is afgestemd op de Vantage-koers in MT5; pas aan als de niveaus structureel afwijken.",
