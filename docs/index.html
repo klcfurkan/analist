@@ -120,6 +120,15 @@ h2{font-size:17px;font-weight:700;margin-bottom:10px}
 .steps{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .steps b{font-weight:750}
 .ff{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;padding:11px;border-radius:12px;border:1px solid var(--line);background:var(--raised);font-weight:700;text-decoration:none;font-size:14.5px}
+.advc{border:2px solid var(--ink)}
+.ar{border-radius:14px;padding:12px;margin-top:10px;border:1px solid var(--line)}
+.ar.BUY{background:var(--up-bg);border-color:var(--up-line)} .ar.SELL{background:var(--down-bg);border-color:var(--down-line)}
+.ar .side{font-size:22px;font-weight:850;letter-spacing:-.01em}
+.ar.BUY .side{color:var(--up)} .ar.SELL .side{color:var(--down)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.lv div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.lv span{display:block;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lv b{font:700 14px var(--mono)}
 .oc.up .then{color:var(--up)} .oc.down .then{color:var(--down)} .oc.flat .then{color:var(--muted)}
 .fc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 4px}
 .fc div{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
@@ -294,7 +303,7 @@ async function load(){
   try { S.cfg = await getUrl(CFG_URL); } catch(e) {}
   // rapporten die we op de openingspagina nodig hebben
   const need = new Set();
-  const nc = nextOpportunity(); if (nc) { const r = planReport(nc.id); if (r) need.add(r.id); }
+  const nc = nextOpportunity(); if (nc) { const r = planReport(nc.id); if (r) need.add(r.id); const a = latestAdvice(nc.id); if (a) need.add(a.id); }
   const lr = latestReport(); if (lr) need.add(lr.id);
   await Promise.all([...need].map(id => report(id).catch(() => null)));
   const st = S.status || {};
@@ -547,6 +556,36 @@ function leanBox(rep){
   return `<div class="cev" style="border-style:dashed"><div class="ch"><b>Gedwongen keuze vooraf</b><span>niet getest · ${esc(hm(rep.created))}</span></div>${ls.map(l => `<div class="cr"><span class="small">${esc(l.text)}</span><span class="acts">${l.side ? `<span class="act ${l.side}">${l.side} ${esc(instName(l.symbol))}</span>` : `<span class="act NONE">GEEN</span>`}</span></div>`).join("")}
     <div class="cr"><span class="xs muted">Alleen als je toch vóór het cijfer wilt kiezen. Het geteste plan is: wachten op het cijfer.</span><span></span></div></div>`;
 }
+function latestAdvice(clusterId){
+  return reports().filter(r => r.cluster === clusterId && ["lean", "hourly", "ready"].includes(r.kind))
+    .sort((a, b) => b.created.localeCompare(a.created))[0] || null;
+}
+function nextAdviceAt(c){
+  const ms = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id && ["lean", "ready"].includes(m.kind) && new Date(m.at) > new Date());
+  return ms.length ? ms.sort((a, b) => a.at.localeCompare(b.at))[0].at : null;
+}
+function adviceCard(c, r){
+  const nxt = nextAdviceAt(c);
+  const head = `<p class="label">Advies${r ? `<span class="r">${esc(KIND[r.kind] || "")} · ${esc(hm(r.created))}</span>` : ""}</p>`;
+  if (!r || !(r.advice || r.lean)) return `<section class="card advc">${head}<p class="empty">Eerste advies ${nxt ? "om " + esc(hm(nxt)) : "volgt"}.</p></section>`;
+  const ad = r.advice || r.lean;
+  const rows = ad.map(h => {
+    const sym = h.symbol, nm = instName(sym);
+    const lv = h.sl ? `<div class="lv">
+        <div><span>Instap ±</span><b>${esc(px(sym, h.entry))}</b></div>
+        <div><span>Stop loss</span><b class="down">${esc(px(sym, h.sl))}</b></div>
+        <div><span>Take profit</span><b class="up">${esc(px(sym, h.tp))}</b></div>
+        <div><span>Lotsize</span><b>${h.too_small ? "—" : nlNum(h.lots, 2)}</b></div>
+        <div><span>Risico</span><b>${eur(h.loss)}</b></div>
+        <div><span>Winst bij TP</span><b>${h.too_small ? "—" : eur(h.gain)}</b></div></div>` : "";
+    return `<div class="ar ${h.side || "NONE"}"><div class="sh"><span class="side">${esc(h.side || "GEEN")} ${esc(nm)}</span><span class="tag mk">${esc(h.strength || "")}</span></div>
+      ${lv}${h.too_small ? `<p class="warnline">Kleinste positie (0,01 lot) riskeert ${eur(h.loss)}: boven je maximum van ${eur(S.cfg && S.cfg.account && S.cfg.account.risk_max_eur)}. Niet doen.</p>` : ""}
+      <p class="xs muted" style="margin-top:6px">Trend uur ${esc(h.h1)}, dag ${esc(h.d1)}${(h.against || []).length ? ". Let op: " + esc(h.against.join(" ")) : ""}</p></div>`;
+  }).join("");
+  const close = S.cfg && S.cfg.account ? S.cfg.account.close_before : "22:45";
+  return `<section class="card advc">${head}${rows}
+    <p class="xs muted" style="margin-top:10px">Koers van ${esc(hm(r.created))}. Instappen? Zet SL en TP direct in je order. Sluiten uiterlijk ${esc(close)}. ${nxt ? `Volgend advies ${esc(hm(nxt))}.` : ""} Niet getest.</p></section>`;
+}
 function cribCard(c, rep){
   const insts = instsOf(c), red = isRed(c), t = hm(c.time), close = addMin(t, hold());
   const tag = (side, sym) => side === "NONE" ? `<span class="act NONE">NIETS</span>` : `<span class="act ${red ? side : "NONE"}">${red ? side : (side === "BUY" ? "▲" : "▼")} ${esc(instName(sym))}</span>`;
@@ -594,7 +633,10 @@ async function vEvent(id){
       ${live ? `<p class="warnline">Het nieuws is uit. Instappen alleen direct na het cijfer; sluiten om ${addMin(hm(c.time), hold())}. Kijk in het rapport "Na de cijfers" wat er gebeurde.</p>` : ""}
       ${!live && quiet(c.time) ? `<p class="warnline">Valt in je stille uren: geen melding, de analyse staat wel hier.</p>` : ""}
     </section>`;
-  h += cribCard(c, rep);
+  const la = latestAdvice(c.id); let lrep = null;
+  if (la) { try { lrep = await report(la.id); } catch(e) {} }
+  if (isRed(c)) h = h.replace("</section>", "</section>" + adviceCard(c, lrep));
+  h += `<details class="card"><summary>Spiekbriefje: handelen ná het cijfer</summary>${cribCard(c, rep).replace('<section class="card crib">', '<div>').replace(/<\/section>$/, "</div>")}</details>`;
   const same = clusters().filter(x => x.time === c.time && x.id !== c.id);
   if (same.length) h += `<section class="card"><p class="label">Op hetzelfde moment</p><div class="tl">${same.map(x => `<a href="${eventLink(x)}"><span class="t">${esc(hm(x.time))}</span><span class="w"><b>${VLAG[x.currency] || ""} ${esc(x.events[0].title)}</b><span>${esc(marketOf(x))} · eigen spiekbriefje</span></span><span class="tag ${x.impact}">${isRed(x) ? "Rood" : "Oranje"}</span></a>`).join("")}</div></section>`;
   h += insts.map(sym => instCard(c, sym, rep)).join("");
@@ -617,7 +659,7 @@ function nextCard(){
     <h1>${VLAG[c.currency] || ""} ${esc(c.events[0].title)}${c.events.length > 1 ? ` <span class="muted" style="font-weight:600;font-size:15px">+${c.events.length - 1}</span>` : ""}</h1>
     <div class="meta"><span>${esc(when(c.time))}</span><span class="tag ${c.impact}">Rood</span><span class="tag mk">${esc(insts.map(instName).join(" · "))}</span></div>
     ${whatBlock(c)}
-    ${kort ? `<div class="outs">${kort.replace('style="border-top:1px solid var(--line)"', 'style="border-top:0"')}</div>` : ""}
+    ${(() => { const la = latestAdvice(c.id), r = la && S.reports[la.id]; return r ? adviceCard(c, r).replace('<section class="card advc">', '<div style="margin-top:12px">').replace(/<\/section>$/, "</div>") : `<p class="foot">Eerste advies ${nextAdviceAt(c) ? "om " + esc(hm(nextAdviceAt(c))) : "volgt"}.</p>`; })()}
     ${!(Date.now() >= new Date(c.time).getTime()) && quiet(c.time) ? `<p class="warnline">Valt in je stille uren: geen melding, de analyse staat wel hier.</p>` : ""}
     <a class="btn" href="${eventLink(c)}">Open de analyse</a>
   </section>`;

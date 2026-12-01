@@ -118,7 +118,27 @@ def lean(market, sym, h1_label=None, d1_label=None):
             "h1": h1_label, "d1": d1_label, "text": text}
 
 
-def hourly(market, sym):
+TP_R = 1.5          # take profit = 1,5x de stopafstand
+STOP_ATR_H1 = 1.5   # stop = 1,5x de normale uurbeweging (± 3x de kwartierbeweging), minimaal de regel per markt
+
+
+def trade_levels(cfg, sym, side, price, atr_h1, eurusd):
+    """Instap (huidige koers), stop loss, take profit en lotsize binnen het risicobudget."""
+    if not price or not atr_h1:
+        return {}
+    cfg = cfg or {}
+    min_stop = cfg.get("tactics", {}).get("red_stop_min_usd", 0) if sym == "XAUUSD" else 0
+    dist = max(min_stop, STOP_ATR_H1 * atr_h1)
+    d = 1 if side == "BUY" else -1
+    sl, tp = price - d * dist, price + d * TP_R * dist
+    sz = size(cfg, sym, price, sl, price, eurusd) if cfg else None
+    return {"entry": price, "sl": sl, "tp": tp, "stop_dist": dist,
+            "lots": sz["lots"] if sz else None, "loss": sz["loss"] if sz else None,
+            "gain": (sz["loss"] - sz["spread_cost"]) * TP_R - sz["spread_cost"] if sz and sz.get("loss") else None,
+            "too_small": sz["too_small"] if sz else None}
+
+
+def hourly(market, sym, cfg=None, eurusd=None):
     """Uuranalyse: trend uur + dag, momentum (RSI, verandering 1u/4u/24u) en een BUY/SELL-keuze.
 
     Keuze = teken van de trendscore (uur + dag); bij gelijkspel beslist de beweging van de laatste 4 uur.
@@ -150,7 +170,9 @@ def hourly(market, sym):
         against.append(f"RSI {rsi:.0f}: de beweging is al ver gelopen, kans op een terugval.")
     if c4 is not None and ((side == "BUY" and c4 < 0) or (side == "SELL" and c4 > 0)):
         against.append("De laatste 4 uur ging de koers de andere kant op.")
-    return {"symbol": sym, "price": price, "side": side, "strength": "gelijkspel" if tie else strength,
+    lv = trade_levels(cfg, sym, side, price, a_h1, eurusd)
+    text = f"{side} {sym}: trend uur {t_h1}, dag {t_d1}."
+    return {**lv, "text": text, "symbol": sym, "price": price, "side": side, "strength": "gelijkspel" if tie else strength,
             "score": score, "h1": t_h1, "d1": t_d1, "rsi": rsi, "atr_h1": a_h1,
             "chg_1h": chg(1), "chg_4h": c4, "chg_24h": chg(24),
             "day_high": max(c["h"] for c in h1[-24:]), "day_low": min(c["l"] for c in h1[-24:]),
