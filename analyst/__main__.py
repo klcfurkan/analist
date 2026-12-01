@@ -436,7 +436,8 @@ def cmd_lean(symbols):
     for sym in symbols:
         ln = ins.lean(market, sym)
         print("VOORKEUR " + json.dumps(ln, ensure_ascii=False))
-        h = ins.hourly(market, sym)
+        eu = market.eurusd("1h", 2)
+        h = ins.hourly(market, sym, cfg, eu[-1]["c"] if eu else None)
         if h:
             m = {"id": f"hourly:{sym}:test", "symbol": sym}
             title, msg = analysis.notification(analysis.hourly_report(m, now_utc(), h, cfg), cfg)
