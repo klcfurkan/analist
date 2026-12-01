@@ -419,6 +419,11 @@ def cmd_lean(symbols):
     for sym in symbols:
         ln = ins.lean(market, sym)
         print("VOORKEUR " + json.dumps(ln, ensure_ascii=False))
+        h = ins.hourly(market, sym)
+        if h:
+            m = {"id": f"hourly:{sym}:test", "symbol": sym}
+            title, msg = analysis.notification(analysis.hourly_report(m, now_utc(), h, cfg), cfg)
+            print("UURMELDING " + title + " | " + msg.replace("\n", " | "))
     for e in market.errors:
         print("FOUT", e)
 
