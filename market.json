@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-01T13:52:22Z",
- "price": 3649.23549,
+ "updated": "2026-12-01T14:32:28Z",
+ "price": 3630.81839,
  "source": "Twelve Data XAU/USD",
- "trend_h1": "zijwaarts, licht omhoog",
+ "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": 0.8047228061580869,
- "atr_h1": 16.932429869225313,
+ "change_today": 0.2959777099644345,
+ "atr_h1": 17.5558627357092,
  "atr_d1": 77.57389940386868,
  "support": [
-  "top Aziatische sessie",
-  3646.30811
+  "rond getal $3.625",
+  3625.0
  ],
  "resistance": [
-  "rond getal $3.650",
-  3650.0
+  "recente top",
+  3636.23141
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3656.70823,
+   "name": "top Aziatische sessie",
+   "price": 3646.30811,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "rond getal $3.650",
-   "price": 3650.0,
+   "name": "recente top",
+   "price": 3636.23141,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "top Aziatische sessie",
-   "price": 3646.30811,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3636.23141,
+   "name": "laagste punt gisteren",
+   "price": 3609.19623,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.649,24, 0,8% hoger dan vannacht.",
-  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "Goud staat op $3.630,82, 0,3% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal stabiel.",
-  "Een normale beweging is nu ongeveer $17 per uur."
+  "Een normale beweging is nu ongeveer $18 per uur."
  ],
- "eurusd_24h": 0.009169264624975249,
+ "eurusd_24h": 0.04588418830873131,
  "missing": [],
  "errors": [],
- "paxg_offset": 3.36
+ "paxg_offset": 1.74
 }
