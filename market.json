@@ -1,54 +1,59 @@
 {
- "updated": "2026-12-01T16:22:01Z",
- "price": 3599.45288,
+ "updated": "2026-12-01T17:01:51Z",
+ "price": 3609.84766,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "omlaag",
  "trend_d1": "omlaag",
- "change_today": -0.5704480249293709,
- "atr_h1": 20.770604195586007,
+ "change_today": -0.28330763089274846,
+ "atr_h1": 20.371033181615584,
  "atr_d1": 77.57389940386868,
  "support": [
-  "laagste punt vandaag",
-  3588.6026
+  "rond getal $3.600",
+  3600.0
  ],
  "resistance": [
-  "laagste punt gisteren",
-  3609.19623
+  "rond getal $3.625",
+  3625.0
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "rond getal $3.625",
-   "price": 3625.0,
+   "name": "recente top",
+   "price": 3636.23141,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "laagste punt gisteren",
-   "price": 3609.19623,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.600",
+   "price": 3600.0,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
    "name": "laagste punt vandaag",
    "price": 3588.6026,
-   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
-  },
-  {
-   "type": "vloer",
-   "name": "rond getal $3.575",
-   "price": 3575.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.599,45, 0,6% lager dan vannacht.",
+  "Goud staat op $3.609,85, 0,3% lager dan vannacht.",
   "Korte termijn (uurgrafiek): omlaag. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal stabiel.",
-  "Een normale beweging is nu ongeveer $21 per uur."
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
+  "Een normale beweging is nu ongeveer $20 per uur."
  ],
- "eurusd_24h": -0.06435006435008273,
- "missing": [],
- "errors": [],
- "paxg_offset": 5.05
+ "eurusd_24h": -0.15617822691778027,
+ "missing": [
+  "Rentecijfers (FRED) niet beschikbaar."
+ ],
+ "errors": [
+  "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
+  "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
+ ],
+ "paxg_offset": 5.47
 }
