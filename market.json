@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-01T13:12:34Z",
- "price": 3665.15174,
+ "updated": "2026-12-01T13:52:22Z",
+ "price": 3649.23549,
  "source": "Twelve Data XAU/USD",
- "trend_h1": "omhoog",
+ "trend_h1": "zijwaarts, licht omhoog",
  "trend_d1": "omlaag",
- "change_today": 1.2443856269763298,
+ "change_today": 0.8047228061580869,
  "atr_h1": 16.932429869225313,
  "atr_d1": 77.57389940386868,
  "support": [
-  "recente top",
-  3656.70823
+  "top Aziatische sessie",
+  3646.30811
  ],
  "resistance": [
-  "hoogste punt vandaag",
-  3677.28175
+  "rond getal $3.650",
+  3650.0
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "hoogste punt vorige week",
-   "price": 3689.084,
+   "name": "recente top",
+   "price": 3656.70823,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "hoogste punt vandaag",
-   "price": 3677.28175,
+   "name": "rond getal $3.650",
+   "price": 3650.0,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3656.70823,
+   "name": "top Aziatische sessie",
+   "price": 3646.30811,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "rond getal $3.650",
-   "price": 3650.0,
+   "name": "recente top",
+   "price": 3636.23141,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.665,15, 1,2% hoger dan vannacht.",
-  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal zwakker geworden; dat helpt goud meestal.",
+  "Goud staat op $3.649,24, 0,8% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "De dollar is het afgelopen etmaal stabiel.",
   "Een normale beweging is nu ongeveer $17 per uur."
  ],
- "eurusd_24h": 0.11920044012470044,
+ "eurusd_24h": 0.009169264624975249,
  "missing": [],
  "errors": [],
- "paxg_offset": 3.12
+ "paxg_offset": 3.36
 }
