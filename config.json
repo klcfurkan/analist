@@ -43,7 +43,12 @@
     "red_stop_atr15": 3,
     "orange_trade": false,
     "_after_confirmation": "Uit: wachten op bevestiging gaf in de terugtest verlies.",
-    "_orange_trade": "Uit: oranje nieuws gaf in de terugtest bij elke aanpak verlies; alleen ter info."
+    "_orange_trade": "Uit: oranje nieuws gaf in de terugtest bij elke aanpak verlies; alleen ter info.",
+    "btc": true,
+    "fx": true,
+    "fx_max_spread_pips": 4,
+    "_btc": "BTC als tweede optie bij rood US-nieuws (terugtest: richting 20/26 goed, +0,31R per trade).",
+    "_fx": "Valutaparen bij rood nieuws van het eigen land, alleen bij spread <= fx_max_spread_pips (terugtest: richting 38/46 goed; positief bij lage kosten, rond nul bij ±6 pips)."
   },
   "calendar": {
     "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",
@@ -66,7 +71,20 @@
         "Medium"
       ]
     },
-    "refresh_minutes": 60
+    "refresh_minutes": 60,
+    "fx_currencies": [
+      "EUR",
+      "GBP",
+      "JPY",
+      "CAD",
+      "AUD",
+      "NZD",
+      "CHF"
+    ],
+    "fx_impacts": [
+      "High"
+    ],
+    "_fx": "Rood nieuws van deze landen krijgt een plan op het eigen valutapaar (als tactics.fx aan staat)."
   },
   "warning_minutes": {
     "_uitleg": "Waarschuwing vooraf in minuten (15, 30 of 60). ready_minutes = laatste 'klaarzetten'-melding vlak voor het nieuws (0 = uit).",

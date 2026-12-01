@@ -28,6 +28,7 @@ from datetime import timedelta
 
 from . import events as ev
 from . import indicators as ind
+from . import instruments as ins
 from . import risk as rk
 from .util import UTC, fmt_local, iso, local, num, parse_iso, pct, usd
 
@@ -408,10 +409,10 @@ def positioning_notes(ctx, plain=False):
 # reactie na publicatie
 # ======================================================================
 
-def reaction(market, event_time, now):
+def reaction(market, event_time, now, sym="XAUUSD"):
     """Koersreactie op 1-minuutcandles sinds de publicatie."""
-    m1 = market.gold("1m", 200, start=event_time - timedelta(minutes=30))
-    m15 = market.gold("15m", 120)
+    m1 = ins.candles(market, sym, "1m", 200, start=event_time - timedelta(minutes=30))
+    m15 = ins.candles(market, sym, "15m", 120)
     pre15 = [c for c in m15 if parse_ms(c["t"]) + timedelta(minutes=15) <= event_time]
     atr15 = ind.atr(pre15) if pre15 else None
     et_ms = event_time.timestamp() * 1000
@@ -598,10 +599,11 @@ def _conditions(cluster, factor=1.0):
     if numeric:
         f, th, u = p["forecast_v"], info["threshold"] * factor, p["unit"]
         lo, hi = ev.fmt_value(f - th, u), ev.fmt_value(f + th, u)
+        name = p["title"]   # noem het cijfer bij naam: er kunnen er meer tegelijk uitkomen
         if info["polarity"] > 0:   # hoger = slecht voor goud
-            bull, bear = f"het cijfer ≤ {lo} is", f"het cijfer ≥ {hi} is"
+            bull, bear = f"{name} ≤ {lo} is", f"{name} ≥ {hi} is"
         else:
-            bull, bear = f"het cijfer ≥ {hi} is", f"het cijfer ≤ {lo} is"
+            bull, bear = f"{name} ≥ {hi} is", f"{name} ≤ {lo} is"
         between = f"tussen {lo} en {hi}"
     elif info["group"] == ev.FED:
         bull, bear, between = "de Fed een milde toon aanslaat", "de Fed een strenge toon aanslaat", None
@@ -644,6 +646,24 @@ def event_plan(cluster, ctx, cfg):
                 f"{close_at}, met winst of verlies. {money_txt}",
                 (bias == "bullish") == (side == "BUY") and bias != "neutraal",
                 "nieuws", sz, cond))
+
+    # 1b. dezelfde instap op BTC (terugtest: richting 20/26 goed, +0,31R per trade); jij kiest goud of BTC
+    btc = ctx.get("btc") or {}
+    if (tac.get("btc", False) and numeric and cluster["impact"] == "High" and btc.get("price")
+            and btc.get("atr_m15")):
+        bp, bsd = btc["price"], float(tac.get("red_stop_atr15", 3)) * btc["atr_m15"]
+        for side, cond in (("BUY", bull), ("SELL", bear)):
+            sgn = 1 if side == "BUY" else -1
+            sz = ins.size(cfg, "BTCUSD", bp, bp - sgn * bsd, bp, ctx.get("eurusd"),
+                          spread=ins.spec(cfg, "BTCUSD")["spread"] * 2)
+            st = _step(side, hhmm, bp, bp - sgn * bsd, None,
+                       f"Om {hhmm}, zodra {cond}: direct {side} {rk.lots_str(sz['lots'])} BTCUSD rond de prijs op "
+                       f"dat moment (nu ±{ins.fmt_price('BTCUSD', bp)}). Stop {ins.fmt_dist('BTCUSD', bsd)} "
+                       f"{'onder' if side == 'BUY' else 'boven'} je instap, sluit om {close_at}. "
+                       f"{rk.describe(sz, acc)} Kies goud óf BTC: beide tegelijk is dubbel risico.",
+                       (bias == "bullish") == (side == "BUY") and bias != "neutraal", "nieuws", sz, cond)
+            st["instrument"] = "BTCUSD"
+            steps.append(st)
 
     # 2. wachten op bevestiging: instappen zodra goud een duidelijke stap de goede kant op zet
     if tac.get("after_confirmation", True) and price and a15:
@@ -696,6 +716,56 @@ def event_plan(cluster, ctx, cfg):
             "between": (f"Valt het cijfer {between}: niets doen. Dan is er geen duidelijke verrassing en "
                         "beweegt goud vaak alle kanten op.") if numeric and between else None,
             "price_ref": price}
+
+
+def fx_plan(cluster, ctx, cfg):
+    """Plan voor rood nieuws uit een ander land, op het eigen valutapaar.
+
+    Terugtest (7 paren, mei-nov 2026): richting 38 van 46 goed; na kosten positief zolang de
+    spread rond het nieuws laag blijft (±3 pips +0,25R, ±6 pips rond nul). Daarom een spreadgrens.
+    """
+    tz = cfg["timezone"]
+    tac = cfg.get("tactics", {})
+    acc = rk.account(cfg)
+    cur = cluster["currency"]
+    sym, _, flip = ins.PAIRS[cur]
+    t = parse_iso(cluster["time"])
+    hhmm = fmt_local(t, tz, False)
+    close_at = fmt_local(t + timedelta(minutes=int(tac.get("news_entry_hold_minutes", 15))), tz, False)
+    info, numeric, bull, bear, between = _conditions(cluster, RED_MIN_SURPRISE)
+    max_sp = float(tac.get("fx_max_spread_pips", 4))
+    price, a15 = ctx.get("price"), ctx.get("atr_m15")
+    steps = []
+    if numeric and price and a15:
+        sd = float(tac.get("red_stop_atr15", 3)) * a15
+        # 'bear' = cijfer dat het buitenland sterker maakt (zie _conditions), 'bull' = zwakker
+        for strong, cond in ((True, bear), (False, bull)):
+            up = (flip > 0) == strong
+            side = "BUY" if up else "SELL"
+            sgn = 1 if up else -1
+            sz = ins.size(cfg, sym, price, price - sgn * sd, price, ctx.get("eurusd"), spread=max_sp * ins.pip(sym))
+            st = _step(side, hhmm, price, price - sgn * sd, None,
+                       f"Om {hhmm}, zodra {cond}: direct {side} {rk.lots_str(sz['lots'])} {sym}, maar alleen als "
+                       f"de spread in MT5 op dat moment ≤ {max_sp:.0f} pips is. Stop "
+                       f"{ins.fmt_dist(sym, sd)} {'onder' if up else 'boven'} je instap, sluit om {close_at}. "
+                       f"{rk.describe(sz, acc)}", False, "nieuws", sz,
+                       f"{cond} en de spread ≤ {max_sp:.0f} pips")
+            st["instrument"] = sym
+            steps.append(st)
+    if steps:
+        head = (f"Om {hhmm}: nieuws uit {ins.LAND[cur]} → handel op {sym}. Alleen instappen als de spread ≤ "
+                f"{max_sp:.0f} pips is.")
+    elif numeric:
+        head = (f"Om {hhmm}: nieuws uit {ins.LAND[cur]}, maar de koers van {sym} was niet beschikbaar; geen plan "
+                "te maken. Zie de volgende melding.")
+    else:
+        head = f"Om {hhmm}: nieuws uit {ins.LAND[cur]} zonder cijfer om op te handelen. Alleen ter info."
+    return {"bias": "neutraal", "score": 0, "bias_reasons": [], "headline": head, "time": hhmm,
+            "steps": steps, "risk_notes": rk.warnings(acc),
+            "between": (f"Valt het cijfer {between}: niets doen.") if numeric and between else None,
+            "note": (f"Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage "
+                     f"spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt."),
+            "price_ref": price, "instrument": sym}
 
 
 def day_plan(ctx, cfg, todays):
@@ -811,7 +881,52 @@ def daily_report(moment, now, ctx, today_clusters, context_events, news, cfg):
     return finalize(r)
 
 
+def fx_warning_report(moment, now, ctx, cluster, cfg, kind):
+    tz = cfg["timezone"]
+    r = _base(kind, moment, now, cluster)
+    cur = cluster["currency"]
+    sym, _, flip = ins.PAIRS[cur]
+    t = parse_iso(cluster["time"])
+    mins = max(0, round((t - now).total_seconds() / 60))
+    p = cluster["primary"]
+    info = ev.classify(p["title"])
+    when = f"over {mins} minuten ({fmt_local(t, tz, False)})" if mins <= 90 else f"op {fmt_local(t, tz)}"
+    summ = [f"{when[0].upper() + when[1:]} komt {info['plain']} uit {ins.LAND[cur]} ({p['title']})."]
+    if p["forecast"]:
+        summ.append(f"Verwacht: {p['forecast']}. Vorige keer: {p['previous'] or 'n.b.'}.")
+    if info["polarity"]:
+        strong = "hoger" if info["polarity"] > 0 else "lager"
+        summ.append(f"Valt het cijfer {strong} uit dan verwacht, dan wordt de {ins.MUNT[cur]} meestal sterker: "
+                    f"{sym} {'stijgt' if flip > 0 else 'daalt'} dan meestal.")
+    summ.append("Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een "
+                "lage spread.")
+    r["conclusion"] = {"action": "NO TRADE", "direction": "afhankelijk van het cijfer", "probability": "n.v.t.",
+                       "opportunity": "Vóór de publicatie geen positie.",
+                       "headline": f"Wacht het cijfer af; handel daarna op {sym}."}
+    r["summary"] = summ
+    r["watch"] = []
+    r["plan"] = fx_plan(cluster, ctx, cfg)
+    r["reasons"] = ["Een positie vóór het cijfer is een gok op de uitkomst."]
+    r["uncertainties"] = ["Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt "
+                          "hij vaak breder.", "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf "
+                          "op: lees het af op Forex Factory."]
+    r["changes_if"] = ["Is de spread op het moment zelf hoger dan de grens: niet instappen."]
+    a15 = ctx.get("atr_m15")
+    r["sections"] = [section_events(cluster, tz),
+                     {"title": f"Markt: {sym}", "rows": [
+                         ["Koers nu", ins.fmt_price(sym, ctx.get("price"))],
+                         ["Normale beweging per kwartier", ins.fmt_dist(sym, a15)],
+                         ["Stop (3× normale kwartierbeweging)", ins.fmt_dist(sym, 3 * a15 if a15 else None)],
+                         ["Spreadgrens", f"{cfg.get('tactics', {}).get('fx_max_spread_pips', 4)} pips"],
+                         ["Jouw normale spread", ins.fmt_dist(sym, ins.spec(cfg, sym)['spread'])]]}]
+    r["missing"] = ctx.get("missing", []) + ctx.get("errors", [])
+    r["price"] = ctx.get("price")
+    return finalize(r)
+
+
 def warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
+    if cluster.get("currency", "USD") != "USD":
+        return fx_warning_report(moment, now, ctx, cluster, cfg, kind)
     tz = cfg["timezone"]
     r = _base(kind, moment, now, cluster)
     t = parse_iso(cluster["time"])
@@ -852,7 +967,45 @@ def warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
     return finalize(r)
 
 
+def fx_post_report(moment, now, ctx, cluster, rx, stage, cfg):
+    tz = cfg["timezone"]
+    r = _base(stage, moment, now, cluster)
+    sym = ins.PAIRS[cluster["currency"]][0]
+    t = parse_iso(cluster["time"])
+    close_at = fmt_local(t + timedelta(minutes=int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15))),
+                         tz, False)
+    head = (f"Instap volgens plan was om {fmt_local(t, tz, False)}, als het cijfer buiten de grens viel en de "
+            f"spread laag was. Heb je die genomen: houd je stop aan en sluit om {close_at}. Nu nog instappen: "
+            "niet doen.")
+    r["conclusion"] = {"action": "NO TRADE", "direction": DIR_NL[rx["dir"]] if rx else "onzeker",
+                       "probability": "n.v.t.", "opportunity": head, "headline": head}
+    summ = ["Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory."]
+    if rx:
+        summ.append(f"{sym} bewoog sinds de publicatie {ins.fmt_dist(sym, rx['move'])} "
+                    f"{'omhoog' if rx['move'] > 0 else 'omlaag'} (±{num(abs(rx['R']), 1)}× een normale "
+                    f"kwartierbeweging).")
+    r["summary"] = summ + [head]
+    r["watch"] = []
+    r["plan"] = {"bias": "bullish" if rx and rx["dir"] > 0 else "bearish" if rx and rx["dir"] < 0 else "neutraal",
+                 "headline": head, "steps": [], "risk_notes": rk.warnings(rk.account(cfg)), "bias_reasons": [],
+                 "note": "Later instappen gaf in de terugtest verlies."}
+    r["reasons"], r["uncertainties"], r["changes_if"] = [head], [], []
+    rows = []
+    if rx:
+        rows = [["Koers vlak vóór publicatie", ins.fmt_price(sym, rx["ref"])], ["Nu", ins.fmt_price(sym, rx["price"])],
+                ["Beweging", ins.fmt_dist(sym, rx["move"]) + (" omhoog" if rx["move"] > 0 else " omlaag")],
+                ["High / low sinds publicatie", f"{ins.fmt_price(sym, rx['high'])} / {ins.fmt_price(sym, rx['low'])}"]]
+    r["sections"] = [{"title": f"Koersreactie {sym}", "rows": rows or [["—", "Geen koersdata"]]},
+                     section_events(cluster, tz)]
+    r["missing"] = ctx.get("missing", []) + ctx.get("errors", [])
+    r["price"] = rx["price"] if rx else ctx.get("price")
+    r["signal"] = None
+    return finalize(r)
+
+
 def post_report(moment, now, ctx, cluster, actuals, actual_errors, rx, stage, cfg, previous=None):
+    if cluster.get("currency", "USD") != "USD":
+        return fx_post_report(moment, now, ctx, cluster, rx, stage, cfg)
     tz = cfg["timezone"]
     r = _base(stage, moment, now, cluster)
     s, parts, conflict = surprise(cluster, actuals)
@@ -983,7 +1136,7 @@ def notification(report, cfg):
     if quick:
         msg = f"{plan.get('bias', '').upper()} · {head}\n" + "\n".join(
             f"{'▲' if st['side'] == 'BUY' else '▼'} Als {st['cond']}: direct {st['side']} "
-            f"{rk.lots_str(st['size']['lots'])}, sluiten na "
+            f"{rk.lots_str(st['size']['lots'])} {st.get('instrument', 'XAUUSD')}, sluiten na "
             f"{cfg.get('tactics', {}).get('news_entry_hold_minutes', 2)} min" for st in quick)
         if plan.get("note", "").startswith("Is "):
             msg += "\n" + plan["note"].split(". ")[0] + "."

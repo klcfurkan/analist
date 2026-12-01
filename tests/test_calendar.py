@@ -41,7 +41,9 @@ class TestCalendar(unittest.TestCase):
         cal = cal_from(FIX)
         titles = [e["title"] for e in cal["relevant"]]
         self.assertIn("Non-Farm Employment Change", titles)
-        self.assertTrue(all(e["country"] == "USD" and e["impact"] in ("High", "Medium") for e in cal["relevant"]))
+        self.assertTrue(all((e["country"] == "USD" and e["impact"] in ("High", "Medium"))
+                            or (e["country"] in CFG["calendar"]["fx_currencies"] and e["impact"] == "High")
+                            for e in cal["relevant"]))
         self.assertTrue(any(e["title"] == "OPEC Meetings" for e in cal["context"]))
 
     def test_nfp_schedule(self):
@@ -74,6 +76,14 @@ class TestCalendar(unittest.TestCase):
         self.assertEqual(daily[0]["at"], "2026-11-30T07:00:00Z")  # maandag 08:00 CET
         self.assertNotIn("daily:2026-12-05", [m["id"] for m in daily])  # zaterdag
 
+    def test_same_time_other_country_gets_own_cluster(self):
+        sched, cls = calendar.build_schedule(cal_from(FIX), CFG, dt("2026-11-29T12:00:00"))
+        ids = {c["id"]: c for c in cls}
+        self.assertIn("20261204T1330Z", ids)            # NFP
+        self.assertIn("20261204T1330Z-CAD", ids)        # Canadese banen, eigen plan
+        self.assertEqual(ids["20261204T1330Z-CAD"]["currency"], "CAD")
+        self.assertTrue(ids["20261204T1330Z-CAD"]["title"].startswith("🇨🇦 CAD"))
+
     def test_fomc_and_speech(self):
         raw = [
             {"title": "Federal Funds Rate", "country": "USD", "date": "2026-12-16T14:00:00-05:00",
@@ -96,7 +106,8 @@ class TestCalendar(unittest.TestCase):
         sched, _ = calendar.build_schedule(cal_from(FIX), CFG, dt("2026-12-04T13:00:30"))
         due = calendar.due(sched, {}, dt("2026-12-04T13:00:30"))
         self.assertIn("20261204T1330Z:warning", [m["id"] for m in due])
-        self.assertEqual(calendar.due(sched, {"20261204T1330Z:warning": {}}, dt("2026-12-04T13:00:30")), [])
+        rest = calendar.due(sched, {"20261204T1330Z:warning": {}}, dt("2026-12-04T13:00:30"))
+        self.assertEqual([m["id"] for m in rest], ["20261204T1330Z-CAD:warning"])   # Canada op hetzelfde moment
         # te laat: na de marge niet meer uitvoeren
         late = calendar.due(sched, {}, dt("2026-12-04T13:40:00"))
         self.assertNotIn("20261204T1330Z:warning", [m["id"] for m in late])

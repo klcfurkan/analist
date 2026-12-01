@@ -51,28 +51,38 @@ def normalize(raw_events):
 def select(events, cfg):
     """Splitst in relevante events (krijgen analyses) en context-events (alleen tonen)."""
     c = cfg["calendar"]
+    fx_on = cfg.get("tactics", {}).get("fx", False)
     relevant, context = [], []
     for e in events:
         if e["country"] in c["currencies"] and e["impact"] in c["impacts"]:
             relevant.append(e)
+        elif fx_on and e["country"] in c.get("fx_currencies", []) and e["impact"] in c.get("fx_impacts", ["High"]):
+            relevant.append(e)   # rood nieuws van een ander land: plan op het eigen valutapaar
         elif e["impact"] in c.get("context", {}).get(e["country"], []):
             context.append(e)
     return relevant, context
 
 
 def clusters(relevant):
-    """Events op hetzelfde tijdstip vormen één cluster met één analysereeks."""
-    by_time = {}
+    """Events op hetzelfde tijdstip en uit hetzelfde land vormen één cluster met één analysereeks.
+
+    Amerikaanse clusters houden hun id (tijdstip); andere landen krijgen '-<valuta>' erachter,
+    zodat bijvoorbeeld Canadese banen en NFP op hetzelfde moment elk een eigen plan krijgen.
+    """
+    from .instruments import VLAG
+    by_key = {}
     for e in relevant:
-        by_time.setdefault(e["time"], []).append(e)
+        by_key.setdefault((e["time"], e.get("country", "USD")), []).append(e)
     out = []
-    for t, evs in sorted(by_time.items()):
+    for (t, cur), evs in sorted(by_key.items()):
         evs.sort(key=lambda x: (x["impact"] != "High", x["forecast_v"] is None, -x["rank"]))
         impact = "High" if any(x["impact"] == "High" for x in evs) else "Medium"
-        cid = parse_iso(t).strftime("%Y%m%dT%H%MZ")
-        out.append({"id": cid, "time": t, "impact": impact, "events": evs,
-                    "primary": evs[0], "title": " + ".join(x["title"] for x in evs[:3])
-                    + (f" (+{len(evs) - 3})" if len(evs) > 3 else "")})
+        cid = parse_iso(t).strftime("%Y%m%dT%H%MZ") + ("" if cur == "USD" else f"-{cur}")
+        title = " + ".join(x["title"] for x in evs[:3]) + (f" (+{len(evs) - 3})" if len(evs) > 3 else "")
+        if cur != "USD":
+            title = f"{VLAG.get(cur, cur)} {cur}: {title}"
+        out.append({"id": cid, "time": t, "impact": impact, "events": evs, "currency": cur,
+                    "primary": evs[0], "title": title})
     return out
 
 
