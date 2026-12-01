@@ -400,119 +400,182 @@ function planBlock(plan, opts = {}){
   return h;
 }
 
-// ---------------------------------------------------------------- uitkomst → koers
+// ---------------------------------------------------------------- per event, per instrument
 const BASE = ["EUR", "GBP", "AUD", "NZD"];   // XXXUSD; de rest is USDXXX
 const MUNT = {USD:"de dollar", EUR:"de euro", GBP:"het pond", JPY:"de yen", CAD:"de Canadese dollar", AUD:"de Australische dollar", NZD:"de Nieuw-Zeelandse dollar", CHF:"de frank"};
-function moveOf(cur, stronger){
-  // geeft [instrument, "omhoog"/"omlaag"] voor een sterkere (true) of zwakkere munt
-  if (cur === "USD") return [["Goud", stronger ? "omlaag" : "omhoog"], ["BTC", stronger ? "omlaag" : "omhoog"]];
-  const up = BASE.includes(cur) ? stronger : !stronger;
-  return [[PAIR[cur], up ? "omhoog" : "omlaag"]];
-}
-function nowPrice(c, rep){
-  if (c.currency === "USD") return S.spot ? `goud ${usd(S.spot)}${S.btc ? " · BTC " + usd(S.btc, 0) : ""}` : null;
-  const sym = PAIR[c.currency];
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const instsOf = c => c.currency === "USD" ? ["XAUUSD", "BTCUSD"] : [PAIR[c.currency]];
+const isRed = c => c.impact === "High";
+// gaat dit instrument omhoog als de munt van het land sterker wordt?
+const upIfStronger = (c, sym) => c.currency === "USD" ? false : BASE.includes(c.currency);
+function eventLink(c){ return "#event/" + c.id; }
+function clusterById(id){ return clusters().find(c => c.id === id); }
+function instPrice(sym, rep){
+  if (sym === "XAUUSD") return S.spot ? usd(S.spot) : null;
+  if (sym === "BTCUSD") return S.btc ? usd(S.btc, 0) : null;
   return rep && rep.price ? px(sym, +rep.price) : null;
 }
-function outcomes(c, rep, withRows){
-  const e = c.events[0], b = e.bounds, land = c.currency === "USD" ? "de VS" : LAND[c.currency];
+function whatBlock(c){
+  const e = c.events[0], land = c.currency === "USD" ? "de VS" : LAND[c.currency];
   const pl = e.plain || e.title, own = /VS|Fed/.test(pl);
   let h = `<p class="what">Wat komt er uit: <b>${esc(pl)}</b>${own ? "" : " van " + esc(land)}.</p>`;
   if (e.forecast || e.previous) h += `<div class="flow"><div><span>Vorige keer</span><b>${esc(nv(e.previous || "—"))}</b></div><i>→</i><div class="f"><span>Verwacht nu</span><b>${esc(nv(e.forecast || "—"))}</b></div></div>`;
-  if (!b || !e.polarity) {
-    return h + `<p class="foot">Hier is geen cijfer waar een duidelijke grens op past. De richting hangt af van wat er gezegd wordt.</p>`;
-  }
-  h += `<p class="xs muted">De markt rekent al op ${esc(nv(e.forecast))}, dus dat zit al in de koers. De koers beweegt pas echt als het cijfer daarvan afwijkt.</p>`;
-  if (!withRows) return h + slot(c, rep);
-  const hiStrong = e.polarity > 0, munt = MUNT[c.currency];
-  const row = (cond, stronger) => {
-    const mv = moveOf(c.currency, stronger), dir = mv[0][1];
-    const side = dir === "omhoog" ? "BUY" : "SELL";
-    return `<div class="oc ${dir === "omhoog" ? "up" : "down"}"><span class="if">${esc(cond)}</span><span class="acts">${mv.map(m => `<span class="act ${side}">${side} ${esc(m[0])}</span>`).join("")}</span>
-      <span class="why">${esc(munt.charAt(0).toUpperCase() + munt.slice(1))} wordt eerder ${stronger ? "sterker" : "zwakker"}, dus ${mv.map(m => m[0]).join(" en ")} eerder ${dir}: ${side === "BUY" ? "kopen" : "verkopen"}.</span></div>`;
-  };
-  const np = nowPrice(c, rep);
-  h += `<div class="outs"><div class="oh"><span style="white-space:nowrap">Als het cijfer…</span>${np ? `<span class="xs">nu <b>${esc(np)}</b></span>` : ""}</div>
-    ${row(b.hi + " of hoger", hiStrong)}
-    <div class="oc flat"><span class="if">${esc(b.between.charAt(0).toUpperCase() + b.between.slice(1))}</span><span class="acts"><span class="act NONE">NIETS DOEN</span></span><span class="why">Zoals verwacht: de koers heeft geen duidelijke richting.</span></div>
-    ${row(b.lo + " of lager", !hiStrong)}</div>
-    <p class="xs muted" style="margin-top:8px">Dit is de waarschijnlijke richting, geen koersdoel: hoe ver de koers gaat, weet niemand vooraf.</p>`;
-  return h + slot(c, rep);
+  if (e.bounds && e.polarity) h += `<p class="xs muted">De markt rekent al op ${esc(nv(e.forecast))}, dus dat zit al in de koers. De koers beweegt pas echt als het cijfer daarvan afwijkt.</p>`;
+  else h += `<p class="xs muted">Hier is geen cijfer waar een vaste grens op past (bijvoorbeeld een toespraak). De richting hangt af van wat er gezegd wordt.</p>`;
+  return h;
 }
-
+// regels: [{cond, side}] met BUY/SELL/NONE voor één instrument
+function outcomeRows(c, sym){
+  const e = c.events[0], b = e.bounds; if (!b || !e.polarity) return null;
+  const hiStrong = e.polarity > 0, up = upIfStronger(c, sym);
+  const sideFor = stronger => (stronger === up) ? "BUY" : "SELL";
+  return [{cond:b.hi + " of hoger", side:sideFor(hiStrong), stronger:hiStrong},
+          {cond:cap(b.between), side:"NONE"},
+          {cond:b.lo + " of lager", side:sideFor(!hiStrong), stronger:!hiStrong}];
+}
+function rowsHtml(c, sym, rows, red){
+  const munt = cap(MUNT[c.currency]), nm = instName(sym);
+  return rows.map(r => r.side === "NONE"
+    ? `<div class="oc flat"><span class="if">${esc(r.cond)}</span><span class="acts"><span class="act NONE">NIETS DOEN</span></span><span class="why">Zoals verwacht: geen duidelijke richting.</span></div>`
+    : `<div class="oc ${r.side === "BUY" ? "up" : "down"}"><span class="if">${esc(r.cond)}</span><span class="acts"><span class="act ${red ? r.side : "NONE"}">${red ? r.side + " " + esc(nm) : (r.side === "BUY" ? "▲ " : "▼ ") + "alleen info"}</span></span>
+       <span class="why">${esc(munt)} wordt eerder ${r.stronger ? "sterker" : "zwakker"}, dus ${esc(nm)} eerder ${r.side === "BUY" ? "omhoog" : "omlaag"}${red ? ": " + (r.side === "BUY" ? "kopen" : "verkopen") : ""}.</span></div>`).join("");
+}
 // ---------------------------------------------------------------- slotanalyse
 const TREND = {"omhoog":1, "zijwaarts, licht omhoog":0.5, "zijwaarts, licht omlaag":-0.5, "omlaag":-1};
 function goldLean(rep){
   // zelfde regel als de analist (pre_bias): trend uur + dag + dollar; >= 1,5 = voorkeur
-  if (rep && rep.plan && rep.plan.bias) return {bias:rep.plan.bias, why:rep.plan.bias_reasons || []};
+  if (rep && rep.plan && rep.plan.bias && rep.plan.bias !== "neutraal") return {bias:rep.plan.bias, why:rep.plan.bias_reasons || []};
   const m = S.market || {}; let sc = 0; const why = [];
   [["trend_h1", "korte termijn"], ["trend_d1", "lange termijn"]].forEach(([k, n]) => { const v = TREND[m[k]] || 0; sc += v; if (v) why.push(`Trend ${n}: ${m[k]}.`); });
   if (m.eurusd_24h != null && Math.abs(m.eurusd_24h) > 0.15) { sc += m.eurusd_24h > 0 ? 0.5 : -0.5; why.push(m.eurusd_24h > 0 ? "De dollar is zwakker geworden." : "De dollar is sterker geworden."); }
   return {bias: sc >= 1.5 ? "bullish" : sc <= -1.5 ? "bearish" : "neutraal", why};
 }
-function btItem(c){
-  const it = ((S.bt && S.bt.items) || []);
-  if (c.currency === "USD") return it.find(i => /^Goud · rood/.test(i.name));
+function btFor(c, sym){
+  const it = (S.bt && S.bt.items) || [];
+  const kleur = isRed(c) ? "rood" : "oranje";
+  if (sym === "XAUUSD") return it.find(i => i.name.startsWith("Goud · " + kleur));
+  if (sym === "BTCUSD") return it.find(i => i.name.startsWith("BTC · " + kleur));
   return it.find(i => /^Valutaparen · rood nieuws eigen land/.test(i.name));
 }
-function slot(c, rep){
-  const e = c.events[0], b = e.bounds; if (!b || !e.polarity) return "";
-  const usdNews = c.currency === "USD", sym = usdNews ? "goud of BTC" : PAIR[c.currency];
-  const hiStrong = e.polarity > 0;
-  const hiUp = usdNews ? !hiStrong : (BASE.includes(c.currency) ? hiStrong : !hiStrong);
-  const buyIf = hiUp ? b.hi + " of hoger" : b.lo + " of lager", sellIf = hiUp ? b.lo + " of lager" : b.hi + " of hoger";
-  let verdict, lines = [];
-  const lean = usdNews ? goldLean(rep) : {bias: (rep && rep.plan && rep.plan.bias) || "neutraal", why: []};
-  if (lean.bias === "bullish") { verdict = `Iets aantrekkelijker voor een BUY ${sym}`; lines.push(`De markt heeft de wind mee voor een stijging. ${lean.why.join(" ")} Een BUY-uitkomst (${buyIf}) gaat mét die stroom mee; een SELL-uitkomst ertegenin, dan kan de beweging kleiner zijn.`); }
-  else if (lean.bias === "bearish") { verdict = `Iets aantrekkelijker voor een SELL ${sym}`; lines.push(`De markt heeft de wind mee voor een daling. ${lean.why.join(" ")} Een SELL-uitkomst (${sellIf}) gaat mét die stroom mee; een BUY-uitkomst ertegenin, dan kan de beweging kleiner zijn.`); }
-  else { verdict = "Geen voorkeur vooraf: het cijfer beslist"; lines.push(usdNews ? `Trend en dollar wijzen niet duidelijk één kant op${lean.why.length ? " (" + lean.why.join(" ").replace(/\.$/, "") + ")" : ""}. BUY en SELL zijn vooraf even aantrekkelijk.` : "Voor valutaparen kijkt het systeem vooraf niet naar de trend; BUY en SELL zijn vooraf even aantrekkelijk."); }
-  lines.push("Stap nooit vóór het cijfer in: dan gok je op de uitkomst, met de hoogste spread.");
-  const bt = btItem(c);
-  if (bt) {
-    if (usdNews) lines.push(`Waarom dit werkt: in de terugtest koos het cijfer ${bt.direction} keer de goede kant (gemiddeld ${nlNum(bt.avg_r, 2)}R per trade).`);
-    else lines.push(`Let op: in de terugtest klopte de richting ${bt.direction} keer, maar alleen bij een lage spread bleef er winst over. Is de spread bij het nieuws hoger dan ${(S.cfg && S.cfg.tactics && S.cfg.tactics.fx_max_spread_pips) || 4} pips: overslaan.`);
+function slotFor(c, sym, rep){
+  const rows = outcomeRows(c, sym), nm = instName(sym);
+  const bt = btFor(c, sym);
+  let verdict, lines = [], kort;
+  if (!isRed(c)) {
+    verdict = `Geen trade in ${nm}: alleen ter info`;
+    lines.push(`Oranje nieuws gaf in de terugtest verlies${bt && bt.direction ? ` (richting ${bt.direction} goed, maar de bewegingen waren te klein voor de spread)` : ""}. Gebruik dit alleen om te weten waarom de koers beweegt.`);
+    kort = "Kortom: niet handelen.";
+  } else if (!rows) {
+    verdict = "Geen vaste grens: niet handelen op de uitslag";
+    lines.push("Zonder cijfer is er geen objectieve uitslag om op te handelen. Wacht de reactie af en kijk in het rapport na het nieuws.");
+    kort = "Kortom: geen plan voor dit moment.";
+  } else {
+    const buy = rows.find(r => r.side === "BUY"), sell = rows.find(r => r.side === "SELL"), mid = rows[1];
+    const lean = sym === "XAUUSD" ? goldLean(rep) : {bias:"neutraal", why:[]};
+    if (lean.bias === "bullish") { verdict = `Iets aantrekkelijker voor een BUY ${nm}`; lines.push(`De markt heeft de wind mee voor een stijging. ${lean.why.join(" ")} Een BUY-uitkomst (${buy.cond}) gaat mét die stroom mee; een SELL-uitkomst ertegenin.`); }
+    else if (lean.bias === "bearish") { verdict = `Iets aantrekkelijker voor een SELL ${nm}`; lines.push(`De markt heeft de wind mee voor een daling. ${lean.why.join(" ")} Een SELL-uitkomst (${sell.cond}) gaat mét die stroom mee; een BUY-uitkomst ertegenin.`); }
+    else {
+      verdict = "Geen voorkeur vooraf: het cijfer beslist";
+      lines.push(sym === "XAUUSD" ? `Trend en dollar wijzen niet duidelijk één kant op${lean.why.length ? " (" + lean.why.join(" ").replace(/\.$/, "") + ")" : ""}. BUY en SELL zijn vooraf even aantrekkelijk.`
+        : sym === "BTCUSD" ? "Voor BTC kijkt het systeem vooraf niet naar de trend. BUY en SELL zijn vooraf even aantrekkelijk."
+        : "Voor valutaparen kijkt het systeem vooraf niet naar de trend. BUY en SELL zijn vooraf even aantrekkelijk.");
+    }
+    lines.push("Stap nooit vóór het cijfer in: dan gok je op de uitkomst, met de hoogste spread.");
+    if (bt && isFx(sym)) lines.push(`In de terugtest klopte de richting ${bt.direction} keer, maar alleen bij een lage spread bleef er winst over. Spread bij het nieuws hoger dan ${(S.cfg && S.cfg.tactics && S.cfg.tactics.fx_max_spread_pips) || 4} pips: overslaan.`);
+    else if (bt) lines.push(`Terugtest: het cijfer koos ${bt.direction} keer de goede kant, gemiddeld ${nlNum(bt.avg_r, 2)}R per trade.`);
+    kort = `Kortom: ${esc(buy.cond)} → <b class="up">BUY ${esc(nm)}</b> · ${esc(sell.cond)} → <b class="down">SELL ${esc(nm)}</b> · ${esc(mid.cond.charAt(0).toLowerCase() + mid.cond.slice(1))} → niets doen.`;
   }
-  if (c.impact !== "High") { verdict = "Niet aantrekkelijk: alleen ter info"; lines = ["Oranje nieuws gaf in de terugtest bij elke aanpak verlies. Geen trade."]; }
-  const kort = c.impact !== "High" ? "Kortom: niet handelen." :
-    `Kortom: ${buyIf} → <b class="up">BUY ${esc(sym)}</b> · ${sellIf} → <b class="down">SELL ${esc(sym)}</b> · ${esc(b.between)} → niets doen.`;
-  return `<div class="slot"><span class="st">Slotanalyse</span><p class="sv">${esc(verdict)}</p><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="kort">${kort}</p></div>`;
+  return `<div class="slot"><span class="st">Slotanalyse ${esc(nm)}</span><p class="sv">${esc(verdict)}</p><ul>${lines.map(l => `<li>${esc(l)}</li>`).join("")}</ul><p class="kort">${kort}</p></div>`;
+}
+function instPlan(c, sym, rep){
+  if (!rep || !rep.plan) return null;
+  const steps = (rep.plan.steps || []).filter(s => (s.instrument || "XAUUSD") === sym);
+  if (!steps.length) return null;
+  return planBlock(Object.assign({}, rep.plan, {steps, between:null, note:null}), {compact:true});
+}
+function instCard(c, sym, rep){
+  const rows = outcomeRows(c, sym), price = instPrice(sym, rep), red = isRed(c);
+  const warnAt = ((S.sched && S.sched.moments) || []).find(m => m.cluster === c.id && m.kind === "warning");
+  const plan = red ? instPlan(c, sym, rep) : null;
+  let planH = "";
+  if (red) planH = plan ? `<p class="label" style="margin-top:14px">Plan met lotsize${rep.kind === "ready" ? " · klaarzetten" : ""}</p>${plan}`
+    : `<p class="foot">Het plan met lotsize, stop en sluittijd volgt ${warnAt && new Date(warnAt.at) > new Date() ? "om " + hm(warnAt.at) : "in het rapport hieronder"}.</p>`;
+  return `<section class="card"><p class="label">${esc(instName(sym))}${sym !== "XAUUSD" && sym !== "BTCUSD" ? "" : ` · ${sym}`}${price ? `<span class="r">nu <b class="num" style="color:var(--ink)">${esc(price)}</b></span>` : ""}</p>
+    ${rows ? `<div class="outs" style="margin-top:0"><div class="oh"><span>Als het cijfer…</span></div>${rowsHtml(c, sym, rows, red)}</div>` : ""}
+    ${slotFor(c, sym, rep)}${planH}</section>`;
+}
+function momentsCard(c){
+  const sched = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id);
+  const rs = reports().filter(r => r.cluster === c.id);
+  const K = {warning:"Plan (voorbeschouwing)", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging"};
+  const items = Object.keys(K).map(k => {
+    const r = rs.find(x => x.kind === k), m = sched.find(x => x.kind === k);
+    if (!r && !m) return null;
+    const t = r ? r.created : m.at;
+    return {t, k, r};
+  }).filter(Boolean).sort((a, b) => a.t.localeCompare(b.t));
+  if (!items.length) return "";
+  return `<section class="card"><p class="label">Momenten en rapporten</p><div class="tl">${items.map(i => {
+    const inner = `<span class="t">${esc(hm(i.t))}</span><span class="w"><b>${esc(K[i.k])}</b><span>${i.r ? esc(i.r.headline || "Rapport staat klaar") : "volgt"}</span></span>${i.r ? `<span class="adv ${advCls(i.r.action)}">Open</span>` : `<span class="tag mk">gepland</span>`}`;
+    return i.r ? `<a href="#rapport/${esc(i.r.id)}">${inner}</a>` : `<div class="it past">${inner}</div>`;
+  }).join("")}</div></section>`;
+}
+async function vEvent(id){
+  const c = clusterById(id);
+  if (!c) return `<a class="back" href="#">‹ Vandaag</a><section class="card"><p class="empty">Dit event staat niet meer in de kalender van deze week.</p></section>`;
+  const pr = planReport(c.id); let rep = null;
+  if (pr) { try { rep = await report(pr.id); } catch(e) {} }
+  const live = Date.now() >= new Date(c.time).getTime();
+  const insts = instsOf(c);
+  let h = `<a class="back" href="#">‹ Vandaag</a>
+    <section class="card next">
+      <div class="when"><span class="label" style="margin:0">${esc(when(c.time))}</span><span class="cd" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</span></div>
+      <h1>${VLAG[c.currency] || ""} ${esc(c.events[0].title)}</h1>
+      <div class="meta"><span class="tag ${c.impact}">${isRed(c) ? "Rood" : "Oranje"}</span><span class="tag mk">${esc(insts.map(instName).join(" · "))}</span>${!isRed(c) ? `<span class="tag mk">alleen info</span>` : ""}</div>
+      ${whatBlock(c)}
+      ${c.events.length > 1 ? `<p class="foot">Tegelijk: ${c.events.slice(1).map(e => `${esc(e.title)} (verw. ${esc(nv(e.forecast || "—"))}, vorig ${esc(nv(e.previous || "—"))})`).join(" · ")}. Het plan kijkt naar het eerste cijfer.</p>` : ""}
+      ${live ? `<p class="warnline">Het nieuws is uit. Instappen alleen direct na het cijfer; sluiten om ${addMin(hm(c.time), hold())}. Kijk in het rapport "Na de cijfers" wat er gebeurde.</p>` : ""}
+      ${!live && quiet(c.time) ? `<p class="warnline">Valt in je stille uren: geen melding, de analyse staat wel hier.</p>` : ""}
+    </section>`;
+  h += insts.map(sym => instCard(c, sym, rep)).join("");
+  if (isRed(c) && insts.length > 1) h += `<p class="xs muted" style="padding:0 4px">Goud en BTC hebben elk een eigen analyse. Je mag beide nemen, maar dan riskeer je twee keer je bedrag op hetzelfde cijfer.</p>`;
+  h += momentsCard(c);
+  return h;
 }
 
 // ---------------------------------------------------------------- openingspagina
 function nextCard(){
   const c = nextOpportunity();
   if (!c) return `<section class="card"><p class="label">Volgende kans</p><p class="empty">Geen rood nieuws meer gepland deze week.</p></section>`;
-  const p = c.events[0], idxr = planReport(c.id), rep = idxr && S.reports[idxr.id];
-  const live = Date.now() >= new Date(c.time).getTime();
-  const warnAt = ((S.sched && S.sched.moments) || []).find(m => m.cluster === c.id && m.kind === "warning");
-  let body;
-  if (live) body = `<p class="warnline">Het nieuws is net uit. Volg je plan: instappen alleen direct na het cijfer, sluiten om ${addMin(hm(c.time), hold())}.</p>`;
-  else if (rep && rep.plan) body = planBlock(rep.plan, {compact:true});
-  else body = `<p class="foot">Het plan met lotsize en grenzen volgt ${warnAt ? "om " + hm(warnAt.at) : "voor het nieuws"}.</p>`;
-  if (!live && quiet(c.time)) body += `<p class="warnline">Valt in je stille uren: geen melding, het plan staat wel hier.</p>`;
+  const insts = instsOf(c);
+  const kort = insts.map(sym => {
+    const rows = outcomeRows(c, sym); if (!rows) return "";
+    return `<div class="oc ${""}" style="border-top:1px solid var(--line)"><span class="if">${esc(instName(sym))}</span><span class="acts">${rows.filter(r => r.side !== "NONE").map(r => `<span class="act ${r.side}">${r.side} bij ${esc(r.cond.replace(" of hoger", "+").replace(" of lager", "−"))}</span>`).join("")}</span></div>`;
+  }).join("");
   return `<section class="card next">
     <div class="when"><span class="label" style="margin:0">Volgende kans</span><span class="cd" data-cd="${esc(c.time)}">${esc(countdown(c.time))}</span></div>
-    <h1>${VLAG[c.currency] || ""} ${esc(p.title)}${c.events.length > 1 ? ` <span class="muted" style="font-weight:600;font-size:15px">+${c.events.length - 1}</span>` : ""}</h1>
-    <div class="meta"><span>${esc(when(c.time))}</span><span class="tag ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span><span class="tag mk">${esc(marketOf(c))}</span></div>
-    ${outcomes(c, rep, !(rep && rep.plan && scenarios(rep.plan).length) && !live)}
-    ${body}
-    ${rep ? `<a class="btn" href="#rapport/${esc(rep.id)}">Volledig plan</a>` : ""}
+    <h1>${VLAG[c.currency] || ""} ${esc(c.events[0].title)}${c.events.length > 1 ? ` <span class="muted" style="font-weight:600;font-size:15px">+${c.events.length - 1}</span>` : ""}</h1>
+    <div class="meta"><span>${esc(when(c.time))}</span><span class="tag ${c.impact}">Rood</span><span class="tag mk">${esc(insts.map(instName).join(" · "))}</span></div>
+    ${whatBlock(c)}
+    ${kort ? `<div class="outs">${kort.replace('style="border-top:1px solid var(--line)"', 'style="border-top:0"')}</div>` : ""}
+    ${!(Date.now() >= new Date(c.time).getTime()) && quiet(c.time) ? `<p class="warnline">Valt in je stille uren: geen melding, de analyse staat wel hier.</p>` : ""}
+    <a class="btn" href="${eventLink(c)}">Open de analyse</a>
   </section>`;
 }
 function todayCard(){
   const today = dayKey(new Date().toISOString());
   const done = S.done || {};
   const items = clusters().filter(c => dayKey(c.time) === today).map(c => {
-    const r = planReport(c.id) || reports().find(x => x.cluster === c.id);
     const past = new Date(c.time).getTime() + hold() * 60000 < Date.now();
-    return {t:c.time, past, href:r ? "#rapport/" + r.id : null, title:`${VLAG[c.currency] || ""} ${c.events[0].title}`,
-            sub:`${LAND[c.currency]} · ${marketOf(c)}`, tag:`<span class="tag ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span>`};
+    const n = reports().filter(x => x.cluster === c.id).length;
+    return {t:c.time, past, href:eventLink(c), title:`${VLAG[c.currency] || ""} ${c.events[0].title}`,
+            sub:`${LAND[c.currency]} · ${marketOf(c)}${n ? ` · ${n} rapport${n > 1 ? "en" : ""}` : ""}`, tag:`<span class="tag ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span>`};
   });
   const daily = reports().find(r => r.kind === "daily" && dayKey(r.created) === today);
   if (daily) items.push({t:daily.created, past:true, href:"#rapport/" + daily.id, title:"Dagelijkse analyse", sub:"Marktbeeld", tag:`<span class="tag mk">Analyse</span>`});
   items.sort((a, b) => a.t.localeCompare(b.t));
   if (!items.length) return "";
-  return `<section class="card"><p class="label">Vandaag</p><div class="tl">${items.map(i => {
+  return `<section class="card"><p class="label">Vandaag<span class="r xs">tik voor de analyse</span></p><div class="tl">${items.map(i => {
     const inner = `<span class="t">${esc(hm(i.t))}</span><span class="w"><b>${esc(i.title)}</b><span>${esc(i.sub)}</span></span>${i.tag}`;
     return i.href ? `<a class="${i.past ? "past" : ""}" href="${i.href}">${inner}</a>` : `<div class="it ${i.past ? "past" : ""}">${inner}</div>`;
   }).join("")}</div></section>`;
@@ -616,7 +679,8 @@ async function vReport(id){
   const pre = ["warning", "ready"].includes(r.kind);
   const big = pre ? (scenarios(p).length ? "Plan klaar" : "Alleen info") : (LABEL[c.action] || c.action);
   const cls = pre ? "NONE" : advCls(c.action);
-  let h = `<a class="back" href="#rapporten">‹ Rapporten</a>
+  const ec = r.cluster && clusterById(r.cluster);
+  let h = `<a class="back" href="${ec ? eventLink(ec) : "#rapporten"}">‹ ${ec ? "Analyse van dit event" : "Rapporten"}</a>
     <section class="card status ${cls}">
       <div class="top"><span>${esc(KIND[r.kind] || r.kind)} · ${esc(when(r.created))}</span>${r.impact ? `<span class="tag ${r.impact}">${r.impact === "High" ? "Rood" : "Oranje"}</span>` : ""}</div>
       <h1>${esc(r.title)}</h1>
@@ -673,10 +737,10 @@ function vAgenda(){
   cl.forEach(c => { const d = fmtT(c.time, {weekday:"long", day:"numeric", month:"long"}); (days[d] = days[d] || []).push(c); });
   let h = Object.entries(days).map(([d, xs]) => `<p class="day">${esc(d)}</p><section class="card"><div class="tl">${xs.map(c => {
     const plan = sched.filter(m => m.cluster === c.id && K[m.kind]).map(m => `${K[m.kind]} ${hm(m.at)}`).join(" · ");
-    return `<div class="it"><span class="t">${esc(hm(c.time))}</span><span class="w"><b>${VLAG[c.currency] || ""} ${c.events.map(e => esc(e.title)).join(", ")}</b>
+    return `<a href="${eventLink(c)}"><span class="t">${esc(hm(c.time))}</span><span class="w"><b>${VLAG[c.currency] || ""} ${c.events.map(e => esc(e.title)).join(", ")}</b>
       <span>${esc(LAND[c.currency])} · ${esc(marketOf(c))} · verw. ${esc(nv(c.events[0].forecast || "—"))} · vorig ${esc(nv(c.events[0].previous || "—"))}</span>
-      ${plan ? `<span style="display:block">${esc(plan)}</span>` : ""}</span><span class="tag ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span></div>`; }).join("")}</div></section>`).join("");
-  if (S.cal && S.cal.fetched) h += `<p class="xs muted" style="padding:0 4px">Bron: ${esc(S.cal.source)} · bijgewerkt ${esc(when(S.cal.fetched))}. Oranje US-nieuws is alleen ter info.</p>`;
+      ${plan ? `<span style="display:block">${esc(plan)}</span>` : ""}</span><span class="tag ${c.impact}">${c.impact === "High" ? "Rood" : "Oranje"}</span></a>`; }).join("")}</div></section>`).join("");
+  if (S.cal && S.cal.fetched) h += `<p class="xs muted" style="padding:0 4px">Bron: ${esc(S.cal.source)} · bijgewerkt ${esc(when(S.cal.fetched))}. Tik op een event voor de analyse. Oranje US-nieuws is alleen ter info.</p>`;
   return h;
 }
 function accountCard(){
@@ -731,10 +795,11 @@ function vInfo(){
 async function render(){
   const app = document.getElementById("app");
   const [view, arg] = location.hash.slice(1).split("/");
-  const cur = view === "rapport" ? "rapporten" : (view || "home");
+  const cur = view === "rapport" ? "rapporten" : view === "event" ? "home" : (view || "home");
   document.querySelectorAll("nav.tabs a").forEach(a => a.dataset.v === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
   let h;
   if (view === "rapport" && arg) h = await vReport(arg);
+  else if (view === "event" && arg) h = await vEvent(arg);
   else if (view === "rapporten") h = vReports();
   else if (view === "agenda") h = vAgenda();
   else if (view === "info") h = vInfo();
@@ -745,6 +810,7 @@ async function render(){
 window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 setInterval(() => document.querySelectorAll("[data-cd]").forEach(el => el.textContent = countdown(el.dataset.cd)), 15000);
 setInterval(() => { if (!location.hash.startsWith("#rapport/")) load(); }, 60000);
+setInterval(() => { if (location.hash.startsWith("#event/")) prices(); }, 20000);
 setInterval(() => { S.candles = null; }, 10 * 60000);
 setInterval(prices, 20000);
 load().then(prices).then(() => { if (!location.hash || location.hash === "#") render(); });
