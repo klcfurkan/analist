@@ -168,6 +168,9 @@ def run_moment(m, cfg, st, now):
 
     n = cfg.get("notifications", {})
     wants = n.get(kind, True) and (report.get("impact") != "Medium" or n.get("medium_events", True))
+    if wants and notify.quiet(now_utc(), cfg):
+        print(f"Stille uren: geen melding voor {report['id']} (wel op het dashboard).")
+        wants = False
     if wants:
         title, msg = analysis.notification(report, cfg)
         url = cfg["dashboard_url"].rstrip("/") + f"/#rapport/{report['id']}"
