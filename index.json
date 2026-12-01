@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0030Z-AUD_lean2",
+   "kind": "lean",
+   "created": "2026-12-01T22:30:00Z",
+   "title": "🇦🇺 AUD: GDP q/q",
+   "impact": "High",
+   "event_time": "2026-12-02T00:30:00Z",
+   "cluster": "20261202T0030Z-AUD",
+   "action": "SELL",
+   "direction": "bearish",
+   "probability": "laag",
+   "headline": "SELL AUDUSD (duidelijk)",
+   "label": "Verkopen overwegen",
+   "direction_plain": "omlaag",
+   "summary": [
+    "Advies 2 uur voor 🇦🇺 AUD: GDP q/q (wo 2 dec 01:30): SELL AUDUSD (duidelijk)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0030Z-AUD_lean3",
    "kind": "lean",
    "created": "2026-12-01T21:30:03Z",
@@ -134,5 +153,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-01T21:30:03Z"
+ "updated": "2026-12-01T22:30:00Z"
 }
