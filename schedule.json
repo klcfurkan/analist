@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-01T22:52:39Z",
+ "updated": "2026-12-01T23:06:06Z",
  "moments": [
   {
    "id": "20261202T0030Z-AUD:lean1",
@@ -447,6 +447,14 @@
    "kind": "daily",
    "cluster": null,
    "at": "2026-12-08T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "daily:2026-12-09",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-09T07:00:00Z",
    "impact": null,
    "title": "Dagelijkse analyse"
   }
