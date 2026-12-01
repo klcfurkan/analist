@@ -879,6 +879,53 @@ def hourly_report(moment, now, h, cfg, next_event=None):
     return finalize(r)
 
 
+def lean_report(moment, now, cluster, hs, cfg):
+    """Advies vooraf (24/8/3/2/1 uur): per markt een BUY/SELL-keuze uit trend en momentum. Niet getest."""
+    tz = cfg["timezone"]
+    t = parse_iso(cluster["time"])
+    hrs = moment.get("hours")
+    hs = [h for h in hs if h]
+    r = {"id": moment["id"].replace(":", "_"), "kind": "lean", "moment": moment["id"], "created": iso(now),
+         "cluster": cluster["id"], "title": cluster["title"], "event_time": cluster["time"],
+         "impact": cluster["impact"], "hours": hrs}
+    when = f"{hrs} uur" if hrs else "kort"
+    if not hs:
+        r["conclusion"] = {"action": "NO TRADE", "direction": "neutraal", "probability": "n.v.t.",
+                           "headline": "Geen koersdata: geen advies."}
+        r.update(summary=[r["conclusion"]["headline"]], watch=[], reasons=[], uncertainties=[], changes_if=[],
+                 sections=[], missing=["Koersdata niet beschikbaar."], price=None)
+        return finalize(r)
+    main = hs[0]
+    head = " · ".join(f"{h['side']} {ins.INST_NAME.get(h['symbol'], h['symbol'])} ({h['strength']})" for h in hs)
+    r["conclusion"] = {"action": main["side"], "direction": "bullish" if main["side"] == "BUY" else "bearish",
+                       "probability": "laag", "headline": head}
+    sgn = lambda v: "" if v is None else ("+" if v > 0 else "−")
+    summ = [f"Advies {when} voor {cluster['title']} ({fmt_local(t, tz)}): {head}."]
+    secs = []
+    for h in hs:
+        sym = h["symbol"]
+        fp, fd = (lambda v, s=sym: ins.fmt_price(s, v)), (lambda v, s=sym: ins.fmt_dist(s, abs(v)) if v is not None else "n.b.")
+        summ.append(f"{ins.INST_NAME.get(sym, sym)}: trend uur {h['h1']}, dag {h['d1']}; laatste 4 uur "
+                    f"{sgn(h['chg_4h'])}{fd(h['chg_4h'])}." + (" Let op: " + " ".join(h["against"]) if h["against"] else ""))
+        secs.append({"title": f"Cijfers {sym}", "rows": [
+            ["Keuze", f"{h['side']} ({h['strength']})"], ["Koers", fp(h["price"])],
+            ["Trend uur / dag", f"{h['h1']} / {h['d1']}"],
+            ["RSI (uur)", f"{h['rsi']:.0f}" if h["rsi"] is not None else "n.b."],
+            ["Verandering 1u / 4u / 24u", " / ".join(f"{sgn(v)}{fd(v)}" for v in (h["chg_1h"], h["chg_4h"], h["chg_24h"]))],
+            ["Hoog / laag 24 uur", f"{fp(h['day_high'])} / {fp(h['day_low'])}"],
+            ["Normale beweging per uur", fd(h["atr_h1"])]]})
+    r["summary"] = summ
+    r["watch"] = []
+    r["reasons"] = ["Keuze = richting van de trend op de uur- en daggrafiek; bij gelijkspel beslissen de laatste 4 uur."]
+    r["uncertainties"] = ["Niet getest: deze keuze komt uit de trend, niet uit een terugtest. "
+                          "Het geteste plan blijft: instappen ná het cijfer (zie het spiekbriefje)."]
+    r["changes_if"] = ["Draait de trend, dan draait de keuze mee bij het volgende advies."]
+    r["sections"] = secs
+    r["missing"] = []
+    r["price"] = main["price"]
+    return finalize(r)
+
+
 def _base(kind, moment, now, cluster=None):
     return {"id": f"{moment['id'].replace(':', '_')}", "kind": kind, "moment": moment["id"],
             "created": iso(now), "cluster": cluster["id"] if cluster else None,
@@ -1166,6 +1213,11 @@ def notification(report, cfg):
     c = report["conclusion"]
     tz = cfg["timezone"]
     dot = "🔴" if report.get("impact") == "High" else ("🟠" if report.get("impact") else "📊")
+    if report["kind"] == "lean":
+        t = parse_iso(report["event_time"])
+        return (f"🧭 {report['hours']}u vooraf: {report['conclusion']['headline']}",
+                f"{report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}\n" + "\n".join(report["summary"][1:])
+                + "\nNiet getest. Om het cijfer geldt het spiekbriefje.")
     if report["kind"] == "hourly":
         return f"🕐 {report['conclusion']['headline']} ({fmt_local(parse_iso(report['created']), tz, False)})", \
             "\n".join(report["summary"][1:]) + "\nNiet getest als signaal."
@@ -1173,7 +1225,10 @@ def notification(report, cfg):
         title = "📊 Dagelijkse analyse XAU/USD"
     elif report["kind"] == "ready":
         t = parse_iso(report["event_time"])
-        title = f"⏱ Klaarzetten: {report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}"
+        fin = " · ".join(f"{ln['side'] or 'GEEN'} {ins.INST_NAME.get(ln['symbol'], ln['symbol'])}"
+                         for ln in report.get("lean") or [])
+        title = (f"⏱ Final advies: {fin} · {report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}" if fin else
+                 f"⏱ Klaarzetten: {report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}")
     elif report["kind"] == "warning":
         t = parse_iso(report["event_time"])
         mins = max(0, round((t - parse_iso(report["created"])).total_seconds() / 60))
@@ -1197,5 +1252,5 @@ def notification(report, cfg):
     if c["action"] != "NO TRADE":
         msg += f"\nRichting {c['direction_plain']} · zekerheid {c['probability']}"
     for ln in report.get("lean") or []:
-        msg += f"\nGedwongen keuze vooraf (niet getest): {ln['side'] or 'geen'} {ln['symbol']} ({ln['strength']})"
+        msg += f"\nFinal advies vooraf (niet getest): {ln['side'] or 'geen'} {ln['symbol']} ({ln['strength']})"
     return title, msg

@@ -78,3 +78,24 @@ class TestHourly(unittest.TestCase):
         self.assertEqual(r["conclusion"]["action"], h["side"])
         title, msg = analysis.notification(r, CFG)
         self.assertIn(h["side"], title)
+
+
+class TestLeanMoments(unittest.TestCase):
+    def test_lean_schedule_and_report(self):
+        from datetime import datetime, timedelta
+        from analyst.util import UTC, parse_iso
+        from tests.helpers import FakeMarket
+        raw = [{"title": "Non-Farm Employment Change", "country": "USD", "date": "2026-12-04T08:30:00-05:00",
+                "impact": "High", "forecast": "94K", "previous": "165K"}]
+        rel, _ = calendar.select(calendar.normalize(raw), CFG)
+        now = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
+        sched, cls = calendar.build_schedule({"relevant": rel}, CFG, now)
+        lean = [m for m in sched if m["kind"] == "lean"]
+        self.assertEqual(sorted(m["hours"] for m in lean), [1, 2, 3, 8, 24])
+        t = parse_iso(cls[0]["time"])
+        self.assertEqual(parse_iso(lean[0]["at"]), t - timedelta(hours=24))
+        mk = FakeMarket(now, [])
+        r = analysis.lean_report(lean[0], now, cls[0], [ins.hourly(mk, "XAUUSD")], CFG)
+        title, msg = analysis.notification(r, CFG)
+        self.assertTrue(title.startswith("🧭 24u vooraf"))
+        self.assertEqual(r["cluster"], cls[0]["id"])

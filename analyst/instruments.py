@@ -88,6 +88,8 @@ def context(market, sym, now=None):
             "missing": missing, "errors": list(market.errors), "notes": [], "source": sym}
 
 
+INST_NAME = {"XAUUSD": "goud", "BTCUSD": "BTC"}
+
 TREND_SCORE = {"omhoog": 1.0, "zijwaarts, licht omhoog": 0.5, "zijwaarts, licht omlaag": -0.5, "omlaag": -1.0}
 
 

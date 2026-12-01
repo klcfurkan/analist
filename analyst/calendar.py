@@ -93,7 +93,9 @@ def clusters(relevant):
 # ---------- planning ----------
 
 # hoe lang na het geplande moment een analyse nog zinvol is (minuten)
-GRACE = {"hourly": 20, "daily": 120, "warning": 25, "ready": 4, "post": 20, "confirm": 30, "eval": 90}
+LEAN_HOURS = (24, 8, 3, 2, 1)   # advies vooraf: zoveel uur voor elk rood event met een trade
+
+GRACE = {"lean": 20, "hourly": 20, "daily": 120, "warning": 25, "ready": 4, "post": 20, "confirm": 30, "eval": 90}
 
 
 def _is_speech(cluster):
@@ -137,6 +139,11 @@ def build_schedule(calendar, cfg, now):
         if high or speech:
             add("confirm", t + timedelta(minutes=45 if is_fomc else 30))
         add("eval", t + timedelta(minutes=60 if not is_fomc else 90))
+        if high and not speech and cfg.get("tactics", {}).get("lean_advice", True):
+            for hrs in LEAN_HOURS:
+                add(f"lean{hrs}", t - timedelta(hours=hrs))
+                moments[-1]["kind"] = "lean"
+                moments[-1]["hours"] = hrs
 
     # dagelijkse analyse
     d = cfg.get("daily_report", {})

@@ -110,6 +110,15 @@ def run_moment(m, cfg, st, now):
         note = (f"Volgende nieuws: {nxt['title']} om {fmt_local(parse_iso(nxt['time']), cfg['timezone'], False)}."
                 if nxt else None)
         report = analysis.hourly_report(m, now, h, cfg, note)
+    elif kind == "lean":
+        from . import instruments as ins
+        if cluster is None:
+            print(f"Cluster {m['cluster']} niet meer in de kalender; overgeslagen.")
+            return None
+        cur = cluster.get("currency", "USD")
+        syms = [ins.PAIRS[cur][0]] if cur != "USD" else \
+            ["XAUUSD"] + (["BTCUSD"] if cfg.get("tactics", {}).get("btc") else [])
+        report = analysis.lean_report(m, now, cluster, [ins.hourly(market, s) for s in syms], cfg)
     elif kind == "daily":
         ctx = analysis.build_context(market, now, cfg)
         today = local(now, cfg["timezone"]).date()

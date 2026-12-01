@@ -49,7 +49,7 @@ class TestCalendar(unittest.TestCase):
     def test_nfp_schedule(self):
         cal = cal_from(FIX)
         sched, cls = calendar.build_schedule(cal, CFG, dt("2026-11-29T12:00:00"))
-        nfp = [m for m in sched if m["cluster"] == "20261204T1330Z"]
+        nfp = [m for m in sched if m["cluster"] == "20261204T1330Z" and m["kind"] != "lean"]
         self.assertEqual({m["kind"]: m["at"] for m in nfp}, {
             "warning": "2026-12-04T13:00:00Z", "ready": "2026-12-04T13:25:00Z", "post": "2026-12-04T13:35:00Z",
             "confirm": "2026-12-04T14:00:00Z", "eval": "2026-12-04T14:30:00Z"})
