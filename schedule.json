@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-01T09:00:59Z",
+ "updated": "2026-12-01T09:14:17Z",
  "moments": [
+  {
+   "id": "20261201T0815Z-AUD:confirm",
+   "kind": "confirm",
+   "cluster": "20261201T0815Z-AUD",
+   "at": "2026-12-01T08:45:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: RBA Gov Bullock Speaks"
+  },
+  {
+   "id": "20261201T0815Z-AUD:eval",
+   "kind": "eval",
+   "cluster": "20261201T0815Z-AUD",
+   "at": "2026-12-01T09:15:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: RBA Gov Bullock Speaks"
+  },
   {
    "id": "20261201T1500Z:warning",
    "kind": "warning",
@@ -34,12 +50,92 @@
    "title": "ISM Manufacturing PMI + JOLTS Job Openings"
   },
   {
+   "id": "20261202T0030Z-AUD:warning",
+   "kind": "warning",
+   "cluster": "20261202T0030Z-AUD",
+   "at": "2026-12-02T00:00:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  {
+   "id": "20261202T0030Z-AUD:ready",
+   "kind": "ready",
+   "cluster": "20261202T0030Z-AUD",
+   "at": "2026-12-02T00:25:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  {
+   "id": "20261202T0030Z-AUD:post",
+   "kind": "post",
+   "cluster": "20261202T0030Z-AUD",
+   "at": "2026-12-02T00:35:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  {
+   "id": "20261202T0030Z-AUD:confirm",
+   "kind": "confirm",
+   "cluster": "20261202T0030Z-AUD",
+   "at": "2026-12-02T01:00:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  {
+   "id": "20261202T0030Z-AUD:eval",
+   "kind": "eval",
+   "cluster": "20261202T0030Z-AUD",
+   "at": "2026-12-02T01:30:00Z",
+   "impact": "High",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  {
+   "id": "20261202T0730Z-CHF:warning",
+   "kind": "warning",
+   "cluster": "20261202T0730Z-CHF",
+   "at": "2026-12-02T07:00:00Z",
+   "impact": "High",
+   "title": "🇨🇭 CHF: CPI m/m"
+  },
+  {
    "id": "daily:2026-12-02",
    "kind": "daily",
    "cluster": null,
    "at": "2026-12-02T07:00:00Z",
    "impact": null,
    "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "20261202T0730Z-CHF:ready",
+   "kind": "ready",
+   "cluster": "20261202T0730Z-CHF",
+   "at": "2026-12-02T07:25:00Z",
+   "impact": "High",
+   "title": "🇨🇭 CHF: CPI m/m"
+  },
+  {
+   "id": "20261202T0730Z-CHF:post",
+   "kind": "post",
+   "cluster": "20261202T0730Z-CHF",
+   "at": "2026-12-02T07:35:00Z",
+   "impact": "High",
+   "title": "🇨🇭 CHF: CPI m/m"
+  },
+  {
+   "id": "20261202T0730Z-CHF:confirm",
+   "kind": "confirm",
+   "cluster": "20261202T0730Z-CHF",
+   "at": "2026-12-02T08:00:00Z",
+   "impact": "High",
+   "title": "🇨🇭 CHF: CPI m/m"
+  },
+  {
+   "id": "20261202T0730Z-CHF:eval",
+   "kind": "eval",
+   "cluster": "20261202T0730Z-CHF",
+   "at": "2026-12-02T08:30:00Z",
+   "impact": "High",
+   "title": "🇨🇭 CHF: CPI m/m"
   },
   {
    "id": "daily:2026-12-03",
@@ -90,12 +186,28 @@
    "title": "Dagelijkse analyse"
   },
   {
+   "id": "20261204T1330Z-CAD:warning",
+   "kind": "warning",
+   "cluster": "20261204T1330Z-CAD",
+   "at": "2026-12-04T13:00:00Z",
+   "impact": "High",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change"
+  },
+  {
    "id": "20261204T1330Z:warning",
    "kind": "warning",
    "cluster": "20261204T1330Z",
    "at": "2026-12-04T13:00:00Z",
    "impact": "High",
    "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1330Z-CAD:ready",
+   "kind": "ready",
+   "cluster": "20261204T1330Z-CAD",
+   "at": "2026-12-04T13:25:00Z",
+   "impact": "High",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change"
   },
   {
    "id": "20261204T1330Z:ready",
@@ -106,6 +218,14 @@
    "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
   },
   {
+   "id": "20261204T1330Z-CAD:post",
+   "kind": "post",
+   "cluster": "20261204T1330Z-CAD",
+   "at": "2026-12-04T13:35:00Z",
+   "impact": "High",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change"
+  },
+  {
    "id": "20261204T1330Z:post",
    "kind": "post",
    "cluster": "20261204T1330Z",
@@ -114,12 +234,28 @@
    "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
   },
   {
+   "id": "20261204T1330Z-CAD:confirm",
+   "kind": "confirm",
+   "cluster": "20261204T1330Z-CAD",
+   "at": "2026-12-04T14:00:00Z",
+   "impact": "High",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change"
+  },
+  {
    "id": "20261204T1330Z:confirm",
    "kind": "confirm",
    "cluster": "20261204T1330Z",
    "at": "2026-12-04T14:00:00Z",
    "impact": "High",
    "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m"
+  },
+  {
+   "id": "20261204T1330Z-CAD:eval",
+   "kind": "eval",
+   "cluster": "20261204T1330Z-CAD",
+   "at": "2026-12-04T14:30:00Z",
+   "impact": "High",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change"
   },
   {
    "id": "20261204T1330Z:eval",

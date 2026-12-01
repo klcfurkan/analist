@@ -1,9 +1,54 @@
 {
- "tried": "2026-12-01T08:07:58Z",
- "fetched": "2026-12-01T08:07:58Z",
+ "tried": "2026-12-01T09:14:17Z",
+ "fetched": "2026-12-01T09:14:17Z",
  "error": null,
  "source": "Forex Factory (weekfeed)",
  "relevant": [
+  {
+   "id": "fbed36f67f",
+   "title": "BOJ Gov Ueda Speaks",
+   "country": "JPY",
+   "impact": "High",
+   "time": "2026-11-30T01:05:00Z",
+   "forecast": "",
+   "previous": "",
+   "forecast_v": null,
+   "previous_v": null,
+   "unit": "",
+   "key": "other",
+   "group": "overig",
+   "rank": 30
+  },
+  {
+   "id": "692ddcd1a9",
+   "title": "GDP m/m",
+   "country": "CAD",
+   "impact": "High",
+   "time": "2026-11-30T13:30:00Z",
+   "forecast": "-0.1%",
+   "previous": "0.0%",
+   "forecast_v": -0.1,
+   "previous_v": 0.0,
+   "unit": "%",
+   "key": "f_gdp",
+   "group": "groei",
+   "rank": 75
+  },
+  {
+   "id": "097ed037c9",
+   "title": "RBA Gov Bullock Speaks",
+   "country": "AUD",
+   "impact": "High",
+   "time": "2026-12-01T08:15:00Z",
+   "forecast": "",
+   "previous": "",
+   "forecast_v": null,
+   "previous_v": null,
+   "unit": "",
+   "key": "other",
+   "group": "overig",
+   "rank": 30
+  },
   {
    "id": "c220968cd5",
    "title": "ISM Manufacturing PMI",
@@ -33,6 +78,36 @@
    "key": "jolts",
    "group": "arbeidsmarkt",
    "rank": 65
+  },
+  {
+   "id": "139b1c5ed2",
+   "title": "GDP q/q",
+   "country": "AUD",
+   "impact": "High",
+   "time": "2026-12-02T00:30:00Z",
+   "forecast": "0.5%",
+   "previous": "0.4%",
+   "forecast_v": 0.5,
+   "previous_v": 0.4,
+   "unit": "%",
+   "key": "gdp",
+   "group": "groei",
+   "rank": 75
+  },
+  {
+   "id": "3f2c78f515",
+   "title": "CPI m/m",
+   "country": "CHF",
+   "impact": "High",
+   "time": "2026-12-02T07:30:00Z",
+   "forecast": "-0.2%",
+   "previous": "0.2%",
+   "forecast_v": -0.2,
+   "previous_v": 0.2,
+   "unit": "%",
+   "key": "cpi_mm",
+   "group": "inflatie",
+   "rank": 95
   },
   {
    "id": "f3746451d0",
@@ -65,6 +140,21 @@
    "rank": 100
   },
   {
+   "id": "2186141ff4",
+   "title": "Unemployment Rate",
+   "country": "CAD",
+   "impact": "High",
+   "time": "2026-12-04T13:30:00Z",
+   "forecast": "6.7%",
+   "previous": "6.7%",
+   "forecast_v": 6.7,
+   "previous_v": 6.7,
+   "unit": "%",
+   "key": "unemployment",
+   "group": "arbeidsmarkt",
+   "rank": 90
+  },
+  {
    "id": "6245596e76",
    "title": "Unemployment Rate",
    "country": "USD",
@@ -93,6 +183,21 @@
    "key": "ahe_mm",
    "group": "arbeidsmarkt",
    "rank": 85
+  },
+  {
+   "id": "27c235bdb4",
+   "title": "Employment Change",
+   "country": "CAD",
+   "impact": "High",
+   "time": "2026-12-04T13:30:00Z",
+   "forecast": "19.2K",
+   "previous": "-4.7K",
+   "forecast_v": 19.2,
+   "previous_v": -4.7,
+   "unit": "K",
+   "key": "f_employment",
+   "group": "arbeidsmarkt",
+   "rank": 80
   },
   {
    "id": "67d503da02",
