@@ -69,6 +69,8 @@ def actuals_for(events, release_time, fetch=fetch_bls):
 
     specs = {}
     for e in events:
+        if e.get("country", "USD") != "USD":
+            continue   # BLS levert alleen Amerikaanse cijfers (Zwitserse CPI heet ook 'CPI m/m')
         info = ev.classify(e["title"])
         if info["bls"]:
             specs[e["id"]] = info["bls"]
