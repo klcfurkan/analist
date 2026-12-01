@@ -1,0 +1,82 @@
+{
+ "id": "20261201T0815Z-AUD_confirm",
+ "kind": "confirm",
+ "moment": "20261201T0815Z-AUD:confirm",
+ "created": "2026-12-01T09:14:34Z",
+ "cluster": "20261201T0815Z-AUD",
+ "title": "🇦🇺 AUD: RBA Gov Bullock Speaks",
+ "event_time": "2026-12-01T08:15:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bullish",
+  "probability": "n.v.t.",
+  "opportunity": "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen.",
+  "headline": "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen.",
+  "label": "Niet handelen",
+  "direction_plain": "omhoog"
+ },
+ "summary": [
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory.",
+  "AUDUSD bewoog sinds de publicatie 9 pips omhoog (±2,0× een normale kwartierbeweging).",
+  "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "bullish",
+  "headline": "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen.",
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 15% van je saldo van €101,36. Na 6 verliezen op rij is er nog €11,36 over."
+  ],
+  "bias_reasons": [],
+  "note": "Later instappen gaf in de terugtest verlies."
+ },
+ "reasons": [
+  "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen."
+ ],
+ "uncertainties": [],
+ "changes_if": [],
+ "sections": [
+  {
+   "title": "Koersreactie AUDUSD",
+   "rows": [
+    [
+     "Koers vlak vóór publicatie",
+     "0,66445"
+    ],
+    [
+     "Nu",
+     "0,66531"
+    ],
+    [
+     "Beweging",
+     "9 pips omhoog"
+    ],
+    [
+     "High / low sinds publicatie",
+     "0,66575 / 0,66406"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "di 1 dec 09:15 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 RBA Gov Bullock Speaks",
+     "verwacht n.b. · vorig n.b."
+    ]
+   ],
+   "text": [
+    "RBA Gov Bullock Speaks: Geen vaste regel voor dit event. Het systeem kijkt alleen naar de prijsreactie."
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.66531,
+ "signal": null
+}

@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261201T0815Z-AUD_confirm",
+   "kind": "confirm",
+   "created": "2026-12-01T09:14:34Z",
+   "title": "🇦🇺 AUD: RBA Gov Bullock Speaks",
+   "impact": "High",
+   "event_time": "2026-12-01T08:15:00Z",
+   "cluster": "20261201T0815Z-AUD",
+   "action": "NO TRADE",
+   "direction": "bullish",
+   "probability": "n.v.t.",
+   "headline": "Instap volgens plan was om 09:15, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 09:30. Nu nog instappen: niet doen.",
+   "label": "Niet handelen",
+   "direction_plain": "omhoog",
+   "summary": [
+    "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory."
+   ],
+   "signal": null
+  },
+  {
    "id": "daily_2026-12-01",
    "kind": "daily",
    "created": "2026-12-01T07:01:41Z",
@@ -39,5 +58,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-01T07:01:41Z"
+ "updated": "2026-12-01T09:14:34Z"
 }
