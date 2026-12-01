@@ -541,7 +541,7 @@ function accountCard(){
 }
 function btCard(){
   const b = S.bt; if (!b) return "";
-  const icon = {ja:"✅", nee:"❌", loopt:"⏳"};
+  const icon = {ja:"✅", nee:"❌", loopt:"⏳", voorwaarde:"⚠️"};
   const r = v => v == null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + "R";
   return `<section class="card"><h2>Waarop de adviezen gebaseerd zijn</h2>
     <p class="small muted">Terugtest ${esc(b.period_news)}. ${esc(b.rules_news)} R = winst gedeeld door je risico per trade (+1R ≈ evenveel gewonnen als geriskeerd).</p>
