@@ -1,6 +1,6 @@
 {
- "tried": "2026-12-01T11:27:07Z",
- "fetched": "2026-12-01T11:27:07Z",
+ "tried": "2026-12-01T12:32:48Z",
+ "fetched": "2026-12-01T12:32:48Z",
  "error": null,
  "source": "Forex Factory (weekfeed)",
  "relevant": [
@@ -17,7 +17,10 @@
    "unit": "",
    "key": "other",
    "group": "overig",
-   "rank": 30
+   "rank": 30,
+   "plain": "",
+   "polarity": 0,
+   "bounds": null
   },
   {
    "id": "692ddcd1a9",
@@ -32,7 +35,16 @@
    "unit": "%",
    "key": "f_gdp",
    "group": "groei",
-   "rank": 75
+   "rank": 75,
+   "plain": "de economische groei",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": -0.2,
+    "hi_v": 0.0,
+    "lo": "-0,2%",
+    "hi": "0,0%",
+    "between": "precies -0,1%"
+   }
   },
   {
    "id": "097ed037c9",
@@ -47,7 +59,10 @@
    "unit": "",
    "key": "other",
    "group": "overig",
-   "rank": 30
+   "rank": 30,
+   "plain": "",
+   "polarity": 0,
+   "bounds": null
   },
   {
    "id": "c220968cd5",
@@ -62,7 +77,16 @@
    "unit": "",
    "key": "ism_mfg",
    "group": "groei",
-   "rank": 70
+   "rank": 70,
+   "plain": "de stemming in de industrie",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 54.0,
+    "hi_v": 56.0,
+    "lo": "54,0",
+    "hi": "56,0",
+    "between": "tussen 54,1 en 55,9"
+   }
   },
   {
    "id": "4b9e47d442",
@@ -77,7 +101,16 @@
    "unit": "M",
    "key": "jolts",
    "group": "arbeidsmarkt",
-   "rank": 65
+   "rank": 65,
+   "plain": "het aantal vacatures",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 7.24,
+    "hi_v": 7.64,
+    "lo": "7,24M",
+    "hi": "7,64M",
+    "between": "tussen 7,25M en 7,63M"
+   }
   },
   {
    "id": "139b1c5ed2",
@@ -92,7 +125,16 @@
    "unit": "%",
    "key": "gdp",
    "group": "groei",
-   "rank": 75
+   "rank": 75,
+   "plain": "de economische groei",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 0.4,
+    "hi_v": 0.6,
+    "lo": "0,4%",
+    "hi": "0,6%",
+    "between": "precies 0,5%"
+   }
   },
   {
    "id": "3f2c78f515",
@@ -107,7 +149,16 @@
    "unit": "%",
    "key": "cpi_mm",
    "group": "inflatie",
-   "rank": 95
+   "rank": 95,
+   "plain": "de inflatie (prijsstijging per maand)",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": -0.3,
+    "hi_v": -0.1,
+    "lo": "-0,3%",
+    "hi": "-0,1%",
+    "between": "precies -0,2%"
+   }
   },
   {
    "id": "f3746451d0",
@@ -122,7 +173,16 @@
    "unit": "",
    "key": "ism_srv",
    "group": "groei",
-   "rank": 70
+   "rank": 70,
+   "plain": "de stemming in de dienstensector",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 53.6,
+    "hi_v": 55.6,
+    "lo": "53,6",
+    "hi": "55,6",
+    "between": "tussen 53,7 en 55,5"
+   }
   },
   {
    "id": "d4ef8dad65",
@@ -137,7 +197,16 @@
    "unit": "K",
    "key": "nfp",
    "group": "arbeidsmarkt",
-   "rank": 100
+   "rank": 100,
+   "plain": "het aantal nieuwe banen in de VS",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 81,
+    "hi_v": 107,
+    "lo": "81K",
+    "hi": "107K",
+    "between": "tussen 82K en 106K"
+   }
   },
   {
    "id": "2186141ff4",
@@ -152,7 +221,16 @@
    "unit": "%",
    "key": "unemployment",
    "group": "arbeidsmarkt",
-   "rank": 90
+   "rank": 90,
+   "plain": "de werkloosheid",
+   "polarity": -1,
+   "bounds": {
+    "lo_v": 6.6,
+    "hi_v": 6.8,
+    "lo": "6,6%",
+    "hi": "6,8%",
+    "between": "precies 6,7%"
+   }
   },
   {
    "id": "6245596e76",
@@ -167,7 +245,16 @@
    "unit": "%",
    "key": "unemployment",
    "group": "arbeidsmarkt",
-   "rank": 90
+   "rank": 90,
+   "plain": "de werkloosheid",
+   "polarity": -1,
+   "bounds": {
+    "lo_v": 4.0,
+    "hi_v": 4.2,
+    "lo": "4,0%",
+    "hi": "4,2%",
+    "between": "precies 4,1%"
+   }
   },
   {
    "id": "7ebc3fa96c",
@@ -182,7 +269,16 @@
    "unit": "%",
    "key": "ahe_mm",
    "group": "arbeidsmarkt",
-   "rank": 85
+   "rank": 85,
+   "plain": "de loonstijging",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 0.2,
+    "hi_v": 0.4,
+    "lo": "0,2%",
+    "hi": "0,4%",
+    "between": "precies 0,3%"
+   }
   },
   {
    "id": "27c235bdb4",
@@ -197,7 +293,16 @@
    "unit": "K",
    "key": "f_employment",
    "group": "arbeidsmarkt",
-   "rank": 80
+   "rank": 80,
+   "plain": "de banengroei",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 14.2,
+    "hi_v": 24.2,
+    "lo": "14,2K",
+    "hi": "24,2K",
+    "between": "tussen 14,3K en 24,1K"
+   }
   },
   {
    "id": "67d503da02",
@@ -212,7 +317,10 @@
    "unit": "%",
    "key": "uom_infl",
    "group": "inflatie",
-   "rank": 55
+   "rank": 55,
+   "plain": "de inflatieverwachting van consumenten",
+   "polarity": 1,
+   "bounds": null
   },
   {
    "id": "2343af515a",
@@ -227,7 +335,16 @@
    "unit": "",
    "key": "uom_sent",
    "group": "sentiment",
-   "rank": 50
+   "rank": 50,
+   "plain": "het consumentenvertrouwen",
+   "polarity": 1,
+   "bounds": {
+    "lo_v": 51.4,
+    "hi_v": 55.4,
+    "lo": "51,4",
+    "hi": "55,4",
+    "between": "tussen 51,5 en 55,3"
+   }
   }
  ],
  "context": [
@@ -244,7 +361,10 @@
    "unit": "",
    "key": "other",
    "group": "overig",
-   "rank": 30
+   "rank": 30,
+   "plain": "",
+   "polarity": 0,
+   "bounds": null
   },
   {
    "id": "73496e6ad4",
@@ -259,7 +379,10 @@
    "unit": "",
    "key": "other",
    "group": "overig",
-   "rank": 30
+   "rank": 30,
+   "plain": "",
+   "polarity": 0,
+   "bounds": null
   }
  ]
 }
