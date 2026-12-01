@@ -43,6 +43,10 @@ def normalize(raw_events):
             "time": iso(t), "forecast": e.get("forecast", ""), "previous": e.get("previous", ""),
             "forecast_v": fval, "previous_v": pval, "unit": unit or punit,
             "key": info["key"], "group": info["group"], "rank": info["rank"],
+            "plain": info["plain"] if info["key"] != "other" else "", "polarity": info["polarity"],
+            # grenzen zoals in het plan: rood = kleinere afwijking telt al
+            "bounds": ev.bounds(title, e.get("forecast", ""), fval, unit or punit,
+                                ev.RED_FACTOR if e.get("impact") == "High" else 1.0),
         })
     out.sort(key=lambda x: (x["time"], -x["rank"]))
     return out
