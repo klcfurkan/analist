@@ -597,14 +597,25 @@ def _conditions(cluster, factor=1.0):
     info = ev.classify(p["title"])
     numeric = bool(info["polarity"] and p["forecast_v"] is not None and info["threshold"])
     if numeric:
+        import math
         f, th, u = p["forecast_v"], info["threshold"] * factor, p["unit"]
-        lo, hi = ev.fmt_value(f - th, u), ev.fmt_value(f + th, u)
+        # grenzen afronden naar de nauwkeurigheid waarmee het cijfer gepubliceerd wordt (naar buiten toe),
+        # zodat er nooit twee keer hetzelfde getal staat en 'gelijk aan de verwachting' altijd 'niets doen' is
+        raw = (p.get("forecast") or "").replace(",", "")
+        dec = len(raw.split(".")[1].rstrip("%KMBT")) if "." in raw else 0
+        step = 10 ** -dec
+        hi_v = round(max(math.ceil(round((f + th) / step, 6)) * step, f + step), dec)
+        lo_v = round(min(math.floor(round((f - th) / step, 6)) * step, f - step), dec)
+        fmt = lambda v: f"{v:.{dec}f}".replace(".", ",") + u
+        lo, hi = fmt(lo_v), fmt(hi_v)
         name = p["title"]   # noem het cijfer bij naam: er kunnen er meer tegelijk uitkomen
         if info["polarity"] > 0:   # hoger = slecht voor goud
             bull, bear = f"{name} ≤ {lo} is", f"{name} ≥ {hi} is"
         else:
             bull, bear = f"{name} ≥ {hi} is", f"{name} ≤ {lo} is"
-        between = f"tussen {lo} en {hi}"
+        inner_lo, inner_hi = round(lo_v + step, dec), round(hi_v - step, dec)
+        between = (f"precies {fmt(inner_lo)}" if inner_lo == inner_hi else
+                   f"tussen {fmt(inner_lo)} en {fmt(inner_hi)}")
     elif info["group"] == ev.FED:
         bull, bear, between = "de Fed een milde toon aanslaat", "de Fed een strenge toon aanslaat", None
     else:
