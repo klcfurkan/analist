@@ -1,0 +1,281 @@
+{
+ "id": "20261201T1500Z_ready",
+ "kind": "ready",
+ "moment": "20261201T1500Z:ready",
+ "created": "2026-12-01T14:56:00Z",
+ "cluster": "20261201T1500Z",
+ "title": "ISM Manufacturing PMI + JOLTS Job Openings",
+ "event_time": "2026-12-01T15:00:00Z",
+ "impact": "Medium",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie: de richting hangt af van de uitkomst en spreads zijn rond de publicatie het hoogst.",
+  "headline": "Wacht de cijfers af. Daarna volgt een beoordeling.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 4 minuten (16:00) komt de stemming in de industrie (ISM Manufacturing PMI).",
+  "Verwacht: 55.0. Vorige keer: 55.5.",
+  "Valt het cijfer hoger uit dan verwacht, dan is dat meestal slecht voor goud; lager dan verwacht is meestal goed voor goud.",
+  "Goud beweegt vandaag al meer dan op een gemiddelde dag: reacties kunnen grillig zijn.",
+  "Advies: nog niet handelen. Vlak na de cijfers is de koers grillig en de spread hoog. De beoordeling volgt om 16:05."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "rond getal $3.650",
+   "price": 3650.0,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "top Aziatische sessie",
+   "price": 3646.30811,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "recente top",
+   "price": 3636.23141,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.625",
+   "price": 3625.0,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "neutraal",
+  "score": -0.5,
+  "bias_reasons": [
+   "Trend korte termijn: zijwaarts, licht omhoog.",
+   "Trend lange termijn: omlaag."
+  ],
+  "time": "16:00",
+  "steps": [],
+  "headline": "Om 16:00: oranje nieuws, alleen ter info. Advies: niet handelen. In de terugtest (mei–nov 2026, 33 trades) gaf oranje nieuws bij elke aanpak verlies.",
+  "note": "Wil je toch meekijken: valt het cijfer duidelijk hoger uit dan verwacht, dan zakt goud meestal iets; lager dan verwacht, dan stijgt het meestal iets. De bewegingen zijn vaak te klein voor de spread.",
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 15% van je saldo van €101,36. Na 6 verliezen op rij is er nog €11,36 over."
+  ],
+  "between": null,
+  "price_ref": 3644.71334
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst.",
+  "Goud beweegt vandaag al meer dan op een gemiddelde dag: reacties kunnen grillig zijn. (dagrange 1,1× ATR D1)"
+ ],
+ "uncertainties": [
+  "Revisies van eerdere cijfers en onderliggende details kunnen de reactie bepalen.",
+  "Rond de publicatie kunnen spreads sterk oplopen en kan slippage optreden."
+ ],
+ "changes_if": [
+  "Na de publicatie: zie de scenario's hieronder; de beoordeling op T+5 vergelijkt het werkelijke cijfer met de verwachting en kijkt of goud de verwachte kant op beweegt."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "di 1 dec 16:00 (Nederlandse tijd)"
+    ],
+    [
+     "🟠 ISM Manufacturing PMI",
+     "verwacht 55.0 · vorig 55.5"
+    ],
+    [
+     "🟠 JOLTS Job Openings",
+     "verwacht 7.44M · vorig 7.52M"
+    ]
+   ],
+   "text": [
+    "ISM Manufacturing PMI: Inkoopmanagersindex industrie (boven 50 = groei).",
+    "JOLTS Job Openings: Aantal openstaande vacatures (in miljoenen). Krappere arbeidsmarkt → meestal negatief voor goud."
+   ]
+  },
+  {
+   "title": "Scenario's",
+   "cards": [
+    {
+     "title": "Hoger dan verwacht (≥ 56,0)",
+     "text": "Meestal sterkere dollar → bearish voor goud. SELL pas overwegen als goud na de publicatie daalt en onder recente top · $3.636,23 blijft, en de beweging op T+5/T+30 standhoudt."
+    },
+    {
+     "title": "Lager dan verwacht (≤ 54,0)",
+     "text": "Meestal zwakkere dollar → bullish voor goud. BUY pas overwegen als goud na de publicatie stijgt en boven top Aziatische sessie · $3.646,31 blijft, en de beweging op T+5/T+30 standhoudt."
+    },
+    {
+     "title": "In lijn (54,0 – 56,0)",
+     "text": "Weinig verrassing. De reactie hangt dan af van details (revisies, onderliggende cijfers) en is vaak kort en grillig → waarschijnlijk NO TRADE."
+    },
+    {
+     "title": "Overige cijfers tegelijk",
+     "text": "JOLTS Job Openings (verwacht 7.44M): hoger → bearish, lager → bullish voor goud. Als de cijfers elkaar tegenspreken, is de reactie vaak grillig."
+    },
+    {
+     "title": "Verwachting t.o.v. vorige keer",
+     "text": "De markt verwacht een daling ten opzichte van vorige keer (55.5 → 55.0). Dat is deels al in de prijs verwerkt; alleen een afwijking van de verwachting telt."
+    }
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.644,71"
+    ],
+    [
+     "Sinds vannacht",
+     "+0,68%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "-0,29%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+2,17%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "zijwaarts, licht omhoog"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$18 / $78"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0897"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "+0,00% / -0,86%"
+    ],
+    [
+     "Rente 2-jaars (2026-11-30)",
+     "4,74% (+0,11 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars (2026-11-30)",
+     "4,93% (+0,01 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars reëel (2026-11-30)",
+     "2,78% (+0,01 in 5 dagen)"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal stabiel. (EUR/USD +0,00%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "De reële 10-jaarsrente is in 5 dagen vrijwel gelijk. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.643,71 / $3.644,53 / $3.642,81"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.700,98 / $3.866,57 / $4.259,50"
+    ],
+    [
+     "RSI 14 (H1)",
+     "51"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$8,50 / $17,56 / $77,57"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "1,1×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "-0,5× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.677,28 / $3.588,60"
+    ],
+    [
+     "High / low gisteren",
+     "$3.700,96 / $3.609,20"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.646,31 / $3.588,60"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "top Aziatische sessie · $3.646,31 (+$1,59, 0,1× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "rond getal $3.650 (+$5,29, 0,3× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "recente top · $3.656,71 (+$11,99, 0,7× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "recente top · $3.636,23 (−$8,48, 0,5× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "rond getal $3.625 (−$19,71, 1,1× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "laagste punt gisteren · $3.609,20 (−$35,52, 2,0× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Relevant nieuws",
+   "collapsed": true,
+   "links": [
+    {
+     "t": "Estonia's border shutdown with Russia poses dilemma for families",
+     "u": "https://www.bbc.co.uk/news/articles/ck0531v1551yo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796076204,
+     "cat": "economie"
+    }
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 3644.71334
+}
