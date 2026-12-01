@@ -190,5 +190,15 @@
       "digits": 5,
       "spread": 0.00034
     }
-  }
+  },
+  "hourly": [
+    {
+      "symbol": "USDCHF",
+      "date": "2026-12-02",
+      "from": "04:00",
+      "until": "08:00",
+      "ignore_quiet": true
+    }
+  ],
+  "_hourly": "Uuranalyses: elk heel uur van 'from' t/m 'until' (NL-tijd) een BUY/SELL-keuze voor 'symbol'. ignore_quiet = melding ook in de stille uren. Keuze uit trend en momentum, niet getest als signaal."
 }

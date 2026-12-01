@@ -93,7 +93,7 @@ def clusters(relevant):
 # ---------- planning ----------
 
 # hoe lang na het geplande moment een analyse nog zinvol is (minuten)
-GRACE = {"daily": 120, "warning": 25, "ready": 4, "post": 20, "confirm": 30, "eval": 90}
+GRACE = {"hourly": 20, "daily": 120, "warning": 25, "ready": 4, "post": 20, "confirm": 30, "eval": 90}
 
 
 def _is_speech(cluster):
@@ -150,6 +150,19 @@ def build_schedule(calendar, cfg, now):
             at = datetime(day.year, day.month, day.day, hh, mm, tzinfo=ZoneInfo(tz)).astimezone(UTC)
             moments.append({"id": f"daily:{day.isoformat()}", "kind": "daily", "cluster": None,
                             "at": iso(at), "impact": None, "title": "Dagelijkse analyse"})
+
+    # uuranalyses op verzoek (config 'hourly')
+    for h in cfg.get("hourly", []):
+        try:
+            day = datetime.fromisoformat(h["date"]).date()
+            h0, h1 = (int(x.split(":")[0]) for x in (h["from"], h["until"]))
+        except (KeyError, ValueError):
+            continue
+        for hh in range(h0, h1 + 1):
+            at = datetime(day.year, day.month, day.day, hh, 0, tzinfo=ZoneInfo(tz)).astimezone(UTC)
+            moments.append({"id": f"hourly:{h['symbol']}:{day.isoformat()}T{hh:02d}", "kind": "hourly",
+                            "cluster": None, "symbol": h["symbol"], "ignore_quiet": h.get("ignore_quiet", False),
+                            "at": iso(at), "impact": None, "title": f"Uuranalyse {h['symbol']}"})
 
     # alleen momenten die nog kunnen komen (of binnen hun marge vallen)
     keep = []

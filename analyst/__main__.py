@@ -102,7 +102,15 @@ def run_moment(m, cfg, st, now):
     market = Market.from_cfg(cfg)
     kind = m["kind"]
 
-    if kind == "daily":
+    if kind == "hourly":
+        from . import instruments as ins
+        h = ins.hourly(market, m["symbol"], )
+        nxt = next((c for c in cls if c.get("currency") and ins.PAIRS.get(c["currency"], [None])[0] == m["symbol"]
+                    and parse_iso(c["time"]) > now), None)
+        note = (f"Volgende nieuws: {nxt['title']} om {fmt_local(parse_iso(nxt['time']), cfg['timezone'], False)}."
+                if nxt else None)
+        report = analysis.hourly_report(m, now, h, cfg, note)
+    elif kind == "daily":
         ctx = analysis.build_context(market, now, cfg)
         today = local(now, cfg["timezone"]).date()
         todays = [c for c in cls if local(parse_iso(c["time"]), cfg["timezone"]).date() == today]
@@ -176,14 +184,14 @@ def run_moment(m, cfg, st, now):
     return report
 
 
-def notify_report(report, cfg, published=True):
+def notify_report(report, cfg, published=True, force=False):
     """Melding pas sturen als het rapport online staat; anders wijst de link naar niets."""
     if not report:
         return
     kind = report["kind"]
     n = cfg.get("notifications", {})
     wants = n.get(kind, True) and (report.get("impact") != "Medium" or n.get("medium_events", True))
-    if wants and notify.quiet(now_utc(), cfg):
+    if wants and not force and notify.quiet(now_utc(), cfg):
         print(f"Stille uren: geen melding voor {report['id']} (wel op het dashboard).")
         wants = False
     if not wants:
@@ -289,7 +297,7 @@ def cmd_window():
                 report = None
             mark_done(st, m, now_utc(), report)
             ok = st.publish(f"Analyse {m['id']}")
-            notify_report(report, cfg, published=ok)
+            notify_report(report, cfg, published=ok, force=m.get("ignore_quiet", False))
             done = st.read("done.json", {}) or {}
         nxt = calendar.upcoming(schedule, done, now_utc(), HORIZON_MIN)
         if not nxt and not calendar.due(schedule, done, now_utc()):

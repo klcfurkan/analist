@@ -275,7 +275,7 @@ const LAND = {EUR:"Eurozone", GBP:"VK", JPY:"Japan", CAD:"Canada", AUD:"Australi
 const PAIR = {EUR:"EURUSD", GBP:"GBPUSD", JPY:"USDJPY", CAD:"USDCAD", AUD:"AUDUSD", NZD:"NZDUSD", CHF:"USDCHF"};
 const INST = {XAUUSD:"Goud", BTCUSD:"BTC"};
 const instName = sym => INST[sym] || sym;
-const KIND = {daily:"Dagelijkse analyse", warning:"Voorbeschouwing", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging", eval:"Evaluatie"};
+const KIND = {hourly:"Uuranalyse", daily:"Dagelijkse analyse", warning:"Voorbeschouwing", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging", eval:"Evaluatie"};
 const LABEL = {BUY:"Kopen", SELL:"Verkopen", "NO TRADE":"Niet handelen"};
 const advCls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
 const hold = () => (S.cfg && S.cfg.tactics && S.cfg.tactics.news_entry_hold_minutes) || 15;
@@ -758,8 +758,8 @@ async function vReport(id){
 }
 
 // ---------------------------------------------------------------- rapporten, agenda, uitleg
-const FILTERS = {alle:"Alle", plan:"Plannen", na:"Na de cijfers", dag:"Dagelijks"};
-const fmatch = (r, f) => f === "alle" || (f === "plan" && ["warning", "ready"].includes(r.kind)) || (f === "na" && ["post", "confirm"].includes(r.kind)) || (f === "dag" && r.kind === "daily");
+const FILTERS = {alle:"Alle", uur:"Uuranalyses", plan:"Plannen", na:"Na de cijfers", dag:"Dagelijks"};
+const fmatch = (r, f) => f === "alle" || (f === "plan" && ["warning", "ready"].includes(r.kind)) || (f === "na" && ["post", "confirm"].includes(r.kind)) || (f === "dag" && r.kind === "daily") || (f === "uur" && r.kind === "hourly");
 window.setFilter = f => { S.filter = f; render(); };
 function vReports(){
   const rs = reports().filter(r => r.kind !== "eval" && fmatch(r, S.filter));

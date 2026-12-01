@@ -59,3 +59,22 @@ class TestLean(unittest.TestCase):
         self.assertEqual(ins.lean(None, "USDCHF", "zijwaarts, licht omhoog", "omlaag")["side"], "SELL")
         self.assertEqual(ins.lean(None, "USDCHF", "zijwaarts, licht omhoog", "omlaag")["strength"], "zwak")
         self.assertIsNone(ins.lean(None, "BTCUSD", "omhoog", "omlaag")["side"])
+
+
+class TestHourly(unittest.TestCase):
+    def test_schedule_and_report(self):
+        from datetime import timedelta
+        from analyst.util import UTC
+        from datetime import datetime
+        from tests.helpers import FakeMarket
+        now = datetime(2026, 12, 2, 2, 30, tzinfo=UTC)
+        sched, _ = calendar.build_schedule({"relevant": []}, CFG, now)
+        hs = [m for m in sched if m["kind"] == "hourly"]
+        self.assertEqual([m["at"][11:16] for m in hs], ["03:00", "04:00", "05:00", "06:00", "07:00"])  # 04-08 NL
+        mk = FakeMarket(now, [])
+        h = ins.hourly(mk, "XAUUSD")
+        self.assertIn(h["side"], ("BUY", "SELL"))
+        r = analysis.hourly_report(hs[0] | {"symbol": "XAUUSD"}, now, h, CFG)
+        self.assertEqual(r["conclusion"]["action"], h["side"])
+        title, msg = analysis.notification(r, CFG)
+        self.assertIn(h["side"], title)
