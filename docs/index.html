@@ -535,6 +535,12 @@ function ffUrl(iso){
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", {timeZone:"America/New_York", year:"numeric", month:"numeric", day:"numeric"}).formatToParts(d).map(x => [x.type, x.value]));
   return `https://www.forexfactory.com/calendar?day=${M[+p.month - 1]}${+p.day}.${p.year}`;
 }
+function leanBox(rep){
+  const ls = (rep && rep.lean) || [];
+  if (!ls.length) return `<p class="cond-note" style="margin-top:12px">Gedwongen keuze vooraf (BUY of SELL uit de trend) volgt 5 minuten voor het nieuws. Niet getest.</p>`;
+  return `<div class="cev" style="border-style:dashed"><div class="ch"><b>Gedwongen keuze vooraf</b><span>niet getest · ${esc(hm(rep.created))}</span></div>${ls.map(l => `<div class="cr"><span class="small">${esc(l.text)}</span><span class="acts">${l.side ? `<span class="act ${l.side}">${l.side} ${esc(instName(l.symbol))}</span>` : `<span class="act NONE">GEEN</span>`}</span></div>`).join("")}
+    <div class="cr"><span class="xs muted">Alleen als je toch vóór het cijfer wilt kiezen. Het geteste plan is: wachten op het cijfer.</span><span></span></div></div>`;
+}
 function cribCard(c, rep){
   const insts = instsOf(c), red = isRed(c), t = hm(c.time), close = addMin(t, hold());
   const tag = (side, sym) => side === "NONE" ? `<span class="act NONE">NIETS</span>` : `<span class="act ${red ? side : "NONE"}">${red ? side : (side === "BUY" ? "▲" : "▼")} ${esc(instName(sym))}</span>`;
@@ -563,7 +569,7 @@ function cribCard(c, rep){
   ].filter(Boolean) : [`Oranje nieuws: <b>niet handelen</b>. Gebruik de tabel om te begrijpen waarom de koers beweegt.`];
   return `<section class="card crib"><h2>Spiekbriefje ${esc(t)}</h2>
     <p class="xs muted">${red ? "Vergelijk het werkelijke cijfer met de grenzen. Dezelfde grenzen als in het plan en de meldingen." : "Alleen ter info: oranje nieuws gaf in de terugtest verlies."}</p>
-    ${blocks}<ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>
+    ${blocks}${leanBox(rep)}<ol class="steps">${steps.map(x => `<li>${x}</li>`).join("")}</ol>
     <a class="ff" href="${ffUrl(c.time)}" target="_blank" rel="noopener">Open Forex Factory (uitslag) ↗</a></section>`;
 }
 async function vEvent(id){

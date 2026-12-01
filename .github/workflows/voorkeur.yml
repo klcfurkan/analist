@@ -1,0 +1,26 @@
+name: Voorkeur nu
+
+# Handmatig: toont de gedwongen keuze (trend uur + dag) voor de opgegeven markten
+# in het log. Geen melding, niets gepubliceerd. Niet getest als signaal.
+on:
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Markten, gescheiden door spaties"
+        default: "XAUUSD BTCUSD"
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Voorkeur berekenen
+        env:
+          PYTHONUNBUFFERED: "1"
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+          SYMBOLS: ${{ inputs.symbols }}
+        run: python3 -m analyst lean $SYMBOLS
