@@ -37,3 +37,18 @@ class TestConditions(unittest.TestCase):
         c = cluster("CPI m/m", "CHF", "-0.2%")
         got, errs = actuals.actuals_for(c["events"], None, fetch=lambda *a: self.fail("BLS gevraagd"))
         self.assertEqual((got, errs), ({}, []))
+
+
+class TestCalendarBoundsMatchPlan(unittest.TestCase):
+    """Het spiekbriefje (calendar.json 'bounds') moet dezelfde grenzen tonen als het plan."""
+
+    def test_same_bounds(self):
+        for title, cur, fc in [("Non-Farm Employment Change", "USD", "94K"), ("CPI m/m", "CHF", "-0.2%"),
+                               ("Unemployment Rate", "USD", "4.1%"), ("GDP q/q", "AUD", "0.5%")]:
+            c = cluster(title, cur, fc)
+            b = c["events"][0]["bounds"]
+            info, numeric, bull, bear, between = analysis._conditions(c, analysis.RED_MIN_SURPRISE)
+            self.assertTrue(numeric, title)
+            self.assertIn(b["hi"], bull + bear, title)
+            self.assertIn(b["lo"], bull + bear, title)
+            self.assertEqual(b["between"], between, title)
