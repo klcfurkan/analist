@@ -1,6 +1,6 @@
 {
- "tried": "2026-12-01T21:32:15Z",
- "fetched": "2026-12-01T21:32:15Z",
+ "tried": "2026-12-01T22:39:24Z",
+ "fetched": "2026-12-01T22:39:24Z",
  "error": null,
  "source": "Forex Factory (weekfeed)",
  "relevant": [
@@ -190,9 +190,9 @@
    "country": "USD",
    "impact": "High",
    "time": "2026-12-04T13:30:00Z",
-   "forecast": "94K",
+   "forecast": "92K",
    "previous": "165K",
-   "forecast_v": 94.0,
+   "forecast_v": 92.0,
    "previous_v": 165.0,
    "unit": "K",
    "key": "nfp",
@@ -201,11 +201,11 @@
    "plain": "het aantal nieuwe banen in de VS",
    "polarity": 1,
    "bounds": {
-    "lo_v": 81,
-    "hi_v": 107,
-    "lo": "81K",
-    "hi": "107K",
-    "between": "tussen 82K en 106K"
+    "lo_v": 79,
+    "hi_v": 105,
+    "lo": "79K",
+    "hi": "105K",
+    "between": "tussen 80K en 104K"
    }
   },
   {
