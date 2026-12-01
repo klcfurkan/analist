@@ -126,6 +126,17 @@
         -5.5
       ],
       "note": "Ook bij lage kosten rond nul."
+    },
+    {
+      "name": "Vaste momenten (18 regels, 2021–2026)",
+      "status": "nee",
+      "trades": null,
+      "per_year": null,
+      "direction": null,
+      "avg_r": null,
+      "total_r": null,
+      "halves": null,
+      "note": "Opening Londen en New York, London Fix, maandafsluiting, BTC-weekend en -opties-expiratie, op goud, BTC en EUR/USD: geen enkele regel haalde de toets (≥ +0,10R, beide helften en 4 van 6 jaar positief). Dichtstbij: BTC-doorbraak na de opening van New York, +0,04R: na kosten vrijwel quitte."
     }
   ],
   "caveats": [
