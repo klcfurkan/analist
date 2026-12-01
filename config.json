@@ -48,7 +48,9 @@
     "fx": true,
     "fx_max_spread_pips": 4,
     "_btc": "BTC als tweede optie bij rood US-nieuws (terugtest: richting 20/26 goed, +0,31R per trade).",
-    "_fx": "Valutaparen bij rood nieuws van het eigen land, alleen bij spread <= fx_max_spread_pips (terugtest: richting 38/46 goed; positief bij lage kosten, rond nul bij ±6 pips)."
+    "_fx": "Valutaparen bij rood nieuws van het eigen land, alleen bij spread <= fx_max_spread_pips (terugtest: richting 38/46 goed; positief bij lage kosten, rond nul bij ±6 pips).",
+    "lean_advice": true,
+    "_lean_advice": "Advies vooraf (BUY/SELL uit trend en momentum) 24, 8, 3, 2 en 1 uur voor elk rood event met een trade, plus het final advies 5 min vooraf. Niet getest als signaal."
   },
   "calendar": {
     "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",

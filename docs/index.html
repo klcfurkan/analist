@@ -275,7 +275,7 @@ const LAND = {EUR:"Eurozone", GBP:"VK", JPY:"Japan", CAD:"Canada", AUD:"Australi
 const PAIR = {EUR:"EURUSD", GBP:"GBPUSD", JPY:"USDJPY", CAD:"USDCAD", AUD:"AUDUSD", NZD:"NZDUSD", CHF:"USDCHF"};
 const INST = {XAUUSD:"Goud", BTCUSD:"BTC"};
 const instName = sym => INST[sym] || sym;
-const KIND = {hourly:"Uuranalyse", daily:"Dagelijkse analyse", warning:"Voorbeschouwing", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging", eval:"Evaluatie"};
+const KIND = {lean:"Advies vooraf", hourly:"Uuranalyse", daily:"Dagelijkse analyse", warning:"Voorbeschouwing", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging", eval:"Evaluatie"};
 const LABEL = {BUY:"Kopen", SELL:"Verkopen", "NO TRADE":"Niet handelen"};
 const advCls = a => a === "BUY" ? "BUY" : a === "SELL" ? "SELL" : "NONE";
 const hold = () => (S.cfg && S.cfg.tactics && S.cfg.tactics.news_entry_hold_minutes) || 15;
@@ -517,16 +517,22 @@ function instCard(c, sym, rep){
 function momentsCard(c){
   const sched = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id);
   const rs = reports().filter(r => r.cluster === c.id);
-  const K = {warning:"Plan (voorbeschouwing)", ready:"Klaarzetten", post:"Na de cijfers", confirm:"Bevestiging"};
+  const K = {warning:"Plan (voorbeschouwing)", ready:"Final advies + klaarzetten", post:"Na de cijfers", confirm:"Bevestiging"};
   const items = Object.keys(K).map(k => {
     const r = rs.find(x => x.kind === k), m = sched.find(x => x.kind === k);
     if (!r && !m) return null;
     const t = r ? r.created : m.at;
-    return {t, k, r};
-  }).filter(Boolean).sort((a, b) => a.t.localeCompare(b.t));
+    return {t, k, r, label:K[k]};
+  }).filter(Boolean);
+  sched.filter(m => m.kind === "lean").forEach(m => {
+    const r = rs.find(x => x.id === m.id.replace(/:/g, "_"));
+    items.push({t:r ? r.created : m.at, k:"lean", r, label:`Advies ${m.hours} uur vooraf`});
+  });
+  rs.filter(x => x.kind === "lean" && !items.some(i => i.r && i.r.id === x.id)).forEach(r => items.push({t:r.created, k:"lean", r, label:"Advies vooraf"}));
+  items.sort((a, b) => a.t.localeCompare(b.t));
   if (!items.length) return "";
-  return `<section class="card"><p class="label">Momenten en rapporten</p><div class="tl">${items.map(i => {
-    const inner = `<span class="t">${esc(hm(i.t))}</span><span class="w"><b>${esc(K[i.k])}</b><span>${i.r ? esc(i.r.headline || "Rapport staat klaar") : "volgt"}</span></span>${i.r ? `<span class="adv ${advCls(i.r.action)}">Open</span>` : `<span class="tag mk">gepland</span>`}`;
+  return `<section class="card"><p class="label">Adviezen en rapporten</p><div class="tl">${items.map(i => {
+    const inner = `<span class="t">${esc(hm(i.t))}</span><span class="w"><b>${esc(i.label)}</b><span>${i.r ? esc(i.r.headline || "Rapport staat klaar") : "volgt"}</span></span>${i.r ? `<span class="adv ${i.k === "lean" ? advCls(i.r.action) : "NONE"}">${i.k === "lean" ? esc(i.r.action) : "Open"}</span>` : `<span class="tag mk">gepland</span>`}`;
     return i.r ? `<a href="#rapport/${esc(i.r.id)}">${inner}</a>` : `<div class="it past">${inner}</div>`;
   }).join("")}</div></section>`;
 }
@@ -758,8 +764,8 @@ async function vReport(id){
 }
 
 // ---------------------------------------------------------------- rapporten, agenda, uitleg
-const FILTERS = {alle:"Alle", uur:"Uuranalyses", plan:"Plannen", na:"Na de cijfers", dag:"Dagelijks"};
-const fmatch = (r, f) => f === "alle" || (f === "plan" && ["warning", "ready"].includes(r.kind)) || (f === "na" && ["post", "confirm"].includes(r.kind)) || (f === "dag" && r.kind === "daily") || (f === "uur" && r.kind === "hourly");
+const FILTERS = {alle:"Alle", uur:"Adviezen vooraf", plan:"Plannen", na:"Na de cijfers", dag:"Dagelijks"};
+const fmatch = (r, f) => f === "alle" || (f === "plan" && ["warning", "ready"].includes(r.kind)) || (f === "na" && ["post", "confirm"].includes(r.kind)) || (f === "dag" && r.kind === "daily") || (f === "uur" && ["hourly", "lean"].includes(r.kind));
 window.setFilter = f => { S.filter = f; render(); };
 function vReports(){
   const rs = reports().filter(r => r.kind !== "eval" && fmatch(r, S.filter));
