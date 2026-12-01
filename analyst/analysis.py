@@ -434,7 +434,7 @@ def reaction(market, event_time, now, sym="XAUUSD"):
             "minutes": len(after)}
 
 
-RED_MIN_SURPRISE = 0.25   # terugtest mei-nov 2026: rood nieuws ook bij kleinere verrassingen positief
+RED_MIN_SURPRISE = ev.RED_FACTOR   # terugtest mei-nov 2026: rood nieuws ook bij kleinere verrassingen positief
 
 
 def decide(cluster, s, parts, conflict, rx, ctx, stage):
@@ -597,25 +597,16 @@ def _conditions(cluster, factor=1.0):
     info = ev.classify(p["title"])
     numeric = bool(info["polarity"] and p["forecast_v"] is not None and info["threshold"])
     if numeric:
-        import math
-        f, th, u = p["forecast_v"], info["threshold"] * factor, p["unit"]
         # grenzen afronden naar de nauwkeurigheid waarmee het cijfer gepubliceerd wordt (naar buiten toe),
         # zodat er nooit twee keer hetzelfde getal staat en 'gelijk aan de verwachting' altijd 'niets doen' is
-        raw = (p.get("forecast") or "").replace(",", "")
-        dec = len(raw.split(".")[1].rstrip("%KMBT")) if "." in raw else 0
-        step = 10 ** -dec
-        hi_v = round(max(math.ceil(round((f + th) / step, 6)) * step, f + step), dec)
-        lo_v = round(min(math.floor(round((f - th) / step, 6)) * step, f - step), dec)
-        fmt = lambda v: f"{v:.{dec}f}".replace(".", ",") + u
-        lo, hi = fmt(lo_v), fmt(hi_v)
+        b = ev.bounds(p["title"], p.get("forecast"), p["forecast_v"], p["unit"], factor)
+        lo, hi = b["lo"], b["hi"]
         name = p["title"]   # noem het cijfer bij naam: er kunnen er meer tegelijk uitkomen
         if info["polarity"] > 0:   # hoger = slecht voor goud
             bull, bear = f"{name} ≤ {lo} is", f"{name} ≥ {hi} is"
         else:
             bull, bear = f"{name} ≥ {hi} is", f"{name} ≤ {lo} is"
-        inner_lo, inner_hi = round(lo_v + step, dec), round(hi_v - step, dec)
-        between = (f"precies {fmt(inner_lo)}" if inner_lo == inner_hi else
-                   f"tussen {fmt(inner_lo)} en {fmt(inner_hi)}")
+        between = b["between"]
     elif info["group"] == ev.FED:
         bull, bear, between = "de Fed een milde toon aanslaat", "de Fed een strenge toon aanslaat", None
     else:

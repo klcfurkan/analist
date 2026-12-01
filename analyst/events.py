@@ -162,7 +162,40 @@ PLAIN = {
     "fomc_projections": "de renteverwachtingen van de Fed",
     "fed_chair": "een toespraak van de Fed-voorzitter",
     "fed_speaker": "een toespraak van een Fed-bestuurder",
+    "cb_rate": "het rentebesluit van de centrale bank",
+    "f_claimant": "het aantal nieuwe uitkeringsaanvragen",
+    "f_employment": "de banengroei",
+    "f_earnings": "de loonstijging",
+    "f_cpi": "de inflatie",
+    "f_gdp": "de economische groei",
+    "f_retail": "de winkelverkopen",
+    "f_pmi": "de stemming bij inkoopmanagers",
 }
+
+# Een afwijking telt pas als ze minstens dit deel van de vuistregel is (zie analysis.RED_MIN_SURPRISE).
+RED_FACTOR = 0.25
+
+
+def bounds(title, forecast, forecast_v, unit, factor):
+    """Grenzen rond de verwachting, afgerond (naar buiten toe) op de publicatienauwkeurigheid.
+
+    Geeft None zonder cijfer of vuistregel, anders een dict met lo_v/hi_v en
+    leesbare teksten lo, hi en between ('precies X' of 'tussen X en Y').
+    """
+    import math
+    info = classify(title)
+    if not (info["polarity"] and forecast_v is not None and info["threshold"]):
+        return None
+    f, th = forecast_v, info["threshold"] * factor
+    raw = (forecast or "").replace(",", "")
+    dec = len(raw.split(".")[1].rstrip("%KMBT")) if "." in raw else 0
+    step = 10 ** -dec
+    hi_v = round(max(math.ceil(round((f + th) / step, 6)) * step, f + step), dec)
+    lo_v = round(min(math.floor(round((f - th) / step, 6)) * step, f - step), dec)
+    fmt = lambda v: f"{v:.{dec}f}".replace(".", ",") + unit
+    inner_lo, inner_hi = round(lo_v + step, dec), round(hi_v - step, dec)
+    between = f"precies {fmt(inner_lo)}" if inner_lo == inner_hi else f"tussen {fmt(inner_lo)} en {fmt(inner_hi)}"
+    return {"lo_v": lo_v, "hi_v": hi_v, "lo": fmt(lo_v), "hi": fmt(hi_v), "between": between}
 
 
 def classify(title):
