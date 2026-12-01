@@ -104,12 +104,15 @@ def run_moment(m, cfg, st, now):
 
     if kind == "hourly":
         from . import instruments as ins
-        h = ins.hourly(market, m["symbol"], )
+        eu = market.eurusd("1h", 2)
+        h = ins.hourly(market, m["symbol"], cfg, eu[-1]["c"] if eu else None)
         nxt = next((c for c in cls if c.get("currency") and ins.PAIRS.get(c["currency"], [None])[0] == m["symbol"]
                     and parse_iso(c["time"]) > now), None)
         note = (f"Volgende nieuws: {nxt['title']} om {fmt_local(parse_iso(nxt['time']), cfg['timezone'], False)}."
                 if nxt else None)
         report = analysis.hourly_report(m, now, h, cfg, note)
+        if nxt:
+            report["cluster"] = nxt["id"]
     elif kind == "lean":
         from . import instruments as ins
         if cluster is None:
@@ -118,7 +121,9 @@ def run_moment(m, cfg, st, now):
         cur = cluster.get("currency", "USD")
         syms = [ins.PAIRS[cur][0]] if cur != "USD" else \
             ["XAUUSD"] + (["BTCUSD"] if cfg.get("tactics", {}).get("btc") else [])
-        report = analysis.lean_report(m, now, cluster, [ins.hourly(market, s) for s in syms], cfg)
+        eu = market.eurusd("1h", 2)
+        eurusd = eu[-1]["c"] if eu else None
+        report = analysis.lean_report(m, now, cluster, [ins.hourly(market, s, cfg, eurusd) for s in syms], cfg)
     elif kind == "daily":
         ctx = analysis.build_context(market, now, cfg)
         today = local(now, cfg["timezone"]).date()
@@ -134,7 +139,7 @@ def run_moment(m, cfg, st, now):
         eu = market.eurusd("1h", 2)
         ctx["eurusd"] = eu[-1]["c"] if eu else None
         sym = ins.PAIRS[cluster["currency"]][0]
-        ctx["lean"] = [ins.lean(market, sym)] if kind == "ready" else []
+        ctx["lean"] = [ins.hourly(market, sym, cfg, ctx["eurusd"])] if kind == "ready" else []
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("warning", "ready"):
         ctx = analysis.build_context(market, now, cfg)
@@ -143,9 +148,12 @@ def run_moment(m, cfg, st, now):
             ctx["btc"] = ins.context(market, "BTCUSD", now)
         if kind == "ready" and cluster["impact"] == "High":
             from . import instruments as ins
-            ctx["lean"] = [ins.lean(market, "XAUUSD", ctx.get("trend_h1"), ctx.get("trend_d1"))]
+            eu = market.eurusd("1h", 2)
+            eurusd = eu[-1]["c"] if eu else None
+            ctx["lean"] = [ins.hourly(market, "XAUUSD", cfg, eurusd)]
             if ctx.get("btc"):
-                ctx["lean"].append(ins.lean(market, "BTCUSD"))
+                ctx["lean"].append(ins.hourly(market, "BTCUSD", cfg, eurusd))
+            ctx["lean"] = [x for x in ctx["lean"] if x]
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("post", "confirm") and cluster.get("currency", "USD") != "USD":
         from . import instruments as ins

@@ -95,7 +95,14 @@ class TestLeanMoments(unittest.TestCase):
         t = parse_iso(cls[0]["time"])
         self.assertEqual(parse_iso(lean[0]["at"]), t - timedelta(hours=24))
         mk = FakeMarket(now, [])
-        r = analysis.lean_report(lean[0], now, cls[0], [ins.hourly(mk, "XAUUSD")], CFG)
+        h = ins.hourly(mk, "XAUUSD", CFG, 1.10)
+        d = 1 if h["side"] == "BUY" else -1
+        self.assertGreater(d * (h["tp"] - h["entry"]), 0)
+        self.assertGreater(d * (h["entry"] - h["sl"]), 0)
+        self.assertAlmostEqual(abs(h["tp"] - h["entry"]), 1.5 * abs(h["entry"] - h["sl"]))
+        self.assertGreaterEqual(abs(h["entry"] - h["sl"]), 20)      # goud: minimaal $20
+        r = analysis.lean_report(lean[0], now, cls[0], [h], CFG)
+        self.assertIn("SL", "\n".join(r["summary"]))
         title, msg = analysis.notification(r, CFG)
         self.assertTrue(title.startswith("🧭 24u vooraf"))
         self.assertEqual(r["cluster"], cls[0]["id"])
