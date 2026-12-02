@@ -1,0 +1,109 @@
+{
+ "id": "20261202T0730Z-CHF_lean1",
+ "kind": "lean",
+ "moment": "20261202T0730Z-CHF:lean1",
+ "created": "2026-12-02T06:30:00Z",
+ "cluster": "20261202T0730Z-CHF",
+ "title": "🇨🇭 CHF: CPI m/m",
+ "event_time": "2026-12-02T07:30:00Z",
+ "impact": "High",
+ "hours": 1,
+ "conclusion": {
+  "action": "BUY",
+  "direction": "bullish",
+  "probability": "laag",
+  "headline": "BUY USDCHF (duidelijk)",
+  "label": "Kopen overwegen",
+  "direction_plain": "omhoog"
+ },
+ "advice": [
+  {
+   "entry": 0.84658,
+   "sl": 0.8451683161739457,
+   "tp": 0.8486975257390813,
+   "stop_dist": 0.0014116838260542267,
+   "lots": 0.05,
+   "loss": 9.514989908337299,
+   "gain": 9.655360869128334,
+   "too_small": false,
+   "text": "BUY USDCHF: trend uur omhoog, dag omhoog.",
+   "symbol": "USDCHF",
+   "price": 0.84658,
+   "side": "BUY",
+   "strength": "duidelijk",
+   "score": 2.0,
+   "h1": "omhoog",
+   "d1": "omhoog",
+   "rsi": 66.14245082847766,
+   "atr_h1": 0.0009411225507028178,
+   "chg_1h": -9.00000000000345e-05,
+   "chg_4h": -0.0005800000000000249,
+   "chg_24h": 0.00546000000000002,
+   "day_high": 0.84808,
+   "day_low": 0.83841,
+   "against": [
+    "De laatste 4 uur ging de koers de andere kant op."
+   ]
+  }
+ ],
+ "summary": [
+  "Advies 1 uur voor 🇨🇭 CHF: CPI m/m (wo 2 dec 08:30): BUY USDCHF (duidelijk).",
+  "BUY USDCHF 0,05 lot · instap 0,84658 · SL 0,84517 · TP 0,84870 · risico €9,51",
+  "USDCHF: trend uur omhoog, dag omhoog; laatste 4 uur −6 pips. Let op: De laatste 4 uur ging de koers de andere kant op."
+ ],
+ "watch": [],
+ "reasons": [
+  "Keuze = richting van de trend op de uur- en daggrafiek; bij gelijkspel beslissen de laatste 4 uur."
+ ],
+ "uncertainties": [
+  "Niet getest: deze keuze komt uit de trend, niet uit een terugtest. Het geteste plan blijft: instappen ná het cijfer (zie het spiekbriefje)."
+ ],
+ "changes_if": [
+  "Draait de trend, dan draait de keuze mee bij het volgende advies."
+ ],
+ "sections": [
+  {
+   "title": "Cijfers USDCHF",
+   "rows": [
+    [
+     "Keuze",
+     "BUY (duidelijk)"
+    ],
+    [
+     "Koers",
+     "0,84658"
+    ],
+    [
+     "Stop loss / take profit",
+     "0,84517 / 0,84870"
+    ],
+    [
+     "Lotsize / risico",
+     "0.05 lot / €9.51"
+    ],
+    [
+     "Trend uur / dag",
+     "omhoog / omhoog"
+    ],
+    [
+     "RSI (uur)",
+     "66"
+    ],
+    [
+     "Verandering 1u / 4u / 24u",
+     "−1 pips / −6 pips / +55 pips"
+    ],
+    [
+     "Hoog / laag 24 uur",
+     "0,84808 / 0,83841"
+    ],
+    [
+     "Normale beweging per uur",
+     "9 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.84658
+}
