@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-02T10:44:35Z",
- "price": 3629.36885,
+ "updated": "2026-12-02T11:24:27Z",
+ "price": 3631.21391,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omhoog",
  "trend_d1": "omlaag",
- "change_today": 0.9014089470564812,
- "atr_h1": 16.190895636336375,
+ "change_today": 0.9527041339846054,
+ "atr_h1": 15.876120233741434,
  "atr_d1": 78.36713160183922,
  "support": [
   "rond getal $3.625",
@@ -42,12 +42,12 @@
   }
  ],
  "summary": [
-  "Goud staat op $3.629,37, 0,9% hoger dan vannacht.",
+  "Goud staat op $3.631,21, 1,0% hoger dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $16 per uur."
  ],
- "eurusd_24h": -0.5579438397512071,
+ "eurusd_24h": -0.5031101353823675,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 5.48
+ "paxg_offset": 4.0
 }
