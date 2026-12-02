@@ -484,10 +484,10 @@ def cmd_advtest(start, end):
     from . import advtest
     cfg, st = load_cfg(), store()
     res = advtest.run(cfg, os.environ.get("TWELVEDATA_API_KEY"), start, end)
-    st.write("advtest.json", res)
-    print("SAMENVATTING " + json.dumps(res["summary"], ensure_ascii=False))
+    print("SAMENVATTING " + json.dumps(res["summary"], ensure_ascii=False, default=str))
     for r in res["rows"]:
-        print("RIJ " + json.dumps(r, ensure_ascii=False))
+        print("RIJ " + json.dumps(r, ensure_ascii=False, default=str))
+    st.write("advtest.json", json.loads(json.dumps(res, default=str)))
     st.publish(f"Adviestest {start}-{end}")
 
 

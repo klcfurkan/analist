@@ -157,7 +157,7 @@ def run(cfg, td_key, start, end, log=print):
             except FetchError as e:
                 log(f"  {sym} {c['time']}: {e}")
                 continue
-            end = t + timedelta(minutes=int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15)))
+            close = t + timedelta(minutes=int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15)))
             for lab, mins in OFFSETS:
                 a = t - timedelta(minutes=mins)
                 a_ms = a.timestamp() * 1000
@@ -168,12 +168,12 @@ def run(cfg, td_key, start, end, log=print):
                 adv = advice_at(cfg, sym, a_ms, h1, d1, entry)
                 if not adv:
                     continue
-                res = outcome(cfg, sym, adv["side"], entry, adv["sl"], adv["tp"], path, a, end)
+                res = outcome(cfg, sym, adv["side"], entry, adv["sl"], adv["tp"], path, a, close)
                 if res is None:
                     continue
                 opp = "SELL" if adv["side"] == "BUY" else "BUY"
                 sl_o, tp_o = 2 * entry - adv["sl"], 2 * entry - adv["tp"]
-                res_o = outcome(cfg, sym, opp, entry, sl_o, tp_o, path, a, end)
+                res_o = outcome(cfg, sym, opp, entry, sl_o, tp_o, path, a, close)
                 rows.append({"time": c["time"], "title": c["title"], "symbol": sym, "label": lab,
                              "side": adv["side"], "strength": adv["strength"], "entry": entry,
                              "sl": adv["sl"], "tp": adv["tp"], "result": res["result"], "r": res["r"],
