@@ -37,9 +37,14 @@ class Store:
 
     # ---------- git ----------
 
+    _IDENT = {"GIT_AUTHOR_NAME": "github-actions[bot]", "GIT_COMMITTER_NAME": "github-actions[bot]",
+              "GIT_AUTHOR_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com",
+              "GIT_COMMITTER_EMAIL": "41898282+github-actions[bot]@users.noreply.github.com"}
+
     def _git(self, *args, check=True):
+        # vaste identiteit: ook rebase en autostash maken commits en falen anders op een kale runner
         return subprocess.run(["git", "-C", str(self.root), *args], check=check,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, env={**os.environ, **self._IDENT})
 
     def _clean_rebase(self):
         """Een vastgelopen rebase afbreken, anders mislukt daarna elke pull en push."""
