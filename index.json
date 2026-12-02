@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0030Z-AUD_ready",
+   "kind": "ready",
+   "created": "2026-12-02T00:25:00Z",
+   "title": "🇦🇺 AUD: GDP q/q",
+   "impact": "High",
+   "event_time": "2026-12-02T00:30:00Z",
+   "cluster": "20261202T0030Z-AUD",
+   "action": "NO TRADE",
+   "direction": "afhankelijk van het cijfer",
+   "probability": "n.v.t.",
+   "headline": "Wacht het cijfer af; handel daarna op AUDUSD.",
+   "label": "Niet handelen",
+   "direction_plain": "afhankelijk van het cijfer",
+   "summary": [
+    "Over 5 minuten (01:30) komt de economische groei uit Australië (GDP q/q)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0030Z-AUD_warning",
    "kind": "warning",
    "created": "2026-12-02T00:00:00Z",
@@ -210,5 +229,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T00:00:00Z"
+ "updated": "2026-12-02T00:25:00Z"
 }

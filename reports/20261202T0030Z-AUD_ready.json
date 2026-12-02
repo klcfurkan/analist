@@ -1,0 +1,211 @@
+{
+ "id": "20261202T0030Z-AUD_ready",
+ "kind": "ready",
+ "moment": "20261202T0030Z-AUD:ready",
+ "created": "2026-12-02T00:25:00Z",
+ "cluster": "20261202T0030Z-AUD",
+ "title": "🇦🇺 AUD: GDP q/q",
+ "event_time": "2026-12-02T00:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie.",
+  "headline": "Wacht het cijfer af; handel daarna op AUDUSD.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 5 minuten (01:30) komt de economische groei uit Australië (GDP q/q).",
+  "Verwacht: 0.5%. Vorige keer: 0.4%.",
+  "Valt het cijfer hoger uit dan verwacht, dan wordt de Australische dollar meestal sterker: AUDUSD stijgt dan meestal.",
+  "Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een lage spread."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0,
+  "bias_reasons": [],
+  "headline": "Om 01:30: nieuws uit Australië → handel op AUDUSD. Alleen instappen als de spread ≤ 4 pips is.",
+  "time": "01:30",
+  "steps": [
+   {
+    "side": "BUY",
+    "when": "01:30",
+    "entry": 0.66241,
+    "stop": 0.6613329395714581,
+    "target": null,
+    "rr": null,
+    "text": "Om 01:30, zodra GDP q/q ≥ 0,6% is: direct BUY 0,07 lot AUDUSD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 11 pips onder je instap, sluit om 01:45. 0,07 lot: risico €9,51, spread ±€2,58, marge €21,33.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.07,
+     "risk_budget": 10.0,
+     "loss": 9.513639123843944,
+     "gain": null,
+     "spread_cost": 2.5763709974236293,
+     "spread_usd": 0.0004,
+     "margin": 21.33267390504233,
+     "margin_pct": 30.536321077930616,
+     "per_dollar": 6440.927493559074,
+     "too_small": false,
+     "loss_01": 13.590913034062778,
+     "margin_01": 30.475248435774752,
+     "currency": "EUR",
+     "symbol": "AUDUSD"
+    },
+    "cond": "GDP q/q ≥ 0,6% is en de spread ≤ 4 pips",
+    "instrument": "AUDUSD"
+   },
+   {
+    "side": "SELL",
+    "when": "01:30",
+    "entry": 0.66241,
+    "stop": 0.663487060428542,
+    "target": null,
+    "rr": null,
+    "text": "Om 01:30, zodra GDP q/q ≤ 0,4% is: direct SELL 0,07 lot AUDUSD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 11 pips boven je instap, sluit om 01:45. 0,07 lot: risico €9,51, spread ±€2,58, marge €21,33.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.07,
+     "risk_budget": 10.0,
+     "loss": 9.513639123843944,
+     "gain": null,
+     "spread_cost": 2.5763709974236293,
+     "spread_usd": 0.0004,
+     "margin": 21.33267390504233,
+     "margin_pct": 30.536321077930616,
+     "per_dollar": 6440.927493559074,
+     "too_small": false,
+     "loss_01": 13.590913034062778,
+     "margin_01": 30.475248435774752,
+     "currency": "EUR",
+     "symbol": "AUDUSD"
+    },
+    "cond": "GDP q/q ≤ 0,4% is en de spread ≤ 4 pips",
+    "instrument": "AUDUSD"
+   }
+  ],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "between": "Valt het cijfer precies 0,5%: niets doen.",
+  "note": "Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt.",
+  "price_ref": 0.66241,
+  "instrument": "AUDUSD"
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst."
+ ],
+ "uncertainties": [
+  "Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt hij vaak breder.",
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: lees het af op Forex Factory."
+ ],
+ "changes_if": [
+  "Is de spread op het moment zelf hoger dan de grens: niet instappen."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 01:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 GDP q/q",
+     "verwacht 0.5% · vorig 0.4%"
+    ]
+   ],
+   "text": [
+    "GDP q/q: Economische groei per kwartaal (geannualiseerd). Sterker dan verwacht → sterkere dollar → meestal negatief voor goud."
+   ]
+  },
+  {
+   "title": "Markt: AUDUSD",
+   "rows": [
+    [
+     "Koers nu",
+     "0,66241"
+    ],
+    [
+     "Normale beweging per kwartier",
+     "4 pips"
+    ],
+    [
+     "Stop (3× normale kwartierbeweging)",
+     "11 pips"
+    ],
+    [
+     "Spreadgrens",
+     "4 pips"
+    ],
+    [
+     "Jouw normale spread",
+     "4 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.66241,
+ "lean": [
+  {
+   "entry": 0.66241,
+   "sl": 0.6636919803094341,
+   "tp": 0.6604870295358489,
+   "stop_dist": 0.0012819803094340583,
+   "lots": 0.06,
+   "loss": 9.009828723412125,
+   "gain": 8.684047464948884,
+   "too_small": false,
+   "text": "SELL AUDUSD: trend uur zijwaarts, licht omlaag, dag omlaag.",
+   "symbol": "AUDUSD",
+   "price": 0.66241,
+   "side": "SELL",
+   "strength": "duidelijk",
+   "score": -1.5,
+   "h1": "zijwaarts, licht omlaag",
+   "d1": "omlaag",
+   "rsi": 42.025700955177584,
+   "atr_h1": 0.0008546535396227055,
+   "chg_1h": 0.0001500000000000945,
+   "chg_4h": -0.00025999999999992696,
+   "chg_24h": 0.0012600000000000389,
+   "day_high": 0.66618,
+   "day_low": 0.6609,
+   "against": []
+  }
+ ],
+ "advice": [
+  {
+   "entry": 0.66241,
+   "sl": 0.6636919803094341,
+   "tp": 0.6604870295358489,
+   "stop_dist": 0.0012819803094340583,
+   "lots": 0.06,
+   "loss": 9.009828723412125,
+   "gain": 8.684047464948884,
+   "too_small": false,
+   "text": "SELL AUDUSD: trend uur zijwaarts, licht omlaag, dag omlaag.",
+   "symbol": "AUDUSD",
+   "price": 0.66241,
+   "side": "SELL",
+   "strength": "duidelijk",
+   "score": -1.5,
+   "h1": "zijwaarts, licht omlaag",
+   "d1": "omlaag",
+   "rsi": 42.025700955177584,
+   "atr_h1": 0.0008546535396227055,
+   "chg_1h": 0.0001500000000000945,
+   "chg_4h": -0.00025999999999992696,
+   "chg_24h": 0.0012600000000000389,
+   "day_high": 0.66618,
+   "day_low": 0.6609,
+   "against": []
+  }
+ ]
+}

@@ -50,5 +50,9 @@
  "20261202T0030Z-AUD:warning": {
   "at": "2026-12-02T00:00:01Z",
   "report": "20261202T0030Z-AUD_warning"
+ },
+ "20261202T0030Z-AUD:ready": {
+  "at": "2026-12-02T00:25:01Z",
+  "report": "20261202T0030Z-AUD_ready"
  }
 }
