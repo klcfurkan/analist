@@ -141,14 +141,15 @@ def run_moment(m, cfg, st, now):
         eu = market.eurusd("1h", 2)
         ctx["eurusd"] = eu[-1]["c"] if eu else None
         sym = ins.PAIRS[cluster["currency"]][0]
-        ctx["lean"] = [ins.hourly(market, sym, cfg, ctx["eurusd"])] if kind == "ready" else []
+        lean_on = cfg.get("tactics", {}).get("lean_advice", False)
+        ctx["lean"] = [ins.hourly(market, sym, cfg, ctx["eurusd"])] if kind == "ready" and lean_on else []
         report = analysis.warning_report(m, now, ctx, cluster, news, cfg, kind=kind)
     elif kind in ("warning", "ready"):
         ctx = analysis.build_context(market, now, cfg)
         if cfg.get("tactics", {}).get("btc") and cluster["impact"] == "High":
             from . import instruments as ins
             ctx["btc"] = ins.context(market, "BTCUSD", now)
-        if kind == "ready" and cluster["impact"] == "High":
+        if kind == "ready" and cluster["impact"] == "High" and cfg.get("tactics", {}).get("lean_advice", False):
             from . import instruments as ins
             eu = market.eurusd("1h", 2)
             eurusd = eu[-1]["c"] if eu else None

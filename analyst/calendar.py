@@ -139,7 +139,7 @@ def build_schedule(calendar, cfg, now):
         if high or speech:
             add("confirm", t + timedelta(minutes=45 if is_fomc else 30))
         add("eval", t + timedelta(minutes=60 if not is_fomc else 90))
-        if high and not speech and cfg.get("tactics", {}).get("lean_advice", True):
+        if high and not speech and cfg.get("tactics", {}).get("lean_advice", False):
             for hrs in LEAN_HOURS:
                 add(f"lean{hrs}", t - timedelta(hours=hrs))
                 moments[-1]["kind"] = "lean"

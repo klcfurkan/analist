@@ -590,7 +590,11 @@ function trackCard(full){
 function adviceCard(c, r){
   const nxt = nextAdviceAt(c);
   const head = `<p class="label">Advies${r ? `<span class="r">${esc(KIND[r.kind] || "")} · ${esc(hm(r.created))}</span>` : ""}</p>`;
-  if (!r || !(r.advice || r.lean)) return `<section class="card advc">${head}<p class="empty">Eerste advies ${nxt ? "om " + esc(hm(nxt)) : "volgt"}.</p></section>`;
+  if (!r || !(r.advice || r.lean)) {
+    if (S.cfg && S.cfg.tactics && S.cfg.tactics.lean_advice === false)
+      return `<section class="card advc">${head}<p><b>Geen trade vóór het cijfer.</b> Getest op 1.470 adviezen (mei–nov 2026): instappen vóór het nieuws verloor op elk moment, gemiddeld −0,15R per trade.</p><p class="foot">Handel alleen <b>ná</b> het cijfer, volgens het plan hieronder: dat won in de terugtest (goud +0,41R, BTC +0,31R per trade).</p></section>`;
+    return `<section class="card advc">${head}<p class="empty">Eerste advies ${nxt ? "om " + esc(hm(nxt)) : "volgt"}.</p></section>`;
+  }
   const ad = r.advice || r.lean;
   const rows = ad.map(h => {
     const sym = h.symbol, nm = instName(sym);
@@ -662,7 +666,7 @@ async function vEvent(id){
   const la = latestAdvice(c.id); let lrep = null;
   if (la) { try { lrep = await report(la.id); } catch(e) {} }
   if (isRed(c)) h = h.replace("</section>", "</section>" + adviceCard(c, lrep));
-  h += `<details class="card"><summary>Spiekbriefje: handelen ná het cijfer</summary>${cribCard(c, rep).replace('<section class="card crib">', '<div>').replace(/<\/section>$/, "</div>")}</details>`;
+  h += `<details class="card" open><summary>Plan: handelen ná het cijfer</summary>${cribCard(c, rep).replace('<section class="card crib">', '<div>').replace(/<\/section>$/, "</div>")}</details>`;
   const same = clusters().filter(x => x.time === c.time && x.id !== c.id);
   if (same.length) h += `<section class="card"><p class="label">Op hetzelfde moment</p><div class="tl">${same.map(x => `<a href="${eventLink(x)}"><span class="t">${esc(hm(x.time))}</span><span class="w"><b>${VLAG[x.currency] || ""} ${esc(x.events[0].title)}</b><span>${esc(marketOf(x))} · eigen spiekbriefje</span></span><span class="tag ${x.impact}">${isRed(x) ? "Rood" : "Oranje"}</span></a>`).join("")}</div></section>`;
   h += insts.map(sym => instCard(c, sym, rep)).join("");
@@ -892,7 +896,7 @@ function btCard(){
   return `<section class="card"><h2>Waarop de adviezen gebaseerd zijn</h2>
     <p class="xs muted">Terugtest ${esc(b.period_news)}. ${esc(b.rules_news)} R = winst gedeeld door je risico per trade.</p>
     ${b.items.map(i => `<div class="bt ${esc(i.status)}"><div class="bth"><b class="small">${esc(i.name)}</b>${lab[i.status] || ""}</div>
-      ${i.trades ? `<div class="xs muted">${i.trades} trades (±${i.per_year}/jaar) · richting ${esc(i.direction)} · gem. ${rr(i.avg_r)} · helften ${rr(i.halves[0])} / ${rr(i.halves[1])}</div>` : ""}
+      ${i.trades ? `<div class="xs muted">${i.trades} ${i.per_year ? `trades (±${i.per_year}/jaar)` : "adviezen"} · richting ${esc(i.direction)} · gem. ${rr(i.avg_r)} · helften ${rr(i.halves[0])} / ${rr(i.halves[1])}</div>` : ""}
       <div class="xs" style="color:var(--soft);margin-top:2px">${esc(i.note)}</div></div>`).join("")}
     <p class="xs muted" style="margin-top:10px">${b.caveats.map(esc).join(" ")}</p></section>`;
 }

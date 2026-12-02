@@ -68,7 +68,9 @@ class TestHourly(unittest.TestCase):
         from datetime import datetime
         from tests.helpers import FakeMarket
         now = datetime(2026, 12, 2, 2, 30, tzinfo=UTC)
-        sched, _ = calendar.build_schedule({"relevant": []}, CFG, now)
+        cfg = json.loads(json.dumps(CFG))
+        cfg["hourly"] = [{"symbol": "USDCHF", "date": "2026-12-02", "from": "04:00", "until": "08:00"}]
+        sched, _ = calendar.build_schedule({"relevant": []}, cfg, now)
         hs = [m for m in sched if m["kind"] == "hourly"]
         self.assertEqual([m["at"][11:16] for m in hs], ["03:00", "04:00", "05:00", "06:00", "07:00"])  # 04-08 NL
         mk = FakeMarket(now, [])
@@ -89,7 +91,10 @@ class TestLeanMoments(unittest.TestCase):
                 "impact": "High", "forecast": "94K", "previous": "165K"}]
         rel, _ = calendar.select(calendar.normalize(raw), CFG)
         now = datetime(2026, 12, 3, 12, 0, tzinfo=UTC)
-        sched, cls = calendar.build_schedule({"relevant": rel}, CFG, now)
+        off, _ = calendar.build_schedule({"relevant": rel}, CFG, now)
+        self.assertFalse([m for m in off if m["kind"] == "lean"])     # uit na de adviestest
+        cfg = json.loads(json.dumps(CFG)); cfg["tactics"]["lean_advice"] = True
+        sched, cls = calendar.build_schedule({"relevant": rel}, cfg, now)
         lean = [m for m in sched if m["kind"] == "lean"]
         self.assertEqual(sorted(m["hours"] for m in lean), [1, 2, 3, 8, 24])
         t = parse_iso(cls[0]["time"])
