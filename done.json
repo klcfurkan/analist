@@ -62,5 +62,9 @@
  "20261202T0030Z-AUD:confirm": {
   "at": "2026-12-02T01:00:00Z",
   "report": "20261202T0030Z-AUD_confirm"
+ },
+ "20261202T0030Z-AUD:eval": {
+  "at": "2026-12-02T01:30:00Z",
+  "report": null
  }
 }
