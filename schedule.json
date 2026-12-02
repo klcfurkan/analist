@@ -1,15 +1,6 @@
 {
- "updated": "2026-12-02T06:38:54Z",
+ "updated": "2026-12-02T06:52:09Z",
  "moments": [
-  {
-   "id": "20261202T0730Z-CHF:lean1",
-   "kind": "lean",
-   "cluster": "20261202T0730Z-CHF",
-   "at": "2026-12-02T06:30:00Z",
-   "impact": "High",
-   "title": "🇨🇭 CHF: CPI m/m",
-   "hours": 1
-  },
   {
    "id": "20261202T0730Z-CHF:warning",
    "kind": "warning",
