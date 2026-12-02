@@ -1,13 +1,13 @@
 {
- "planner": "2026-12-02T05:58:56Z",
+ "planner": "2026-12-02T06:12:11Z",
  "calendar_error": null,
  "calendar_fetched": "2026-12-02T05:18:59Z",
  "news_errors": [],
  "next_moments": [
-  "hourly:USDCHF:2026-12-02T07",
   "20261202T0730Z-CHF:lean1",
   "20261202T0730Z-CHF:warning",
   "daily:2026-12-02",
-  "hourly:USDCHF:2026-12-02T08"
+  "hourly:USDCHF:2026-12-02T08",
+  "20261202T0730Z-CHF:ready"
  ]
 }
