@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-02T08:56:04Z",
+ "updated": "2026-12-02T09:09:20Z",
  "moments": [
-  {
-   "id": "daily:2026-12-02",
-   "kind": "daily",
-   "cluster": null,
-   "at": "2026-12-02T07:00:00Z",
-   "impact": null,
-   "title": "Dagelijkse analyse"
-  },
   {
    "id": "20261202T0730Z-CHF:eval",
    "kind": "eval",
