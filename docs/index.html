@@ -602,13 +602,14 @@ function adviceCard(c, r){
         <div><span>Risico</span><b>${eur(h.loss)}</b></div>
         <div><span>Winst bij TP</span><b>${h.too_small ? "—" : eur(h.gain)}</b></div></div>
         ${h.close_at ? `<p class="warnline" style="font-weight:700">Sluiten om ${esc(h.close_at)}, ook als TP of SL niet geraakt is.</p>` : ""}` : "";
-    return `<div class="ar ${h.side || "NONE"}"><div class="sh"><span class="side">${esc(h.side || "GEEN")} ${esc(nm)}</span><span class="tag mk">${esc(h.strength || "")}</span></div>
+    return `<div class="ar ${h.side || "NONE"}"><div class="sh"><span class="side">${esc(h.side || "GEEN")} ${esc(nm)}</span><span class="tag mk">${esc(h.strength || "")}</span>${h.pick && ad.length > 1 ? `<span class="tag info">👉 deze kiezen</span>` : ""}</div>
       ${lv}${h.too_small ? `<p class="warnline">Kleinste positie (0,01 lot) riskeert ${eur(h.loss)}: boven je maximum van ${eur(S.cfg && S.cfg.account && S.cfg.account.risk_max_eur)}. Niet doen.</p>` : ""}
       <p class="xs muted" style="margin-top:6px">Trend uur ${esc(h.h1)}, dag ${esc(h.d1)}${(h.against || []).length ? ". Let op: " + esc(h.against.join(" ")) : ""}</p>
       <p class="xs" style="margin-top:4px;color:var(--soft)">${esc(trackLine(advLabel(r)))}</p></div>`;
   }).join("");
   const close = S.cfg && S.cfg.account ? S.cfg.account.close_before : "22:45";
   return `<section class="card advc">${head}${rows}
+    <p class="warnline" style="margin-top:10px">Regels: 1 markt per event · max ${esc((S.cfg && S.cfg.rules && S.cfg.rules.max_trades_per_day) || 2)} trades per dag · stop na ${esc((S.cfg && S.cfg.rules && S.cfg.rules.stop_after_losses) || 2)} verliezen op een dag.${ad.some(h => isFx(h.symbol)) ? " Valuta: alleen bij spread ≤ 4 pips." : ""}</p>
     <p class="xs muted" style="margin-top:10px">Koers van ${esc(hm(r.created))}. Instappen? Zet SL en TP direct in je order. ${nxt ? `Volgend advies ${esc(hm(nxt))}.` : ""} Niet getest.</p></section>`;
 }
 function cribCard(c, rep){

@@ -893,6 +893,21 @@ def set_close(hs, event_time, cfg):
     return hs
 
 
+def pick_market(hs):
+    """Eén markt per event: de eerste die binnen het risico past (volgorde = voorkeur)."""
+    for h in hs:
+        if h and h.get("sl") and not h.get("too_small") and h.get("lots"):
+            h["pick"] = True
+            return h
+    return None
+
+
+def rules_line(cfg):
+    r = cfg.get("rules", {})
+    return (f"Regels: 1 markt per event · max {r.get('max_trades_per_day', 2)} trades per dag · "
+            f"stop na {r.get('stop_after_losses', 2)} verliezen op een dag · SL en TP direct in de order.")
+
+
 def advice_line(h):
     """'BUY USDCHF 0,04 lot · instap 0,80123 · SL 0,79950 · TP 0,80380 · risico €8,70'"""
     sym = h["symbol"]
@@ -909,7 +924,8 @@ def advice_line(h):
                 f"riskeert {eur(h['loss'])}: boven je maximum")
     return (f"{h['side']} {nm} {h['lots']:.2f}".replace(".", ",") + f" lot · instap {fp(h['entry'])} · "
             f"SL {fp(h['sl'])} · TP {fp(h['tp'])} · risico {eur(h['loss'])}"
-            + (f" · SLUITEN {h['close_at']}" if h.get("close_at") else ""))
+            + (f" · SLUITEN {h['close_at']}" if h.get("close_at") else "")
+            + (" · alleen bij spread ≤ 4 pips" if ins.is_fx(sym) else ""))
 
 
 def lean_report(moment, now, cluster, hs, cfg):
@@ -929,7 +945,8 @@ def lean_report(moment, now, cluster, hs, cfg):
                  sections=[], missing=["Koersdata niet beschikbaar."], price=None)
         return finalize(r)
     set_close(hs, cluster["time"], cfg)
-    main = hs[0]
+    pick_market(hs)
+    main = next((h for h in hs if h.get("pick")), hs[0])
     head = " · ".join(f"{h['side']} {ins.INST_NAME.get(h['symbol'], h['symbol'])} ({h['strength']})" for h in hs)
     r["conclusion"] = {"action": main["side"], "direction": "bullish" if main["side"] == "BUY" else "bearish",
                        "probability": "laag", "headline": head}
@@ -1057,6 +1074,7 @@ def warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
     r = _warning_report(moment, now, ctx, cluster, news, cfg, kind)
     if ctx.get("lean"):
         set_close(ctx["lean"], cluster["time"], cfg)
+        pick_market(ctx["lean"])
         r["lean"] = ctx["lean"]
         r["advice"] = ctx["lean"]
     return r
@@ -1257,8 +1275,8 @@ def notification(report, cfg):
         t = parse_iso(report["event_time"])
         return (f"🧭 {report['hours']}u vooraf: {report['conclusion']['headline']}",
                 f"{report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}\n"
-                + "\n".join(advice_line(h) for h in report.get("advice") or [])
-                + "\nTP of SL niet geraakt? Sluit op de sluittijd, ook bij verlies. Niet getest.")
+                + "\n".join(("👉 " if h.get("pick") else "") + advice_line(h) for h in report.get("advice") or [])
+                + "\nTP of SL niet geraakt? Sluit op de sluittijd, ook bij verlies.\n" + rules_line(cfg))
     if report["kind"] == "hourly":
         return f"🕐 {report['conclusion']['headline']} ({fmt_local(parse_iso(report['created']), tz, False)})", \
             "\n".join(advice_line(h) for h in report.get("advice") or []) + "\n" + "\n".join(report["summary"][2:]) \
@@ -1294,5 +1312,6 @@ def notification(report, cfg):
     if c["action"] != "NO TRADE":
         msg += f"\nRichting {c['direction_plain']} · zekerheid {c['probability']}"
     if report.get("lean"):
-        msg = "\n".join("FINAL: " + advice_line(h) for h in report["lean"]) + "\n(niet getest)\n\n" + msg
+        msg = "\n".join(("👉 FINAL: " if h.get("pick") else "FINAL: ") + advice_line(h) for h in report["lean"]) \
+            + "\n" + rules_line(cfg) + "\n\n" + msg
     return title, msg
