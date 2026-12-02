@@ -110,6 +110,8 @@ def run_moment(m, cfg, st, now):
                     and parse_iso(c["time"]) > now), None)
         note = (f"Volgende nieuws: {nxt['title']} om {fmt_local(parse_iso(nxt['time']), cfg['timezone'], False)}."
                 if nxt else None)
+        if h:
+            analysis.set_close([h], nxt["time"] if nxt else None, cfg)
         report = analysis.hourly_report(m, now, h, cfg, note)
         if nxt:
             report["cluster"] = nxt["id"]
