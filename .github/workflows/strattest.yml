@@ -1,0 +1,38 @@
+name: Strategietest
+
+# Verzamelt 1-minuutdata rond rode momenten en test varianten van instappen ná het cijfer
+# (vertraging, stop, take profit, vasthouden). Resultaat: strat_data.json en strattest.json.
+on:
+  workflow_dispatch:
+    inputs:
+      start:
+        description: "Begindatum (JJJJMMDD)"
+        default: "20260505"
+      end:
+        description: "Einddatum (JJJJMMDD)"
+        default: "20261128"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: strattest
+  cancel-in-progress: false
+
+jobs:
+  strattest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Strategietest
+        env:
+          PYTHONUNBUFFERED: "1"
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst strattest "${{ inputs.start }}" "${{ inputs.end }}"

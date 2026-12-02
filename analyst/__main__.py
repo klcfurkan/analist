@@ -492,7 +492,23 @@ def cmd_advtest(start, end):
     st.publish(f"Adviestest {start}-{end}")
 
 
+def cmd_strattest(start, end):
+    """Verzamelt 1-minuutdata rond rode momenten en test varianten van instappen ná het cijfer."""
+    from . import strattest
+    cfg, st = load_cfg(), store()
+    data = strattest.collect(cfg, os.environ.get("TWELVEDATA_API_KEY"), start, end)
+    st.write("strat_data.json", data)
+    res = sorted(strattest.analyse(data, cfg), key=lambda r: -r["avg_train"])
+    st.write("strattest.json", {"generated": data["generated"], "period": data["period"], "results": res})
+    for r in res[:40]:
+        print("TOP " + json.dumps(r))
+    st.publish(f"Strategietest {start}-{end}")
+
+
 def main(argv):
+    if argv and argv[0] == "strattest":
+        cmd_strattest(*(argv[1:3] if len(argv) >= 3 else ("20260505", "20261128")))
+        return 0
     if argv and argv[0] == "advtest":
         cmd_advtest(*(argv[1:3] if len(argv) >= 3 else ("20260505", "20261128")))
         return 0
