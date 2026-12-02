@@ -479,7 +479,22 @@ def cmd_track():
     st.publish(f"Track record ({total} nieuw)")
 
 
+def cmd_advtest(start, end):
+    """Terugtest van de adviesregel vóór het nieuws; resultaat in advtest.json."""
+    from . import advtest
+    cfg, st = load_cfg(), store()
+    res = advtest.run(cfg, os.environ.get("TWELVEDATA_API_KEY"), start, end)
+    st.write("advtest.json", res)
+    print("SAMENVATTING " + json.dumps(res["summary"], ensure_ascii=False))
+    for r in res["rows"]:
+        print("RIJ " + json.dumps(r, ensure_ascii=False))
+    st.publish(f"Adviestest {start}-{end}")
+
+
 def main(argv):
+    if argv and argv[0] == "advtest":
+        cmd_advtest(*(argv[1:3] if len(argv) >= 3 else ("20260505", "20261128")))
+        return 0
     if argv and argv[0] == "track":
         cmd_track()
         return 0
