@@ -880,6 +880,16 @@ def hourly_report(moment, now, h, cfg, next_event=None):
     return finalize(r)
 
 
+def set_close(hs, event_time, cfg):
+    """Sluittijd = 15 min na het nieuws (de geteste regel); nooit open laten staan na het cijfer."""
+    hold = int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15))
+    at = fmt_local(parse_iso(event_time) + timedelta(minutes=hold), cfg["timezone"], False) if event_time else None
+    for h in hs:
+        if h is not None:
+            h["close_at"] = at or cfg["account"].get("close_before", "22:45")
+    return hs
+
+
 def advice_line(h):
     """'BUY USDCHF 0,04 lot · instap 0,80123 · SL 0,79950 · TP 0,80380 · risico €8,70'"""
     sym = h["symbol"]
@@ -889,12 +899,14 @@ def advice_line(h):
     fp = lambda v: ins.fmt_price(sym, v)
     eur = lambda v: f"€{v:.2f}".replace(".", ",")
     if h.get("lots") is None:
-        return f"{h['side']} {nm} · instap {fp(h['entry'])} · SL {fp(h['sl'])} · TP {fp(h['tp'])}"
+        return f"{h['side']} {nm} · instap {fp(h['entry'])} · SL {fp(h['sl'])} · TP {fp(h['tp'])}" + \
+            (f" · sluiten {h['close_at']}" if h.get("close_at") else "")
     if h.get("too_small"):
         return (f"{h['side']} {nm} · SL {fp(h['sl'])} · TP {fp(h['tp'])} · kleinste positie (0,01 lot) "
                 f"riskeert {eur(h['loss'])}: boven je maximum")
     return (f"{h['side']} {nm} {h['lots']:.2f}".replace(".", ",") + f" lot · instap {fp(h['entry'])} · "
-            f"SL {fp(h['sl'])} · TP {fp(h['tp'])} · risico {eur(h['loss'])}")
+            f"SL {fp(h['sl'])} · TP {fp(h['tp'])} · risico {eur(h['loss'])}"
+            + (f" · SLUITEN {h['close_at']}" if h.get("close_at") else ""))
 
 
 def lean_report(moment, now, cluster, hs, cfg):
@@ -913,6 +925,7 @@ def lean_report(moment, now, cluster, hs, cfg):
         r.update(summary=[r["conclusion"]["headline"]], watch=[], reasons=[], uncertainties=[], changes_if=[],
                  sections=[], missing=["Koersdata niet beschikbaar."], price=None)
         return finalize(r)
+    set_close(hs, cluster["time"], cfg)
     main = hs[0]
     head = " · ".join(f"{h['side']} {ins.INST_NAME.get(h['symbol'], h['symbol'])} ({h['strength']})" for h in hs)
     r["conclusion"] = {"action": main["side"], "direction": "bullish" if main["side"] == "BUY" else "bearish",
@@ -1040,6 +1053,7 @@ def fx_warning_report(moment, now, ctx, cluster, cfg, kind):
 def warning_report(moment, now, ctx, cluster, news, cfg, kind="warning"):
     r = _warning_report(moment, now, ctx, cluster, news, cfg, kind)
     if ctx.get("lean"):
+        set_close(ctx["lean"], cluster["time"], cfg)
         r["lean"] = ctx["lean"]
         r["advice"] = ctx["lean"]
     return r
@@ -1241,7 +1255,7 @@ def notification(report, cfg):
         return (f"🧭 {report['hours']}u vooraf: {report['conclusion']['headline']}",
                 f"{report['title'].split(' + ')[0]} om {fmt_local(t, tz, False)}\n"
                 + "\n".join(advice_line(h) for h in report.get("advice") or [])
-                + f"\nSluiten uiterlijk {cfg['account'].get('close_before', '22:45')}. Niet getest.")
+                + "\nTP of SL niet geraakt? Sluit op de sluittijd, ook bij verlies. Niet getest.")
     if report["kind"] == "hourly":
         return f"🕐 {report['conclusion']['headline']} ({fmt_local(parse_iso(report['created']), tz, False)})", \
             "\n".join(advice_line(h) for h in report.get("advice") or []) + "\n" + "\n".join(report["summary"][2:]) \
