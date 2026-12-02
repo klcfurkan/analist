@@ -1,0 +1,151 @@
+{
+ "items": {
+  "20261202T0030Z-AUD_lean3:AUDUSD": {
+   "symbol": "AUDUSD",
+   "side": "SELL",
+   "strength": "duidelijk",
+   "entry": 0.6624,
+   "exit": 0.66191,
+   "sl": 0.6637776781826055,
+   "tp": 0.6603334827260917,
+   "result": "tijd",
+   "r": 0.1,
+   "eur": 0.97,
+   "pips": 1.4,
+   "close": "2026-12-02T00:45:00Z",
+   "report": "20261202T0030Z-AUD_lean3",
+   "kind": "lean",
+   "label": "3u vooraf",
+   "cluster": "20261202T0030Z-AUD",
+   "created": "2026-12-01T21:30:03Z",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  "20261202T0030Z-AUD_lean2:AUDUSD": {
+   "symbol": "AUDUSD",
+   "side": "SELL",
+   "strength": "duidelijk",
+   "entry": 0.6628,
+   "exit": 0.6607894839581281,
+   "sl": 0.6641403440279146,
+   "tp": 0.6607894839581281,
+   "result": "TP",
+   "r": 1.24,
+   "eur": 11.56,
+   "pips": 16.6,
+   "close": "2026-12-02T00:45:00Z",
+   "report": "20261202T0030Z-AUD_lean2",
+   "kind": "lean",
+   "label": "2u vooraf",
+   "cluster": "20261202T0030Z-AUD",
+   "created": "2026-12-01T22:30:00Z",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  "20261202T0030Z-AUD_lean1:AUDUSD": {
+   "symbol": "AUDUSD",
+   "side": "SELL",
+   "strength": "duidelijk",
+   "entry": 0.66245,
+   "exit": 0.66191,
+   "sl": 0.6637717480247269,
+   "tp": 0.6604673779629096,
+   "result": "tijd",
+   "r": 0.14,
+   "eur": 1.33,
+   "pips": 1.9,
+   "close": "2026-12-02T00:45:00Z",
+   "report": "20261202T0030Z-AUD_lean1",
+   "kind": "lean",
+   "label": "1u vooraf",
+   "cluster": "20261202T0030Z-AUD",
+   "created": "2026-12-01T23:30:00Z",
+   "title": "🇦🇺 AUD: GDP q/q"
+  },
+  "20261202T0030Z-AUD_ready:AUDUSD": {
+   "symbol": "AUDUSD",
+   "side": "SELL",
+   "strength": "duidelijk",
+   "entry": 0.66241,
+   "exit": 0.66191,
+   "sl": 0.6636919803094341,
+   "tp": 0.6604870295358489,
+   "result": "tijd",
+   "r": 0.12,
+   "eur": 1.05,
+   "pips": 1.5,
+   "close": "2026-12-02T00:45:00Z",
+   "report": "20261202T0030Z-AUD_ready",
+   "kind": "ready",
+   "label": "final (5 min)",
+   "cluster": "20261202T0030Z-AUD",
+   "created": "2026-12-02T00:25:00Z",
+   "title": "🇦🇺 AUD: GDP q/q"
+  }
+ },
+ "summary": {
+  "all": {
+   "n": 4,
+   "wins": 4,
+   "hit": 100,
+   "avg_r": 0.4,
+   "total_r": 1.6,
+   "eur": 14.91,
+   "tp": 1,
+   "sl": 0
+  },
+  "by_label": {
+   "3u vooraf": {
+    "n": 1,
+    "wins": 1,
+    "hit": 100,
+    "avg_r": 0.1,
+    "total_r": 0.1,
+    "eur": 0.97,
+    "tp": 0,
+    "sl": 0
+   },
+   "2u vooraf": {
+    "n": 1,
+    "wins": 1,
+    "hit": 100,
+    "avg_r": 1.24,
+    "total_r": 1.24,
+    "eur": 11.56,
+    "tp": 1,
+    "sl": 0
+   },
+   "1u vooraf": {
+    "n": 1,
+    "wins": 1,
+    "hit": 100,
+    "avg_r": 0.14,
+    "total_r": 0.14,
+    "eur": 1.33,
+    "tp": 0,
+    "sl": 0
+   },
+   "final (5 min)": {
+    "n": 1,
+    "wins": 1,
+    "hit": 100,
+    "avg_r": 0.12,
+    "total_r": 0.12,
+    "eur": 1.05,
+    "tp": 0,
+    "sl": 0
+   }
+  },
+  "by_symbol": {
+   "AUDUSD": {
+    "n": 4,
+    "wins": 4,
+    "hit": 100,
+    "avg_r": 0.4,
+    "total_r": 1.6,
+    "eur": 14.91,
+    "tp": 1,
+    "sl": 0
+   }
+  }
+ },
+ "updated": "2026-12-02T07:12:23Z"
+}
