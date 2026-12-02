@@ -1,20 +1,20 @@
 {
- "updated": 1796192737,
+ "updated": 1796193534,
  "errors": [],
  "items": [
+  {
+   "t": "Asbestos in the air: Russian strikes spark fears of hidden health crisis in Ukraine",
+   "u": "https://www.bbc.co.uk/news/articles/cmedqgwegjzqo?at_medium=RSS&at_campaign=rss",
+   "s": "BBC",
+   "ts": 1796171016,
+   "cat": "conflict",
+   "score": 4
+  },
   {
    "t": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
    "u": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o?at_medium=RSS&at_campaign=rss",
    "s": "BBC",
    "ts": 1796147249,
-   "cat": "conflict",
-   "score": 4
-  },
-  {
-   "t": "Russia strikes key Ukrainian bridge in major daytime attack",
-   "u": "https://www.bbc.co.uk/news/articles/cxj0514zge6yo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC",
-   "ts": 1796140681,
    "cat": "conflict",
    "score": 4
   }
