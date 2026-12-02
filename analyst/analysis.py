@@ -642,10 +642,10 @@ def event_plan(cluster, ctx, cfg):
             sz, money_txt = _sized(cfg, ctx, price, stop, None, news=True)
             steps.append(_step(
                 side, hhmm, price, stop, None,
-                f"Om {hhmm}, zodra {cond}: direct {side} {rk.lots_str(sz['lots'])} rond de prijs op dat moment "
-                f"(nu ±{usd(price, 0)}). Stop {usd(sd)} {'onder' if side == 'BUY' else 'boven'} je instap: ruim, "
-                f"omdat goud in de eerste minuten vaak eerst de verkeerde kant op schiet. Geen vast doel: sluit om "
-                f"{close_at}, met winst of verlies. {money_txt}",
+                f"Om {hhmm}, zodra {cond}: binnen 1-2 minuten {side} {rk.lots_str(sz['lots'])} rond de prijs op "
+                f"dat moment (nu ±{usd(price, 0)}). Later dan {fmt_local(t + timedelta(minutes=3), tz, False)}: niet "
+                f"meer instappen. Stop {usd(sd)} {'onder' if side == 'BUY' else 'boven'} je instap, direct in de order. "
+                f"Geen take profit: sluit om {close_at}, met winst of verlies. {money_txt}",
                 (bias == "bullish") == (side == "BUY") and bias != "neutraal",
                 "nieuws", sz, cond))
 

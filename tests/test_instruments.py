@@ -105,7 +105,7 @@ class TestLeanMoments(unittest.TestCase):
         self.assertGreater(d * (h["tp"] - h["entry"]), 0)
         self.assertGreater(d * (h["entry"] - h["sl"]), 0)
         self.assertAlmostEqual(abs(h["tp"] - h["entry"]), 1.5 * abs(h["entry"] - h["sl"]))
-        self.assertGreaterEqual(abs(h["entry"] - h["sl"]), 20)      # goud: minimaal $20
+        self.assertGreaterEqual(abs(h["entry"] - h["sl"]), CFG["tactics"]["red_stop_min_usd"])
         r = analysis.lean_report(lean[0], now, cls[0], [h], CFG)
         self.assertIn("SL", "\n".join(r["summary"]))
         title, msg = analysis.notification(r, CFG)
