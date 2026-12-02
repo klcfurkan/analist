@@ -1,10 +1,9 @@
 {
- "planner": "2026-12-02T00:52:26Z",
+ "planner": "2026-12-02T01:05:59Z",
  "calendar_error": null,
  "calendar_fetched": "2026-12-02T00:52:26Z",
  "news_errors": [],
  "next_moments": [
-  "20261202T0030Z-AUD:confirm",
   "20261202T0030Z-AUD:eval"
  ]
 }
