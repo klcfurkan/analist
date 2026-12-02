@@ -1,0 +1,31 @@
+name: Track record
+
+# Rekent alle afgeronde adviezen na (TP/SL/sluittijd) en zet tracker.json op de data-branch.
+# Draait ook automatisch bij elke evaluatie in het analysevenster.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: track
+  cancel-in-progress: false
+
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Data-branch ophalen
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/data-checkout.sh data
+      - name: Nareken
+        env:
+          PYTHONUNBUFFERED: "1"
+          ANALIST_DATA: data
+          ANALIST_PUBLISH: "1"
+          TWELVEDATA_API_KEY: ${{ secrets.TWELVEDATA_API_KEY }}
+        run: python3 -m analyst track
