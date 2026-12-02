@@ -1,0 +1,82 @@
+{
+ "id": "20261202T0030Z-AUD_confirm",
+ "kind": "confirm",
+ "moment": "20261202T0030Z-AUD:confirm",
+ "created": "2026-12-02T01:00:00Z",
+ "cluster": "20261202T0030Z-AUD",
+ "title": "🇦🇺 AUD: GDP q/q",
+ "event_time": "2026-12-02T00:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bearish",
+  "probability": "n.v.t.",
+  "opportunity": "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen.",
+  "headline": "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen.",
+  "label": "Niet handelen",
+  "direction_plain": "omlaag"
+ },
+ "summary": [
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory.",
+  "AUDUSD bewoog sinds de publicatie 5 pips omlaag (±1,3× een normale kwartierbeweging).",
+  "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "bearish",
+  "headline": "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen.",
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "bias_reasons": [],
+  "note": "Later instappen gaf in de terugtest verlies."
+ },
+ "reasons": [
+  "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen."
+ ],
+ "uncertainties": [],
+ "changes_if": [],
+ "sections": [
+  {
+   "title": "Koersreactie AUDUSD",
+   "rows": [
+    [
+     "Koers vlak vóór publicatie",
+     "0,66233"
+    ],
+    [
+     "Nu",
+     "0,66186"
+    ],
+    [
+     "Beweging",
+     "5 pips omlaag"
+    ],
+    [
+     "High / low sinds publicatie",
+     "0,66274 / 0,66053"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 01:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 GDP q/q",
+     "verwacht 0.5% · vorig 0.4%"
+    ]
+   ],
+   "text": [
+    "GDP q/q: Economische groei per kwartaal (geannualiseerd). Sterker dan verwacht → sterkere dollar → meestal negatief voor goud."
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.66186,
+ "signal": null
+}
