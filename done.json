@@ -66,5 +66,9 @@
  "20261202T0030Z-AUD:eval": {
   "at": "2026-12-02T01:30:00Z",
   "report": null
+ },
+ "hourly:USDCHF:2026-12-02T04": {
+  "at": "2026-12-02T03:00:01Z",
+  "report": "hourly_USDCHF_2026-12-02T04"
  }
 }
