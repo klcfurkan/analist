@@ -1,0 +1,82 @@
+{
+ "id": "20261202T0730Z-CHF_post",
+ "kind": "post",
+ "moment": "20261202T0730Z-CHF:post",
+ "created": "2026-12-02T07:35:00Z",
+ "cluster": "20261202T0730Z-CHF",
+ "title": "🇨🇭 CHF: CPI m/m",
+ "event_time": "2026-12-02T07:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bullish",
+  "probability": "n.v.t.",
+  "opportunity": "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen.",
+  "headline": "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen.",
+  "label": "Niet handelen",
+  "direction_plain": "omhoog"
+ },
+ "summary": [
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory.",
+  "USDCHF bewoog sinds de publicatie 9 pips omhoog (±2,1× een normale kwartierbeweging).",
+  "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "bullish",
+  "headline": "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen.",
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "bias_reasons": [],
+  "note": "Later instappen gaf in de terugtest verlies."
+ },
+ "reasons": [
+  "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen."
+ ],
+ "uncertainties": [],
+ "changes_if": [],
+ "sections": [
+  {
+   "title": "Koersreactie USDCHF",
+   "rows": [
+    [
+     "Koers vlak vóór publicatie",
+     "0,84480"
+    ],
+    [
+     "Nu",
+     "0,84568"
+    ],
+    [
+     "Beweging",
+     "9 pips omhoog"
+    ],
+    [
+     "High / low sinds publicatie",
+     "0,84576 / 0,84432"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 08:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 CPI m/m",
+     "verwacht -0.2% · vorig 0.2%"
+    ]
+   ],
+   "text": [
+    "CPI m/m: Totale consumentenprijsinflatie per maand. Hoger dan verwacht werkt meestal negatief voor goud via rente en dollar."
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.84568,
+ "signal": null
+}
