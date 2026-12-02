@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-02T15:24:06Z",
- "price": 3646.57404,
+ "updated": "2026-12-02T16:04:09Z",
+ "price": 3650.16791,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omhoog",
  "trend_d1": "omlaag",
- "change_today": 1.379736718068747,
- "atr_h1": 17.780468140512173,
+ "change_today": 1.4796512105217596,
+ "atr_h1": 18.1916489876181,
  "atr_d1": 78.36713160183922,
  "support": [
   "recente top",
   3636.23141
  ],
  "resistance": [
-  "rond getal $3.650",
-  3650.0
+  "hoogste punt gisteren",
+  3677.28175
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3656.70823,
+   "name": "hoogste punt vorige week",
+   "price": 3689.084,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "rond getal $3.650",
-   "price": 3650.0,
+   "name": "hoogste punt gisteren",
+   "price": 3677.28175,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
@@ -42,12 +42,12 @@
   }
  ],
  "summary": [
-  "Goud staat op $3.646,57, 1,4% hoger dan vannacht.",
+  "Goud staat op $3.650,17, 1,5% hoger dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
+  "De dollar is het afgelopen etmaal stabiel.",
   "Een normale beweging is nu ongeveer $18 per uur."
  ],
- "eurusd_24h": -0.1378296425618042,
+ "eurusd_24h": -0.07359028608222573,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 6.91
+ "paxg_offset": 7.5
 }
