@@ -1,0 +1,100 @@
+{
+ "id": "hourly_USDCHF_2026-12-02T06",
+ "kind": "hourly",
+ "moment": "hourly:USDCHF:2026-12-02T06",
+ "created": "2026-12-02T05:00:00Z",
+ "cluster": "20261202T0730Z-CHF",
+ "title": "Uuranalyse USDCHF",
+ "event_time": null,
+ "impact": null,
+ "conclusion": {
+  "action": "BUY",
+  "direction": "bullish",
+  "probability": "laag",
+  "headline": "BUY USDCHF · duidelijk",
+  "label": "Kopen overwegen",
+  "direction_plain": "omhoog"
+ },
+ "advice": [
+  {
+   "entry": 0.84667,
+   "sl": 0.8451582838461319,
+   "tp": 0.8489375742308022,
+   "stop_dist": 0.0015117161538681263,
+   "lots": 0.04,
+   "loss": 8.045089987135796,
+   "gain": 8.37466806739977,
+   "too_small": false,
+   "text": "BUY USDCHF: trend uur omhoog, dag omhoog.",
+   "symbol": "USDCHF",
+   "price": 0.84667,
+   "side": "BUY",
+   "strength": "duidelijk",
+   "score": 2.0,
+   "h1": "omhoog",
+   "d1": "omhoog",
+   "rsi": 67.37187422212031,
+   "atr_h1": 0.0010078107692454176,
+   "chg_1h": -0.0005699999999999594,
+   "chg_4h": -0.0006699999999999484,
+   "chg_24h": 0.005620000000000069,
+   "day_high": 0.84808,
+   "day_low": 0.83841,
+   "against": [
+    "De laatste 4 uur ging de koers de andere kant op."
+   ]
+  }
+ ],
+ "summary": [
+  "Keuze: BUY USDCHF (duidelijk). Koers 0,84667.",
+  "BUY USDCHF 0,04 lot · instap 0,84667 · SL 0,84516 · TP 0,84894 · risico €8,05",
+  "Trend uur: omhoog. Trend dag: omhoog.",
+  "Laatste uur −6 pips, laatste 4 uur −7 pips.",
+  "Let op: De laatste 4 uur ging de koers de andere kant op.",
+  "Volgende nieuws: 🇨🇭 CHF: CPI m/m om 08:30."
+ ],
+ "watch": [],
+ "reasons": [
+  "Trend uur (omhoog) en dag (omhoog) geven samen score +2.0."
+ ],
+ "uncertainties": [
+  "Niet getest: deze keuze komt uit de trend, niet uit een terugtest. Het geteste plan blijft: instappen ná het cijfer.",
+  "De laatste 4 uur ging de koers de andere kant op."
+ ],
+ "changes_if": [
+  "Draait de uurtrend om, dan draait de keuze bij de volgende uuranalyse mee."
+ ],
+ "sections": [
+  {
+   "title": "Cijfers USDCHF",
+   "rows": [
+    [
+     "Koers",
+     "0,84667"
+    ],
+    [
+     "Trend uur / dag",
+     "omhoog / omhoog"
+    ],
+    [
+     "RSI (uur)",
+     "67"
+    ],
+    [
+     "Verandering 1u / 4u / 24u",
+     "−6 pips / −7 pips / +56 pips"
+    ],
+    [
+     "Hoog / laag 24 uur",
+     "0,84808 / 0,83841"
+    ],
+    [
+     "Normale beweging per uur",
+     "10 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.84667
+}

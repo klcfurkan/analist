@@ -78,5 +78,9 @@
  "20261202T0730Z-CHF:lean3": {
   "at": "2026-12-02T04:30:23Z",
   "report": "20261202T0730Z-CHF_lean3"
+ },
+ "hourly:USDCHF:2026-12-02T06": {
+  "at": "2026-12-02T05:00:05Z",
+  "report": "hourly_USDCHF_2026-12-02T06"
  }
 }
