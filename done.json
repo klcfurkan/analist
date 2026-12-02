@@ -118,5 +118,9 @@
  "20261202T0730Z-CHF:confirm": {
   "at": "2026-12-02T08:00:00Z",
   "report": "20261202T0730Z-CHF_confirm"
+ },
+ "20261202T0730Z-CHF:eval": {
+  "at": "2026-12-02T08:30:01Z",
+  "report": null
  }
 }
