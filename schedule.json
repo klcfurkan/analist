@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-02T07:18:48Z",
+ "updated": "2026-12-02T07:32:05Z",
  "moments": [
-  {
-   "id": "20261202T0730Z-CHF:warning",
-   "kind": "warning",
-   "cluster": "20261202T0730Z-CHF",
-   "at": "2026-12-02T07:00:00Z",
-   "impact": "High",
-   "title": "🇨🇭 CHF: CPI m/m"
-  },
   {
    "id": "daily:2026-12-02",
    "kind": "daily",
@@ -16,24 +8,6 @@
    "at": "2026-12-02T07:00:00Z",
    "impact": null,
    "title": "Dagelijkse analyse"
-  },
-  {
-   "id": "hourly:USDCHF:2026-12-02T08",
-   "kind": "hourly",
-   "cluster": null,
-   "symbol": "USDCHF",
-   "ignore_quiet": true,
-   "at": "2026-12-02T07:00:00Z",
-   "impact": null,
-   "title": "Uuranalyse USDCHF"
-  },
-  {
-   "id": "20261202T0730Z-CHF:ready",
-   "kind": "ready",
-   "cluster": "20261202T0730Z-CHF",
-   "at": "2026-12-02T07:25:00Z",
-   "impact": "High",
-   "title": "🇨🇭 CHF: CPI m/m"
   },
   {
    "id": "20261202T0730Z-CHF:post",
