@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-02T01:19:19Z",
+ "updated": "2026-12-02T01:32:37Z",
  "moments": [
-  {
-   "id": "20261202T0030Z-AUD:confirm",
-   "kind": "confirm",
-   "cluster": "20261202T0030Z-AUD",
-   "at": "2026-12-02T01:00:00Z",
-   "impact": "High",
-   "title": "🇦🇺 AUD: GDP q/q"
-  },
   {
    "id": "20261202T0030Z-AUD:eval",
    "kind": "eval",

@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-02T00:52:26Z",
- "price": 3584.61483,
+ "updated": "2026-12-02T01:32:37Z",
+ "price": 3590.53535,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "omlaag",
  "trend_d1": "omlaag",
- "change_today": -0.34281390839804304,
- "atr_h1": 16.49471035567161,
+ "change_today": -0.1782153695366051,
+ "atr_h1": 16.74458461598089,
  "atr_d1": 78.36713160183922,
  "support": [
-  "rond getal $3.575",
-  3575.0
- ],
- "resistance": [
   "laagste punt gisteren",
   3588.6026
+ ],
+ "resistance": [
+  "recente bodem",
+  3594.98471
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente bodem",
-   "price": 3594.98471,
+   "name": "rond getal $3.600",
+   "price": 3600.0,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "laagste punt gisteren",
-   "price": 3588.6026,
+   "name": "recente bodem",
+   "price": 3594.98471,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "rond getal $3.575",
-   "price": 3575.0,
+   "name": "laagste punt gisteren",
+   "price": 3588.6026,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "rond getal $3.550",
-   "price": 3550.0,
+   "name": "laagste punt vandaag",
+   "price": 3576.02632,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.584,61, 0,3% lager dan vannacht.",
+  "Goud staat op $3.590,54, 0,2% lager dan vannacht.",
   "Korte termijn (uurgrafiek): omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
-  "Een normale beweging is nu ongeveer $16 per uur."
+  "Een normale beweging is nu ongeveer $17 per uur."
  ],
- "eurusd_24h": -0.3118693817648177,
+ "eurusd_24h": -0.32104201064026006,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 3.73
+ "paxg_offset": 4.26
 }
