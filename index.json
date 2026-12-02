@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "hourly_USDCHF_2026-12-02T08",
+   "kind": "hourly",
+   "created": "2026-12-02T07:00:31Z",
+   "title": "Uuranalyse USDCHF",
+   "impact": null,
+   "event_time": null,
+   "cluster": "20261202T0730Z-CHF",
+   "action": "BUY",
+   "direction": "bullish",
+   "probability": "laag",
+   "headline": "BUY USDCHF · duidelijk",
+   "label": "Kopen overwegen",
+   "direction_plain": "omhoog",
+   "summary": [
+    "Keuze: BUY USDCHF (duidelijk). Koers 0,84642."
+   ],
+   "signal": null
+  },
+  {
    "id": "daily_2026-12-02",
    "kind": "daily",
    "created": "2026-12-02T07:00:02Z",
@@ -438,5 +457,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T07:00:02Z"
+ "updated": "2026-12-02T07:00:31Z"
 }
