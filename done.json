@@ -106,5 +106,9 @@
  "hourly:USDCHF:2026-12-02T08": {
   "at": "2026-12-02T07:00:31Z",
   "report": "hourly_USDCHF_2026-12-02T08"
+ },
+ "20261202T0730Z-CHF:ready": {
+  "at": "2026-12-02T07:25:01Z",
+  "report": "20261202T0730Z-CHF_ready"
  }
 }

@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0730Z-CHF_ready",
+   "kind": "ready",
+   "created": "2026-12-02T07:25:00Z",
+   "title": "🇨🇭 CHF: CPI m/m",
+   "impact": "High",
+   "event_time": "2026-12-02T07:30:00Z",
+   "cluster": "20261202T0730Z-CHF",
+   "action": "NO TRADE",
+   "direction": "afhankelijk van het cijfer",
+   "probability": "n.v.t.",
+   "headline": "Wacht het cijfer af; handel daarna op USDCHF.",
+   "label": "Niet handelen",
+   "direction_plain": "afhankelijk van het cijfer",
+   "summary": [
+    "Over 5 minuten (08:30) komt de inflatie (prijsstijging per maand) uit Zwitserland (CPI m/m)."
+   ],
+   "signal": null
+  },
+  {
    "id": "hourly_USDCHF_2026-12-02T08",
    "kind": "hourly",
    "created": "2026-12-02T07:00:31Z",
@@ -457,5 +476,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T07:00:31Z"
+ "updated": "2026-12-02T07:25:00Z"
 }

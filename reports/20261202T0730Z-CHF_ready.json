@@ -1,0 +1,219 @@
+{
+ "id": "20261202T0730Z-CHF_ready",
+ "kind": "ready",
+ "moment": "20261202T0730Z-CHF:ready",
+ "created": "2026-12-02T07:25:00Z",
+ "cluster": "20261202T0730Z-CHF",
+ "title": "🇨🇭 CHF: CPI m/m",
+ "event_time": "2026-12-02T07:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie.",
+  "headline": "Wacht het cijfer af; handel daarna op USDCHF.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 5 minuten (08:30) komt de inflatie (prijsstijging per maand) uit Zwitserland (CPI m/m).",
+  "Verwacht: -0.2%. Vorige keer: 0.2%.",
+  "Valt het cijfer hoger uit dan verwacht, dan wordt de Zwitserse frank meestal sterker: USDCHF daalt dan meestal.",
+  "Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een lage spread."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0,
+  "bias_reasons": [],
+  "headline": "Om 08:30: nieuws uit Zwitserland → handel op USDCHF. Alleen instappen als de spread ≤ 4 pips is.",
+  "time": "08:30",
+  "steps": [
+   {
+    "side": "SELL",
+    "when": "08:30",
+    "entry": 0.84488,
+    "stop": 0.8460637007157256,
+    "target": null,
+    "rr": null,
+    "text": "Om 08:30, zodra CPI m/m ≥ -0,1% is: direct SELL 0,05 lot USDCHF, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 12 pips boven je instap, sluit om 08:45. 0,05 lot: risico €8,61, spread ±€2,18, marge €22,97.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.05,
+     "risk_budget": 10.0,
+     "loss": 8.611909524560337,
+     "gain": null,
+     "spread_cost": 2.175135602086192,
+     "spread_usd": 0.0004,
+     "margin": 22.97160709363227,
+     "margin_pct": 32.882346254841494,
+     "per_dollar": 5437.839005215479,
+     "too_small": false,
+     "loss_01": 17.223819049120674,
+     "margin_01": 45.94321418726454,
+     "currency": "EUR",
+     "symbol": "USDCHF"
+    },
+    "cond": "CPI m/m ≥ -0,1% is en de spread ≤ 4 pips",
+    "instrument": "USDCHF"
+   },
+   {
+    "side": "BUY",
+    "when": "08:30",
+    "entry": 0.84488,
+    "stop": 0.8436962992842744,
+    "target": null,
+    "rr": null,
+    "text": "Om 08:30, zodra CPI m/m ≤ -0,3% is: direct BUY 0,05 lot USDCHF, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 12 pips onder je instap, sluit om 08:45. 0,05 lot: risico €8,61, spread ±€2,18, marge €22,97.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.05,
+     "risk_budget": 10.0,
+     "loss": 8.611909524560337,
+     "gain": null,
+     "spread_cost": 2.175135602086192,
+     "spread_usd": 0.0004,
+     "margin": 22.97160709363227,
+     "margin_pct": 32.882346254841494,
+     "per_dollar": 5437.839005215479,
+     "too_small": false,
+     "loss_01": 17.223819049120674,
+     "margin_01": 45.94321418726454,
+     "currency": "EUR",
+     "symbol": "USDCHF"
+    },
+    "cond": "CPI m/m ≤ -0,3% is en de spread ≤ 4 pips",
+    "instrument": "USDCHF"
+   }
+  ],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "between": "Valt het cijfer precies -0,2%: niets doen.",
+  "note": "Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt.",
+  "price_ref": 0.84488,
+  "instrument": "USDCHF"
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst."
+ ],
+ "uncertainties": [
+  "Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt hij vaak breder.",
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: lees het af op Forex Factory."
+ ],
+ "changes_if": [
+  "Is de spread op het moment zelf hoger dan de grens: niet instappen."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 08:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 CPI m/m",
+     "verwacht -0.2% · vorig 0.2%"
+    ]
+   ],
+   "text": [
+    "CPI m/m: Totale consumentenprijsinflatie per maand. Hoger dan verwacht werkt meestal negatief voor goud via rente en dollar."
+   ]
+  },
+  {
+   "title": "Markt: USDCHF",
+   "rows": [
+    [
+     "Koers nu",
+     "0,84488"
+    ],
+    [
+     "Normale beweging per kwartier",
+     "4 pips"
+    ],
+    [
+     "Stop (3× normale kwartierbeweging)",
+     "12 pips"
+    ],
+    [
+     "Spreadgrens",
+     "4 pips"
+    ],
+    [
+     "Jouw normale spread",
+     "3 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.84488,
+ "lean": [
+  {
+   "entry": 0.84488,
+   "sl": 0.8435048650190288,
+   "tp": 0.8469427024714568,
+   "stop_dist": 0.001375134980971206,
+   "lots": 0.05,
+   "loss": 9.326627898734664,
+   "gain": 9.36777869366884,
+   "too_small": false,
+   "text": "BUY USDCHF: trend uur zijwaarts, licht omhoog, dag omhoog.",
+   "symbol": "USDCHF",
+   "price": 0.84488,
+   "side": "BUY",
+   "strength": "duidelijk",
+   "score": 1.5,
+   "h1": "zijwaarts, licht omhoog",
+   "d1": "omhoog",
+   "rsi": 48.414613346581454,
+   "atr_h1": 0.000916756653980804,
+   "chg_1h": -0.0015500000000000513,
+   "chg_4h": -0.0023600000000000287,
+   "chg_24h": 0.00596999999999992,
+   "day_high": 0.84808,
+   "day_low": 0.83841,
+   "against": [
+    "De laatste 4 uur ging de koers de andere kant op."
+   ],
+   "close_at": "08:45",
+   "close_iso": "2026-12-02T07:45:00Z"
+  }
+ ],
+ "advice": [
+  {
+   "entry": 0.84488,
+   "sl": 0.8435048650190288,
+   "tp": 0.8469427024714568,
+   "stop_dist": 0.001375134980971206,
+   "lots": 0.05,
+   "loss": 9.326627898734664,
+   "gain": 9.36777869366884,
+   "too_small": false,
+   "text": "BUY USDCHF: trend uur zijwaarts, licht omhoog, dag omhoog.",
+   "symbol": "USDCHF",
+   "price": 0.84488,
+   "side": "BUY",
+   "strength": "duidelijk",
+   "score": 1.5,
+   "h1": "zijwaarts, licht omhoog",
+   "d1": "omhoog",
+   "rsi": 48.414613346581454,
+   "atr_h1": 0.000916756653980804,
+   "chg_1h": -0.0015500000000000513,
+   "chg_4h": -0.0023600000000000287,
+   "chg_24h": 0.00596999999999992,
+   "day_high": 0.84808,
+   "day_low": 0.83841,
+   "against": [
+    "De laatste 4 uur ging de koers de andere kant op."
+   ],
+   "close_at": "08:45",
+   "close_iso": "2026-12-02T07:45:00Z"
+  }
+ ]
+}
