@@ -202,5 +202,11 @@
       "ignore_quiet": true
     }
   ],
-  "_hourly": "Uuranalyses: elk heel uur van 'from' t/m 'until' (NL-tijd) een BUY/SELL-keuze voor 'symbol'. ignore_quiet = melding ook in de stille uren. Keuze uit trend en momentum, niet getest als signaal."
+  "_hourly": "Uuranalyses: elk heel uur van 'from' t/m 'until' (NL-tijd) een BUY/SELL-keuze voor 'symbol'. ignore_quiet = melding ook in de stille uren. Keuze uit trend en momentum, niet getest als signaal.",
+  "rules": {
+    "_uitleg": "Harde regels die in elk advies staan. Het systeem kan je trades niet zien: jij houdt je eraan.",
+    "max_trades_per_day": 2,
+    "stop_after_losses": 2,
+    "one_market_per_event": true
+  }
 }
