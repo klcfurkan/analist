@@ -1,31 +1,31 @@
 {
- "updated": "2026-12-02T22:44:07Z",
- "price": 3658.84893,
+ "updated": "2026-12-02T23:24:01Z",
+ "price": 3655.63882,
  "source": "Twelve Data XAU/USD",
- "trend_h1": "zijwaarts, licht omhoog",
+ "trend_h1": "omhoog",
  "trend_d1": "omlaag",
- "change_today": 1.7209954180959164,
- "atr_h1": 15.22004708838635,
+ "change_today": 1.631749977562924,
+ "atr_h1": 14.488964439215987,
  "atr_d1": 80.416825127351,
  "support": [
   "rond getal $3.650",
   3650.0
  ],
  "resistance": [
-  "hoogste punt gisteren",
-  3677.28175
+  "recente top",
+  3669.39379
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "hoogste punt vorige week",
-   "price": 3689.084,
+   "name": "rond getal $3.675",
+   "price": 3675.0,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "hoogste punt gisteren",
-   "price": 3677.28175,
+   "name": "recente top",
+   "price": 3669.39379,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
@@ -36,18 +36,18 @@
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3636.23141,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.658,85, 1,7% hoger dan vannacht.",
-  "Korte termijn (uurgrafiek): zijwaarts, licht omhoog. Lange termijn (daggrafiek): omlaag.",
+  "Goud staat op $3.655,64, 1,6% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
-  "Een normale beweging is nu ongeveer $15 per uur."
+  "Een normale beweging is nu ongeveer $14 per uur."
  ],
- "eurusd_24h": -0.12883040397534407,
+ "eurusd_24h": -0.1380325756878631,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 4.97
+ "paxg_offset": 9.81
 }
