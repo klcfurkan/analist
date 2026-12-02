@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0030Z-AUD_post",
+   "kind": "post",
+   "created": "2026-12-02T00:35:00Z",
+   "title": "🇦🇺 AUD: GDP q/q",
+   "impact": "High",
+   "event_time": "2026-12-02T00:30:00Z",
+   "cluster": "20261202T0030Z-AUD",
+   "action": "NO TRADE",
+   "direction": "bearish",
+   "probability": "n.v.t.",
+   "headline": "Instap volgens plan was om 01:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 01:45. Nu nog instappen: niet doen.",
+   "label": "Niet handelen",
+   "direction_plain": "omlaag",
+   "summary": [
+    "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0030Z-AUD_ready",
    "kind": "ready",
    "created": "2026-12-02T00:25:00Z",
@@ -229,5 +248,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T00:25:00Z"
+ "updated": "2026-12-02T00:35:00Z"
 }
