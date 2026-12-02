@@ -1,5 +1,5 @@
 {
- "updated": 1796234638,
+ "updated": 1796235447,
  "errors": [],
  "items": [
   {
@@ -31,14 +31,6 @@
    "u": "https://www.bbc.co.uk/news/articles/cmedqgwegjzqo?at_medium=RSS&at_campaign=rss",
    "s": "BBC",
    "ts": 1796171016,
-   "cat": "conflict",
-   "score": 4
-  },
-  {
-   "t": "UN says Israel and Hezbollah may have committed war crimes in Lebanon conflict",
-   "u": "https://www.bbc.co.uk/news/articles/cqj6l9z18rn5o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC",
-   "ts": 1796147249,
    "cat": "conflict",
    "score": 4
   }
