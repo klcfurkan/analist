@@ -883,10 +883,13 @@ def hourly_report(moment, now, h, cfg, next_event=None):
 def set_close(hs, event_time, cfg):
     """Sluittijd = 15 min na het nieuws (de geteste regel); nooit open laten staan na het cijfer."""
     hold = int(cfg.get("tactics", {}).get("news_entry_hold_minutes", 15))
-    at = fmt_local(parse_iso(event_time) + timedelta(minutes=hold), cfg["timezone"], False) if event_time else None
+    end = parse_iso(event_time) + timedelta(minutes=hold) if event_time else None
+    at = fmt_local(end, cfg["timezone"], False) if end else None
     for h in hs:
         if h is not None:
             h["close_at"] = at or cfg["account"].get("close_before", "22:45")
+            if end:
+                h["close_iso"] = iso(end)
     return hs
 
 

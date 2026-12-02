@@ -297,7 +297,7 @@ async function getJSON(name){
 }
 async function getUrl(u){ return (await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Math.floor(Date.now() / 60000), {cache:"no-store"})).json(); }
 async function load(){
-  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json", tests:"tests.json"};
+  const files = {cal:"calendar.json", sched:"schedule.json", idx:"index.json", done:"done.json", market:"market.json", status:"status.json", tests:"tests.json", track:"tracker.json"};
   await Promise.all(Object.entries(files).map(async ([k, f]) => { try { S[k] = await getJSON(f); } catch(e) {} }));
   try { S.bt = await getUrl("terugtest.json"); } catch(e) {}
   try { S.cfg = await getUrl(CFG_URL); } catch(e) {}
@@ -564,6 +564,29 @@ function nextAdviceAt(c){
   const ms = ((S.sched && S.sched.moments) || []).filter(m => m.cluster === c.id && ["lean", "ready"].includes(m.kind) && new Date(m.at) > new Date());
   return ms.length ? ms.sort((a, b) => a.at.localeCompare(b.at))[0].at : null;
 }
+const advLabel = r => r.kind === "lean" ? `${r.hours}u vooraf` : r.kind === "hourly" ? "uuranalyse" : "final (5 min)";
+const rr = v => v == null ? "—" : (v >= 0 ? "+" : "") + nlNum(v, 2) + "R";
+function trackLine(lab){
+  const a = S.track && S.track.summary && S.track.summary.by_label && S.track.summary.by_label[lab];
+  if (!a || !a.n) return `Track record "${lab}": nog geen afgeronde adviezen.`;
+  return `Track record "${lab}": ${a.n} adviezen, ${a.hit}% winst, gemiddeld ${rr(a.avg_r)}${a.eur != null ? `, totaal ${eur(a.eur)}` : ""}.`;
+}
+function trackCard(full){
+  const t = S.track, sm = t && t.summary;
+  if (!sm || !sm.all || !sm.all.n) return `<section class="card"><p class="label">Track record adviezen</p><p class="empty">Nog geen afgeronde adviezen. Elk advies wordt na de sluittijd automatisch nagerekend.</p></section>`;
+  const row = (k, a) => `<div class="row"><span>${esc(k)}</span><span>${a.n} · ${a.hit}% winst · <b class="${a.avg_r >= 0 ? "up" : "down"}">${rr(a.avg_r)}</b>${a.eur != null ? ` · ${eur(a.eur)}` : ""}</span></div>`;
+  const order = ["24u vooraf", "8u vooraf", "3u vooraf", "2u vooraf", "1u vooraf", "uuranalyse", "final (5 min)"];
+  const labs = Object.entries(sm.by_label).sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
+  const last = Object.values(t.items || {}).filter(x => x.r != null).sort((a, b) => b.created.localeCompare(a.created)).slice(0, full ? 12 : 4);
+  return `<section class="card"><p class="label">Track record adviezen<span class="r">${sm.all.n} afgerond</span></p>
+    <div class="stats" style="margin-bottom:8px"><div><span class="xs muted">Winst</span><b class="num" style="display:block;font-size:22px">${sm.all.hit}%</b></div>
+      <div><span class="xs muted">Gemiddeld per advies</span><b class="num ${sm.all.avg_r >= 0 ? "up" : "down"}" style="display:block;font-size:22px">${rr(sm.all.avg_r)}</b></div></div>
+    ${labs.map(([k, a]) => row(k, a)).join("")}
+    ${full ? Object.entries(sm.by_symbol).map(([k, a]) => row(instName(k), a)).join("") : ""}
+    <p class="label" style="margin-top:12px">Laatste uitkomsten</p>
+    <div class="tl">${last.map(x => `<div class="it"><span class="t">${esc(hm(x.created))}</span><span class="w"><b>${esc(x.side)} ${esc(instName(x.symbol))} · ${esc(x.label)}</b><span>${esc(x.result === "tijd" ? "gesloten op tijd" : x.result + " geraakt")} · ${esc(String(x.pips).replace(".", ","))}${isFx(x.symbol) ? " pips" : " $"}${x.eur != null ? " · " + eur(x.eur) : ""}</span></span><span class="adv ${x.r > 0 ? "BUY" : "SELL"}">${rr(x.r)}</span></div>`).join("")}</div>
+    <p class="xs muted" style="margin-top:8px">Aannames: instap op de koers van het advies, normale spread, geen slippage. Raken SL en TP binnen dezelfde 5 minuten, dan telt SL.</p></section>`;
+}
 function adviceCard(c, r){
   const nxt = nextAdviceAt(c);
   const head = `<p class="label">Advies${r ? `<span class="r">${esc(KIND[r.kind] || "")} · ${esc(hm(r.created))}</span>` : ""}</p>`;
@@ -581,7 +604,8 @@ function adviceCard(c, r){
         ${h.close_at ? `<p class="warnline" style="font-weight:700">Sluiten om ${esc(h.close_at)}, ook als TP of SL niet geraakt is.</p>` : ""}` : "";
     return `<div class="ar ${h.side || "NONE"}"><div class="sh"><span class="side">${esc(h.side || "GEEN")} ${esc(nm)}</span><span class="tag mk">${esc(h.strength || "")}</span></div>
       ${lv}${h.too_small ? `<p class="warnline">Kleinste positie (0,01 lot) riskeert ${eur(h.loss)}: boven je maximum van ${eur(S.cfg && S.cfg.account && S.cfg.account.risk_max_eur)}. Niet doen.</p>` : ""}
-      <p class="xs muted" style="margin-top:6px">Trend uur ${esc(h.h1)}, dag ${esc(h.d1)}${(h.against || []).length ? ". Let op: " + esc(h.against.join(" ")) : ""}</p></div>`;
+      <p class="xs muted" style="margin-top:6px">Trend uur ${esc(h.h1)}, dag ${esc(h.d1)}${(h.against || []).length ? ". Let op: " + esc(h.against.join(" ")) : ""}</p>
+      <p class="xs" style="margin-top:4px;color:var(--soft)">${esc(trackLine(advLabel(r)))}</p></div>`;
   }).join("");
   const close = S.cfg && S.cfg.account ? S.cfg.account.close_before : "22:45";
   return `<section class="card advc">${head}${rows}
@@ -759,7 +783,7 @@ function vHome(){
   if (st.planner && Date.now() - new Date(st.planner).getTime() > 75 * 60000) issues.push("De planner heeft al ruim een uur niet gedraaid (laatst " + when(st.planner) + ").");
   const wk = weekCount(), left = wk.filter(c => new Date(c.time) > new Date()).length;
   return (issues.length ? `<div class="card warn small">${issues.map(esc).join("<br>")}</div>` : "")
-    + nextCard() + todayCard() + latestCard() + chartCard() + ladder(S.market && S.market.watch, S.spot || (S.market && S.market.price))
+    + nextCard() + trackCard(false) + todayCard() + latestCard() + chartCard() + ladder(S.market && S.market.watch, S.spot || (S.market && S.market.price))
     + `<div class="stats"><section class="card stat"><p class="label">Kansen deze week</p><b>${wk.length}</b><span class="xs muted">${left} nog te gaan</span></section>
        <section class="card stat"><p class="label">Risico per trade</p><b>${eur(S.cfg && S.cfg.account ? (S.cfg.account.risk_eur || 0) : null)}</b><span class="xs muted">saldo ${eur(S.cfg && S.cfg.account && S.cfg.account.balance)}</span></section></div>`;
 }
@@ -873,7 +897,7 @@ function btCard(){
 }
 function vInfo(){
   const st = S.status || {};
-  return accountCard() + btCard() + `<section class="card"><h2>Hoe werkt het?</h2><ul class="r">
+  return trackCard(true) + accountCard() + btCard() + `<section class="card"><h2>Hoe werkt het?</h2><ul class="r">
     <li><b>Rood US-nieuws</b> (CPI, NFP, PCE, PPI, …): plan voor <b>goud of BTC</b>. Direct na het cijfer instappen, ruime stop, na ${hold()} minuten sluiten.</li>
     <li><b>Rood nieuws uit andere landen</b>: plan op het eigen valutapaar (bijv. Canada → USDCAD), alleen als de spread laag is.</li>
     <li><b>Oranje US-nieuws</b>: alleen ter info; in de terugtest gaf handelen erop verlies.</li>

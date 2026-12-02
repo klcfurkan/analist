@@ -3,7 +3,7 @@
 Elke workflow schrijft zijn eigen bestanden, zodat twee gelijktijdige runs
 elkaar niet in de weg zitten:
   planner: calendar.json, news.json, market.json, schedule.json, status.json
-  window:  done.json, index.json, reports/<id>.json, window.json
+  window:  done.json, index.json, reports/<id>.json, window.json, tracker.json
 """
 import json
 import os

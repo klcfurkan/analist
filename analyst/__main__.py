@@ -272,6 +272,14 @@ def evaluate(m, cluster, st, market, now):
             tests = st.read("tests.json", {"news_entry": []}) or {"news_entry": []}
             tests["news_entry"] = [x for x in tests["news_entry"] if x["cluster"] != test["cluster"]] + [test]
             st.write("tests.json", tests)
+    try:
+        from . import track
+        cal = st.read("calendar.json", {}) or {}
+        ctimes = {c["id"]: c["time"] for c in calendar.clusters(cal.get("relevant", []))}
+        n = track.update(st, market, load_cfg(), now, ctimes)
+        print(f"Track record: {n} advies/adviezen nagerekend.")
+    except Exception as e:  # nooit de rest blokkeren
+        print(f"Track record mislukt: {e.__class__.__name__}: {e}")
     for r in idx["reports"]:
         sig = r.get("signal")
         if r.get("cluster") != m["cluster"] or not sig or "outcome" in sig or not price:
@@ -448,7 +456,33 @@ def cmd_lean(symbols):
         print("FOUT", e)
 
 
+def cmd_track():
+    """Rekent openstaande adviezen na en publiceert tracker.json."""
+    from . import track
+    cfg, st = load_cfg(), store()
+    market = Market.from_cfg(cfg)
+    cal = st.read("calendar.json", {}) or {}
+    ctimes = {c["id"]: c["time"] for c in calendar.clusters(cal.get("relevant", []))}
+    total = 0
+    for _ in range(4):                       # max 4 rondes van 6 (Twelve Data-limiet)
+        n = track.update(st, market, cfg, now_utc(), ctimes)
+        total += n
+        if n < track.MAX_PER_RUN:
+            break
+        time.sleep(62)
+    tr = st.read("tracker.json", {}) or {}
+    for k, v in (tr.get("items") or {}).items():
+        print("UITKOMST", k, json.dumps(v, ensure_ascii=False))
+    print("SAMENVATTING", json.dumps(tr.get("summary"), ensure_ascii=False))
+    for e in market.errors:
+        print("FOUT", e)
+    st.publish(f"Track record ({total} nieuw)")
+
+
 def main(argv):
+    if argv and argv[0] == "track":
+        cmd_track()
+        return 0
     if argv and argv[0] == "lean":
         cmd_lean(argv[1:] or ["XAUUSD", "BTCUSD"])
         return 0
