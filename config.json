@@ -49,8 +49,8 @@
     "fx_max_spread_pips": 4,
     "_btc": "BTC als tweede optie bij rood US-nieuws (terugtest: richting 20/26 goed, +0,31R per trade).",
     "_fx": "Valutaparen bij rood nieuws van het eigen land, alleen bij spread <= fx_max_spread_pips (terugtest: richting 38/46 goed; positief bij lage kosten, rond nul bij ±6 pips).",
-    "lean_advice": true,
-    "_lean_advice": "Advies vooraf (BUY/SELL uit trend en momentum) 24, 8, 3, 2 en 1 uur voor elk rood event met een trade, plus het final advies 5 min vooraf. Niet getest als signaal."
+    "lean_advice": false,
+    "_lean_advice": "UIT sinds 02-12-2026. Adviestest mei-nov 2026 (187 rode momenten, 1470 adviezen): advies vóór het nieuws verliest op elk moment (24u -0,06R, 8u -0,20R, 3u -0,21R, 2u -0,17R, 1u -0,13R, 5 min -0,15R per advies). Enige plus: BTC 24u vooraf (+0,43R, n=59), maar vooral SELLs in een dalende BTC-periode en niet sterk genoeg na 18 deeltesten."
   },
   "calendar": {
     "_uitleg": "Welke events het systeem volgt. High = rood, Medium = oranje op Forex Factory.",
@@ -193,16 +193,6 @@
       "spread": 0.00034
     }
   },
-  "hourly": [
-    {
-      "symbol": "USDCHF",
-      "date": "2026-12-02",
-      "from": "04:00",
-      "until": "08:00",
-      "ignore_quiet": true
-    }
-  ],
-  "_hourly": "Uuranalyses: elk heel uur van 'from' t/m 'until' (NL-tijd) een BUY/SELL-keuze voor 'symbol'. ignore_quiet = melding ook in de stille uren. Keuze uit trend en momentum, niet getest als signaal.",
   "rules": {
     "_uitleg": "Harde regels die in elk advies staan. Het systeem kan je trades niet zien: jij houdt je eraan.",
     "max_trades_per_day": 2,
