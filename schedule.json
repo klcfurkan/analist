@@ -1,16 +1,6 @@
 {
- "updated": "2026-12-02T03:19:10Z",
+ "updated": "2026-12-02T03:32:24Z",
  "moments": [
-  {
-   "id": "hourly:USDCHF:2026-12-02T04",
-   "kind": "hourly",
-   "cluster": null,
-   "symbol": "USDCHF",
-   "ignore_quiet": true,
-   "at": "2026-12-02T03:00:00Z",
-   "impact": null,
-   "title": "Uuranalyse USDCHF"
-  },
   {
    "id": "hourly:USDCHF:2026-12-02T05",
    "kind": "hourly",
