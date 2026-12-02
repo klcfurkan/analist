@@ -26,7 +26,7 @@ class TestAdvtest(unittest.TestCase):
         a_ms = (T - timedelta(hours=3)).timestamp() * 1000
         adv = advtest.advice_at(CFG, "XAUUSD", a_ms, h1, d1, h1[-4]["c"])
         self.assertEqual(adv["side"], "BUY")
-        self.assertGreaterEqual(adv["entry"] - adv["sl"], 20)
+        self.assertGreaterEqual(adv["entry"] - adv["sl"], CFG["tactics"]["red_stop_min_usd"])
         # geen toekomstige candles gebruikt: dezelfde uitkomst als de reeks na a wordt afgekapt
         cut = [c for c in h1 if c["t"] + 3600_000 <= a_ms]
         self.assertEqual(advtest.advice_at(CFG, "XAUUSD", a_ms, cut, d1, h1[-4]["c"])["sl"], adv["sl"])

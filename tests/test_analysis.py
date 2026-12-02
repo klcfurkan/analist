@@ -44,7 +44,7 @@ class TestDecisions(unittest.TestCase):
         self.assertEqual(r["conclusion"]["action"], "NO TRADE")
         self.assertEqual(r["plan"]["bias"], "bearish")
         self.assertIn("SELL", r["plan"]["headline"])
-        self.assertIn("14:45", r["plan"]["headline"])   # 15 minuten na 14:30
+        self.assertIn("15:00", r["plan"]["headline"])   # 30 minuten na 14:30
         self.assertIsNone(r["signal"])
 
     def test_orange_is_always_no_trade(self):

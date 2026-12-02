@@ -5,6 +5,20 @@
   "rules_news": "Richting uit cijfer vs verwachting, direct instappen, stop minimaal $20 of 3x de normale kwartierbeweging, na 15 minuten sluiten.",
   "items": [
     {
+      "name": "Goud · rood US-nieuws, instap 1 min ná het cijfer, stop 2x ATR15, 30 min vasthouden",
+      "status": "ja",
+      "trades": 24,
+      "per_year": 40,
+      "direction": "14 van 24 winst",
+      "avg_r": 1.29,
+      "total_r": 31.0,
+      "halves": [
+        0.92,
+        1.9
+      ],
+      "note": "Strategietest met realistische vertraging (je leest het cijfer en stapt na ±1 minuut in). Kleine steekproef: de grootte van het voordeel is onzeker, de richting is in beide periodes positief. Dit is nu het plan."
+    },
+    {
       "name": "Advies vóór het nieuws (BUY/SELL uit de trend, 24u t/m 5 min vooraf)",
       "status": "nee",
       "trades": 1470,
@@ -34,7 +48,7 @@
     },
     {
       "name": "BTC · rood US-nieuws",
-      "status": "ja",
+      "status": "nee",
       "trades": 26,
       "per_year": 45,
       "direction": "20 van 26",
@@ -44,7 +58,7 @@
         2.4,
         5.5
       ],
-      "note": "Zelfde momenten als goud. Bij een spread van $60 nog +0,21R per trade. Jouw spread nu: $17."
+      "note": "Met 1 minuut vertraging verdwijnt het voordeel (-0,09R per trade). Alleen te halen met direct instappen op de seconde: niet haalbaar met de hand. Uitgezet."
     },
     {
       "name": "Valutaparen · rood nieuws eigen land (Standard-account)",
