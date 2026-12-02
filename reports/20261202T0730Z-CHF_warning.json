@@ -1,0 +1,155 @@
+{
+ "id": "20261202T0730Z-CHF_warning",
+ "kind": "warning",
+ "moment": "20261202T0730Z-CHF:warning",
+ "created": "2026-12-02T07:00:00Z",
+ "cluster": "20261202T0730Z-CHF",
+ "title": "🇨🇭 CHF: CPI m/m",
+ "event_time": "2026-12-02T07:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie.",
+  "headline": "Wacht het cijfer af; handel daarna op USDCHF.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 30 minuten (08:30) komt de inflatie (prijsstijging per maand) uit Zwitserland (CPI m/m).",
+  "Verwacht: -0.2%. Vorige keer: 0.2%.",
+  "Valt het cijfer hoger uit dan verwacht, dan wordt de Zwitserse frank meestal sterker: USDCHF daalt dan meestal.",
+  "Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een lage spread."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0,
+  "bias_reasons": [],
+  "headline": "Om 08:30: nieuws uit Zwitserland → handel op USDCHF. Alleen instappen als de spread ≤ 4 pips is.",
+  "time": "08:30",
+  "steps": [
+   {
+    "side": "SELL",
+    "when": "08:30",
+    "entry": 0.84642,
+    "stop": 0.8474190539806818,
+    "target": null,
+    "rr": null,
+    "text": "Om 08:30, zodra CPI m/m ≥ -0,1% is: direct SELL 0,06 lot USDCHF, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 10 pips boven je instap, sluit om 08:45. 0,06 lot: risico €9,12, spread ±€2,61, marge €27,59.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.06,
+     "risk_budget": 10.0,
+     "loss": 9.120328400783478,
+     "gain": null,
+     "spread_cost": 2.6075701228735286,
+     "spread_usd": 0.0004,
+     "margin": 27.58874379253265,
+     "margin_pct": 39.4914740803502,
+     "per_dollar": 6518.92530718382,
+     "too_small": false,
+     "loss_01": 15.200547334639133,
+     "margin_01": 45.98123965422108,
+     "currency": "EUR",
+     "symbol": "USDCHF"
+    },
+    "cond": "CPI m/m ≥ -0,1% is en de spread ≤ 4 pips",
+    "instrument": "USDCHF"
+   },
+   {
+    "side": "BUY",
+    "when": "08:30",
+    "entry": 0.84642,
+    "stop": 0.845420946019318,
+    "target": null,
+    "rr": null,
+    "text": "Om 08:30, zodra CPI m/m ≤ -0,3% is: direct BUY 0,06 lot USDCHF, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 10 pips onder je instap, sluit om 08:45. 0,06 lot: risico €9,12, spread ±€2,61, marge €27,59.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.06,
+     "risk_budget": 10.0,
+     "loss": 9.120328400783478,
+     "gain": null,
+     "spread_cost": 2.6075701228735286,
+     "spread_usd": 0.0004,
+     "margin": 27.58874379253265,
+     "margin_pct": 39.4914740803502,
+     "per_dollar": 6518.92530718382,
+     "too_small": false,
+     "loss_01": 15.200547334639133,
+     "margin_01": 45.98123965422108,
+     "currency": "EUR",
+     "symbol": "USDCHF"
+    },
+    "cond": "CPI m/m ≤ -0,3% is en de spread ≤ 4 pips",
+    "instrument": "USDCHF"
+   }
+  ],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "between": "Valt het cijfer precies -0,2%: niets doen.",
+  "note": "Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt.",
+  "price_ref": 0.84642,
+  "instrument": "USDCHF"
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst."
+ ],
+ "uncertainties": [
+  "Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt hij vaak breder.",
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: lees het af op Forex Factory."
+ ],
+ "changes_if": [
+  "Is de spread op het moment zelf hoger dan de grens: niet instappen."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 08:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 CPI m/m",
+     "verwacht -0.2% · vorig 0.2%"
+    ]
+   ],
+   "text": [
+    "CPI m/m: Totale consumentenprijsinflatie per maand. Hoger dan verwacht werkt meestal negatief voor goud via rente en dollar."
+   ]
+  },
+  {
+   "title": "Markt: USDCHF",
+   "rows": [
+    [
+     "Koers nu",
+     "0,84642"
+    ],
+    [
+     "Normale beweging per kwartier",
+     "3 pips"
+    ],
+    [
+     "Stop (3× normale kwartierbeweging)",
+     "10 pips"
+    ],
+    [
+     "Spreadgrens",
+     "4 pips"
+    ],
+    [
+     "Jouw normale spread",
+     "3 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.84642
+}
