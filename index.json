@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261202T0730Z-CHF_confirm",
+   "kind": "confirm",
+   "created": "2026-12-02T08:00:00Z",
+   "title": "🇨🇭 CHF: CPI m/m",
+   "impact": "High",
+   "event_time": "2026-12-02T07:30:00Z",
+   "cluster": "20261202T0730Z-CHF",
+   "action": "NO TRADE",
+   "direction": "bullish",
+   "probability": "n.v.t.",
+   "headline": "Instap volgens plan was om 08:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 08:45. Nu nog instappen: niet doen.",
+   "label": "Niet handelen",
+   "direction_plain": "omhoog",
+   "summary": [
+    "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0730Z-CHF_post",
    "kind": "post",
    "created": "2026-12-02T07:35:00Z",
@@ -495,5 +514,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T07:35:00Z"
+ "updated": "2026-12-02T08:00:00Z"
 }
