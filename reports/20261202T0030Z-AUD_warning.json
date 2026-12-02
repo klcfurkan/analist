@@ -1,0 +1,155 @@
+{
+ "id": "20261202T0030Z-AUD_warning",
+ "kind": "warning",
+ "moment": "20261202T0030Z-AUD:warning",
+ "created": "2026-12-02T00:00:00Z",
+ "cluster": "20261202T0030Z-AUD",
+ "title": "🇦🇺 AUD: GDP q/q",
+ "event_time": "2026-12-02T00:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie.",
+  "headline": "Wacht het cijfer af; handel daarna op AUDUSD.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 30 minuten (01:30) komt de economische groei uit Australië (GDP q/q).",
+  "Verwacht: 0.5%. Vorige keer: 0.4%.",
+  "Valt het cijfer hoger uit dan verwacht, dan wordt de Australische dollar meestal sterker: AUDUSD stijgt dan meestal.",
+  "Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een lage spread."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0,
+  "bias_reasons": [],
+  "headline": "Om 01:30: nieuws uit Australië → handel op AUDUSD. Alleen instappen als de spread ≤ 4 pips is.",
+  "time": "01:30",
+  "steps": [
+   {
+    "side": "BUY",
+    "when": "01:30",
+    "entry": 0.66228,
+    "stop": 0.6612471835343933,
+    "target": null,
+    "rr": null,
+    "text": "Om 01:30, zodra GDP q/q ≥ 0,6% is: direct BUY 0,07 lot AUDUSD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 10 pips onder je instap, sluit om 01:45. 0,07 lot: risico €9,23, spread ±€2,58, marge €21,33.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.07,
+     "risk_budget": 10.0,
+     "loss": 9.229516204331446,
+     "gain": null,
+     "spread_cost": 2.5766080795067636,
+     "spread_usd": 0.0004,
+     "margin": 21.330449986196744,
+     "margin_pct": 30.533137684220936,
+     "per_dollar": 6441.52019876691,
+     "too_small": false,
+     "loss_01": 13.185023149044923,
+     "margin_01": 30.472071408852493,
+     "currency": "EUR",
+     "symbol": "AUDUSD"
+    },
+    "cond": "GDP q/q ≥ 0,6% is en de spread ≤ 4 pips",
+    "instrument": "AUDUSD"
+   },
+   {
+    "side": "SELL",
+    "when": "01:30",
+    "entry": 0.66228,
+    "stop": 0.6633128164656067,
+    "target": null,
+    "rr": null,
+    "text": "Om 01:30, zodra GDP q/q ≤ 0,4% is: direct SELL 0,07 lot AUDUSD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 10 pips boven je instap, sluit om 01:45. 0,07 lot: risico €9,23, spread ±€2,58, marge €21,33.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.07,
+     "risk_budget": 10.0,
+     "loss": 9.229516204331446,
+     "gain": null,
+     "spread_cost": 2.5766080795067636,
+     "spread_usd": 0.0004,
+     "margin": 21.330449986196744,
+     "margin_pct": 30.533137684220936,
+     "per_dollar": 6441.52019876691,
+     "too_small": false,
+     "loss_01": 13.185023149044923,
+     "margin_01": 30.472071408852493,
+     "currency": "EUR",
+     "symbol": "AUDUSD"
+    },
+    "cond": "GDP q/q ≤ 0,4% is en de spread ≤ 4 pips",
+    "instrument": "AUDUSD"
+   }
+  ],
+  "risk_notes": [
+   "Je risico is €10,00 per trade: 14% van je saldo van €69,86. Na 6 verliezen op rij is er nog €9,86 over."
+  ],
+  "between": "Valt het cijfer precies 0,5%: niets doen.",
+  "note": "Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt.",
+  "price_ref": 0.66228,
+  "instrument": "AUDUSD"
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst."
+ ],
+ "uncertainties": [
+  "Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt hij vaak breder.",
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: lees het af op Forex Factory."
+ ],
+ "changes_if": [
+  "Is de spread op het moment zelf hoger dan de grens: niet instappen."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "wo 2 dec 01:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 GDP q/q",
+     "verwacht 0.5% · vorig 0.4%"
+    ]
+   ],
+   "text": [
+    "GDP q/q: Economische groei per kwartaal (geannualiseerd). Sterker dan verwacht → sterkere dollar → meestal negatief voor goud."
+   ]
+  },
+  {
+   "title": "Markt: AUDUSD",
+   "rows": [
+    [
+     "Koers nu",
+     "0,66228"
+    ],
+    [
+     "Normale beweging per kwartier",
+     "3 pips"
+    ],
+    [
+     "Stop (3× normale kwartierbeweging)",
+     "10 pips"
+    ],
+    [
+     "Spreadgrens",
+     "4 pips"
+    ],
+    [
+     "Jouw normale spread",
+     "4 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 0.66228
+}
