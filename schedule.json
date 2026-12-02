@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02T08:25:29Z",
+ "updated": "2026-12-02T08:38:48Z",
  "moments": [
   {
    "id": "daily:2026-12-02",
@@ -8,14 +8,6 @@
    "at": "2026-12-02T07:00:00Z",
    "impact": null,
    "title": "Dagelijkse analyse"
-  },
-  {
-   "id": "20261202T0730Z-CHF:confirm",
-   "kind": "confirm",
-   "cluster": "20261202T0730Z-CHF",
-   "at": "2026-12-02T08:00:00Z",
-   "impact": "High",
-   "title": "🇨🇭 CHF: CPI m/m"
   },
   {
    "id": "20261202T0730Z-CHF:eval",

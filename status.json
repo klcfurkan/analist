@@ -1,9 +1,7 @@
 {
- "planner": "2026-12-02T08:25:29Z",
+ "planner": "2026-12-02T08:38:48Z",
  "calendar_error": null,
- "calendar_fetched": "2026-12-02T07:32:05Z",
+ "calendar_fetched": "2026-12-02T08:38:48Z",
  "news_errors": [],
- "next_moments": [
-  "20261202T0730Z-CHF:eval"
- ]
+ "next_moments": []
 }
