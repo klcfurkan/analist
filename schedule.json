@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-03T08:57:26Z",
+ "updated": "2026-12-03T09:10:40Z",
  "moments": [
-  {
-   "id": "daily:2026-12-03",
-   "kind": "daily",
-   "cluster": null,
-   "at": "2026-12-03T07:00:00Z",
-   "impact": null,
-   "title": "Dagelijkse analyse"
-  },
   {
    "id": "20261203T1500Z:warning",
    "kind": "warning",
