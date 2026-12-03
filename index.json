@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261203T1500Z_post",
+   "kind": "post",
+   "created": "2026-12-03T15:05:00Z",
+   "title": "ISM Services PMI",
+   "impact": "Medium",
+   "event_time": "2026-12-03T15:00:00Z",
+   "cluster": "20261203T1500Z",
+   "action": "NO TRADE",
+   "direction": "neutraal",
+   "probability": "laag",
+   "headline": "ISM Services PMI: werkelijk cijfer niet automatisch beschikbaar. Niet handelen.",
+   "label": "Niet handelen",
+   "direction_plain": "geen duidelijke richting",
+   "summary": [
+    "Het werkelijke cijfer van de stemming in de dienstensector kwam niet automatisch binnen; de beoordeling kijkt alleen naar de koers."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261203T1500Z_ready",
    "kind": "ready",
    "created": "2026-12-03T14:55:00Z",
@@ -571,5 +590,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-03T14:55:00Z"
+ "updated": "2026-12-03T15:05:00Z"
 }
