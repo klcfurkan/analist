@@ -1,9 +1,10 @@
 {
- "planner": "2026-12-03T13:15:45Z",
+ "planner": "2026-12-03T13:29:10Z",
  "calendar_error": null,
  "calendar_fetched": "2026-12-03T12:30:31Z",
  "news_errors": [],
  "next_moments": [
-  "20261203T1500Z:warning"
+  "20261203T1500Z:warning",
+  "20261203T1500Z:ready"
  ]
 }
