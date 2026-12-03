@@ -1,14 +1,6 @@
 {
- "updated": "2026-12-03T15:16:02Z",
+ "updated": "2026-12-03T15:29:29Z",
  "moments": [
-  {
-   "id": "20261203T1500Z:post",
-   "kind": "post",
-   "cluster": "20261203T1500Z",
-   "at": "2026-12-03T15:05:00Z",
-   "impact": "Medium",
-   "title": "ISM Services PMI"
-  },
   {
    "id": "20261203T1500Z:eval",
    "kind": "eval",
