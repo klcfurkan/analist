@@ -1,5 +1,5 @@
 {
- "updated": 1796324593,
+ "updated": 1796325392,
  "errors": [],
  "items": [
   {
@@ -9,14 +9,6 @@
    "ts": 1796316583,
    "cat": "conflict",
    "score": 4
-  },
-  {
-   "t": "The risks of selling your gold in 'Wild West' market",
-   "u": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC",
-   "ts": 1796279097,
-   "cat": "goud",
-   "score": 5
   },
   {
    "t": "Rubio warns Ukraine war risks spreading into other countries",
@@ -33,14 +25,6 @@
    "ts": 1796202000,
    "cat": "rente",
    "score": 5
-  },
-  {
-   "t": "Asbestos in the air: Russian strikes spark fears of hidden health crisis in Ukraine",
-   "u": "https://www.bbc.co.uk/news/articles/cmedqgwegjzqo?at_medium=RSS&at_campaign=rss",
-   "s": "BBC",
-   "ts": 1796171016,
-   "cat": "conflict",
-   "score": 4
   }
  ]
 }
