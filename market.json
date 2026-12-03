@@ -1,53 +1,53 @@
 {
- "updated": "2026-12-03T06:43:57Z",
- "price": 3679.44661,
+ "updated": "2026-12-03T07:24:12Z",
+ "price": 3667.70585,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "omhoog",
  "trend_d1": "omlaag",
- "change_today": 0.9966783399970813,
- "atr_h1": 15.975361067351995,
+ "change_today": 0.6744076599539461,
+ "atr_h1": 17.938753848255562,
  "atr_d1": 80.416825127351,
  "support": [
-  "hoogste punt gisteren",
-  3678.36386
+  "rond getal $3.650",
+  3650.0
  ],
  "resistance": [
-  "hoogste punt vorige week",
-  3689.084
+  "recente top",
+  3669.39379
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "rond getal $3.700",
-   "price": 3700.0,
+   "name": "hoogste punt gisteren",
+   "price": 3678.36386,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "hoogste punt vorige week",
-   "price": 3689.084,
+   "name": "recente top",
+   "price": 3669.39379,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "hoogste punt gisteren",
-   "price": 3678.36386,
+   "name": "rond getal $3.650",
+   "price": 3650.0,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente top",
-   "price": 3669.39379,
+   "name": "laagste punt vandaag",
+   "price": 3636.66547,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.679,45, 1,0% hoger dan vannacht.",
+  "Goud staat op $3.667,71, 0,7% hoger dan vannacht.",
   "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
-  "Een normale beweging is nu ongeveer $16 per uur."
+  "Een normale beweging is nu ongeveer $18 per uur."
  ],
- "eurusd_24h": -0.32186867757952875,
+ "eurusd_24h": -0.3310344827586076,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 4.36
+ "paxg_offset": 7.45
 }
