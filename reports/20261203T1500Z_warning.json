@@ -1,0 +1,282 @@
+{
+ "id": "20261203T1500Z_warning",
+ "kind": "warning",
+ "moment": "20261203T1500Z:warning",
+ "created": "2026-12-03T14:30:00Z",
+ "cluster": "20261203T1500Z",
+ "title": "ISM Services PMI",
+ "event_time": "2026-12-03T15:00:00Z",
+ "impact": "Medium",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie: de richting hangt af van de uitkomst en spreads zijn rond de publicatie het hoogst.",
+  "headline": "Wacht de cijfers af. Daarna volgt een beoordeling.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 30 minuten (16:00) komt de stemming in de dienstensector (ISM Services PMI).",
+  "Verwacht: 54.6. Vorige keer: 54.5.",
+  "Valt het cijfer hoger uit dan verwacht, dan is dat meestal slecht voor goud; lager dan verwacht is meestal goed voor goud.",
+  "Goud beweegt vandaag al meer dan op een gemiddelde dag: reacties kunnen grillig zijn.",
+  "Advies: nog niet handelen. Vlak na de cijfers is de koers grillig en de spread hoog. De beoordeling volgt om 16:05."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "hoogste punt vandaag",
+   "price": 3776.14984,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "rond getal $3.750",
+   "price": 3750.0,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.725",
+   "price": 3725.0,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.700",
+   "price": 3700.0,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0.0,
+  "bias_reasons": [
+   "Trend korte termijn: omhoog.",
+   "Trend lange termijn: zijwaarts, licht omlaag.",
+   "De dollar is sterker geworden (ongunstig voor goud)."
+  ],
+  "time": "16:00",
+  "steps": [],
+  "headline": "Om 16:00: oranje nieuws, alleen ter info. Advies: niet handelen. In de terugtest (mei–nov 2026, 33 trades) gaf oranje nieuws bij elke aanpak verlies.",
+  "note": "Wil je toch meekijken: valt het cijfer duidelijk hoger uit dan verwacht, dan zakt goud meestal iets; lager dan verwacht, dan stijgt het meestal iets. De bewegingen zijn vaak te klein voor de spread.",
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 24% van je saldo van €62,57. Na 4 verliezen op rij is er nog €2,57 over."
+  ],
+  "between": null,
+  "price_ref": 3745.87953
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst.",
+  "Goud beweegt vandaag al meer dan op een gemiddelde dag: reacties kunnen grillig zijn. (dagrange 1,7× ATR D1)",
+  "Goud is de laatste uren snel gestegen; een adempauze ligt voor de hand. (RSI H1 70)"
+ ],
+ "uncertainties": [
+  "Revisies van eerdere cijfers en onderliggende details kunnen de reactie bepalen.",
+  "Rond de publicatie kunnen spreads sterk oplopen en kan slippage optreden."
+ ],
+ "changes_if": [
+  "Na de publicatie: zie de scenario's hieronder; de beoordeling op T+5 vergelijkt het werkelijke cijfer met de verwachting en kijkt of goud de verwachte kant op beweegt."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "do 3 dec 16:00 (Nederlandse tijd)"
+    ],
+    [
+     "🟠 ISM Services PMI",
+     "verwacht 54.6 · vorig 54.5"
+    ]
+   ],
+   "text": [
+    "ISM Services PMI: Inkoopmanagersindex diensten, de grootste sector van de VS."
+   ]
+  },
+  {
+   "title": "Scenario's",
+   "cards": [
+    {
+     "title": "Hoger dan verwacht (≥ 55,6)",
+     "text": "Meestal sterkere dollar → bearish voor goud. SELL pas overwegen als goud na de publicatie daalt en onder rond getal $3.725 blijft, en de beweging op T+5/T+30 standhoudt."
+    },
+    {
+     "title": "Lager dan verwacht (≤ 53,6)",
+     "text": "Meestal zwakkere dollar → bullish voor goud. BUY pas overwegen als goud na de publicatie stijgt en boven rond getal $3.750 blijft, en de beweging op T+5/T+30 standhoudt."
+    },
+    {
+     "title": "In lijn (53,6 – 55,6)",
+     "text": "Weinig verrassing. De reactie hangt dan af van details (revisies, onderliggende cijfers) en is vaak kort en grillig → waarschijnlijk NO TRADE."
+    }
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.745,88"
+    ],
+    [
+     "Sinds vannacht",
+     "+2,82%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "+2,38%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+2,50%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "omhoog"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "zijwaarts, licht omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$24 / $80"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0822"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "-0,42% / -1,05%"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,42%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.692,37 / $3.663,51 / $3.642,68"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.699,83 / $3.853,17 / $4.250,57"
+    ],
+    [
+     "RSI 14 (H1)",
+     "70"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$15,53 / $23,96 / $80,42"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "1,7×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "+0,3× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.776,15 / $3.636,67"
+    ],
+    [
+     "High / low gisteren",
+     "$3.678,36 / $3.571,30"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.690,04 / $3.636,67"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "rond getal $3.750 (+$4,12, 0,2× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "hoogste punt vandaag · $3.776,15 (+$30,27, 1,3× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "rond getal $3.800 (+$54,12, 2,3× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "rond getal $3.725 (−$20,88, 0,9× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "rond getal $3.700 (−$45,88, 1,9× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "hoogste punt vorige week · $3.689,08 (−$56,80, 2,4× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Relevant nieuws",
+   "collapsed": true,
+   "links": [
+    {
+     "t": "Russia strikes shopping centre as wave of deadly attacks causes chaos in Kyiv",
+     "u": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796300679,
+     "cat": "conflict"
+    },
+    {
+     "t": "The risks of selling your gold in 'Wild West' market",
+     "u": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796279097,
+     "cat": "goud"
+    },
+    {
+     "t": "Rubio warns Ukraine war risks spreading into other countries",
+     "u": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796254876,
+     "cat": "conflict"
+    },
+    {
+     "t": "ECB publishes new digital euro progress report",
+     "u": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+     "s": "ECB",
+     "ts": 1796202000,
+     "cat": "rente"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "Rentecijfers (FRED) niet beschikbaar.",
+  "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
+  "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
+ ],
+ "price": 3745.87953
+}
