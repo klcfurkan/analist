@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "daily_2026-12-03",
+   "kind": "daily",
+   "created": "2026-12-03T07:00:00Z",
+   "title": "Dagelijkse analyse",
+   "impact": null,
+   "event_time": null,
+   "cluster": null,
+   "action": "NO TRADE",
+   "direction": "neutraal (technisch)",
+   "probability": "laag",
+   "headline": "Nog niets doen: wacht op het nieuws van vandaag.",
+   "label": "Niet handelen",
+   "direction_plain": "geen duidelijke richting",
+   "summary": [
+    "Goud staat op $3.681,75, 1,1% hoger dan vannacht."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261202T0730Z-CHF_confirm",
    "kind": "confirm",
    "created": "2026-12-02T08:00:00Z",
@@ -514,5 +533,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-02T08:00:00Z"
+ "updated": "2026-12-03T07:00:00Z"
 }

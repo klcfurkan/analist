@@ -1,0 +1,259 @@
+{
+ "id": "daily_2026-12-03",
+ "kind": "daily",
+ "moment": "daily:2026-12-03",
+ "created": "2026-12-03T07:00:00Z",
+ "cluster": null,
+ "title": "Dagelijkse analyse",
+ "event_time": null,
+ "impact": null,
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "neutraal (technisch)",
+  "probability": "laag",
+  "opportunity": "De analist zoekt alleen kansen rond nieuws. Dit overzicht is de achtergrond.",
+  "headline": "Nog niets doen: wacht op het nieuws van vandaag.",
+  "label": "Niet handelen",
+  "direction_plain": "geen duidelijke richting"
+ },
+ "summary": [
+  "Goud staat op $3.681,75, 1,1% hoger dan vannacht.",
+  "Korte termijn (uurgrafiek): omhoog. Lange termijn (daggrafiek): omlaag.",
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
+  "Vandaag belangrijk: de stemming in de dienstensector om 16:00 (oranje). Vooraf krijg je een voorbeschouwing."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "rond getal $3.700",
+   "price": 3700.0,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "hoogste punt vorige week",
+   "price": 3689.084,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "hoogste punt gisteren",
+   "price": 3678.36386,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "recente top",
+   "price": 3669.39379,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "neutraal",
+  "score": -0.5,
+  "bias_reasons": [
+   "Trend korte termijn: omhoog.",
+   "Trend lange termijn: omlaag.",
+   "De dollar is sterker geworden (ongunstig voor goud)."
+  ],
+  "headline": "Vandaag draait het om het nieuws; geen aparte dagtrade. Rond 16:00 nieuws: geen dagtrade openen vlak ervoor; volg dan het nieuwsplan.",
+  "steps": [],
+  "note": "Dagtrades zijn gebaseerd op trend en prijsniveaus, niet op nieuws. Ook deze regels zijn nog niet getest op historische data.",
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 24% van je saldo van €62,57. Na 4 verliezen op rij is er nog €2,57 over."
+  ]
+ },
+ "reasons": [
+  "Korte termijn (uurgrafiek): omhoog; lange termijn (daggrafiek): omlaag.",
+  "Dichtstbijzijnde plafond: hoogste punt vorige week · $3.689,08; vloer: hoogste punt gisteren · $3.678,36."
+ ],
+ "uncertainties": [
+  "De richting op de grafiek zegt weinig over hoe goud op nieuws reageert."
+ ],
+ "changes_if": [
+  "Rond elk event volgt een eigen beoordeling met de cijfers en de koersreactie."
+ ],
+ "sections": [
+  {
+   "title": "Agenda vandaag",
+   "rows": [
+    [
+     "16:00 🟠",
+     "ISM Services PMI"
+    ]
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.681,75"
+    ],
+    [
+     "Sinds vannacht",
+     "+1,06%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "+2,00%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+0,75%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "omhoog"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$16 / $80"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0838"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "-0,34% / -0,96%"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud. (EUR/USD -0,34%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.653,50 / $3.642,33 / $3.637,00"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.693,97 / $3.850,75 / $4.249,96"
+    ],
+    [
+     "RSI 14 (H1)",
+     "64"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$9,98 / $15,98 / $80,42"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "0,7×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "+0,6× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.690,04 / $3.636,67"
+    ],
+    [
+     "High / low gisteren",
+     "$3.678,36 / $3.571,30"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.690,04 / $3.636,67"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "hoogste punt vorige week · $3.689,08 (+$7,33, 0,5× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "rond getal $3.700 (+$18,25, 1,1× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "rond getal $3.725 (+$43,25, 2,7× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "hoogste punt gisteren · $3.678,36 (−$3,39, 0,2× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "recente top · $3.669,39 (−$12,36, 0,8× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "rond getal $3.650 (−$31,75, 2,0× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Relevant nieuws",
+   "collapsed": true,
+   "links": [
+    {
+     "t": "The risks of selling your gold in 'Wild West' market",
+     "u": "https://www.bbc.co.uk/news/articles/ck792l83ee8eo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796279097,
+     "cat": "goud"
+    },
+    {
+     "t": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+     "u": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796256942,
+     "cat": "conflict"
+    },
+    {
+     "t": "Rubio warns Ukraine war risks spreading into other countries",
+     "u": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796254876,
+     "cat": "conflict"
+    },
+    {
+     "t": "ECB publishes new digital euro progress report",
+     "u": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
+     "s": "ECB",
+     "ts": 1796202000,
+     "cat": "rente"
+    },
+    {
+     "t": "Asbestos in the air: Russian strikes spark fears of hidden health crisis in Ukraine",
+     "u": "https://www.bbc.co.uk/news/articles/cmedqgwegjzqo?at_medium=RSS&at_campaign=rss",
+     "s": "BBC",
+     "ts": 1796171016,
+     "cat": "conflict"
+    }
+   ]
+  }
+ ],
+ "missing": [
+  "Rentecijfers (FRED) niet beschikbaar.",
+  "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
+  "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
+ ],
+ "price": 3681.74957
+}
