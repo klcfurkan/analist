@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T23:16:06Z",
+ "updated": "2026-12-03T23:56:01Z",
  "price": 3729.81239,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "omhoog",
@@ -47,7 +47,7 @@
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $21 per uur."
  ],
- "eurusd_24h": -0.20267157991709084,
+ "eurusd_24h": -0.22109626900045365,
  "missing": [
   "Rentecijfers (FRED) niet beschikbaar."
  ],
@@ -55,5 +55,5 @@
   "US Treasury-rente niet beschikbaar (FetchError); FRED geprobeerd.",
   "FRED niet beschikbaar (https://fred.stlouisfed.org/graph/fredgraph.csv: TimeoutError)"
  ],
- "paxg_offset": 14.71
+ "paxg_offset": 12.27
 }
