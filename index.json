@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261203T1500Z_ready",
+   "kind": "ready",
+   "created": "2026-12-03T14:55:00Z",
+   "title": "ISM Services PMI",
+   "impact": "Medium",
+   "event_time": "2026-12-03T15:00:00Z",
+   "cluster": "20261203T1500Z",
+   "action": "NO TRADE",
+   "direction": "afhankelijk van het cijfer",
+   "probability": "n.v.t.",
+   "headline": "Wacht de cijfers af. Daarna volgt een beoordeling.",
+   "label": "Niet handelen",
+   "direction_plain": "afhankelijk van het cijfer",
+   "summary": [
+    "Over 5 minuten (16:00) komt de stemming in de dienstensector (ISM Services PMI)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261203T1500Z_warning",
    "kind": "warning",
    "created": "2026-12-03T14:30:00Z",
@@ -552,5 +571,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-03T14:30:00Z"
+ "updated": "2026-12-03T14:55:00Z"
 }
