@@ -199,18 +199,98 @@
    "cluster": "20261202T0730Z-CHF",
    "created": "2026-12-02T05:30:00Z",
    "title": "🇨🇭 CHF: CPI m/m"
+  },
+  "hourly_USDCHF_2026-12-02T07:USDCHF": {
+   "symbol": "USDCHF",
+   "side": "BUY",
+   "strength": "duidelijk",
+   "entry": 0.84679,
+   "exit": 0.8453112635715051,
+   "sl": 0.8453112635715051,
+   "tp": 0.8490081046427426,
+   "result": "SL",
+   "r": -1.23,
+   "eur": -12.15,
+   "pips": -18.2,
+   "close": "2026-12-02T08:00:00Z",
+   "report": "hourly_USDCHF_2026-12-02T07",
+   "kind": "hourly",
+   "label": "uuranalyse",
+   "cluster": "20261202T0730Z-CHF",
+   "created": "2026-12-02T06:00:00Z",
+   "title": "Uuranalyse USDCHF"
+  },
+  "20261202T0730Z-CHF_lean1:USDCHF": {
+   "symbol": "USDCHF",
+   "side": "BUY",
+   "strength": "duidelijk",
+   "entry": 0.84658,
+   "exit": 0.8451683161739457,
+   "sl": 0.8451683161739457,
+   "tp": 0.8486975257390813,
+   "result": "SL",
+   "r": -1.24,
+   "eur": -11.81,
+   "pips": -17.5,
+   "close": "2026-12-02T08:00:00Z",
+   "report": "20261202T0730Z-CHF_lean1",
+   "kind": "lean",
+   "label": "1u vooraf",
+   "cluster": "20261202T0730Z-CHF",
+   "created": "2026-12-02T06:30:00Z",
+   "title": "🇨🇭 CHF: CPI m/m"
+  },
+  "hourly_USDCHF_2026-12-02T08:USDCHF": {
+   "symbol": "USDCHF",
+   "side": "BUY",
+   "strength": "duidelijk",
+   "entry": 0.84642,
+   "exit": 0.8450083161739457,
+   "sl": 0.8450083161739457,
+   "tp": 0.8485375257390813,
+   "result": "SL",
+   "r": -1.24,
+   "eur": -11.81,
+   "pips": -17.5,
+   "close": "2026-12-02T08:00:00Z",
+   "report": "hourly_USDCHF_2026-12-02T08",
+   "kind": "hourly",
+   "label": "uuranalyse",
+   "cluster": "20261202T0730Z-CHF",
+   "created": "2026-12-02T07:00:31Z",
+   "title": "Uuranalyse USDCHF"
+  },
+  "20261202T0730Z-CHF_ready:USDCHF": {
+   "symbol": "USDCHF",
+   "side": "BUY",
+   "strength": "duidelijk",
+   "entry": 0.84488,
+   "exit": 0.84643,
+   "sl": 0.8435048650190288,
+   "tp": 0.8469427024714568,
+   "result": "tijd",
+   "r": 0.88,
+   "eur": 8.21,
+   "pips": 12.1,
+   "close": "2026-12-02T07:45:00Z",
+   "report": "20261202T0730Z-CHF_ready",
+   "kind": "ready",
+   "label": "final (5 min)",
+   "cluster": "20261202T0730Z-CHF",
+   "created": "2026-12-02T07:25:00Z",
+   "title": "🇨🇭 CHF: CPI m/m"
   }
  },
  "summary": {
   "all": {
-   "n": 10,
-   "wins": 4,
-   "hit": 40,
-   "avg_r": -0.57,
-   "total_r": -5.69,
-   "eur": -48.4,
+   "n": 14,
+   "wins": 5,
+   "hit": 36,
+   "avg_r": -0.61,
+   "total_r": -8.52,
+   "eur": -75.96,
    "tp": 1,
-   "sl": 6
+   "sl": 9
   },
   "by_label": {
    "3u vooraf": {
@@ -234,22 +314,22 @@
     "sl": 1
    },
    "1u vooraf": {
-    "n": 1,
+    "n": 2,
     "wins": 1,
-    "hit": 100,
-    "avg_r": 0.14,
-    "total_r": 0.14,
-    "eur": 1.33,
+    "hit": 50,
+    "avg_r": -0.55,
+    "total_r": -1.1,
+    "eur": -10.48,
     "tp": 0,
-    "sl": 0
+    "sl": 1
    },
    "final (5 min)": {
-    "n": 1,
-    "wins": 1,
+    "n": 2,
+    "wins": 2,
     "hit": 100,
-    "avg_r": 0.12,
-    "total_r": 0.12,
-    "eur": 1.05,
+    "avg_r": 0.5,
+    "total_r": 1.0,
+    "eur": 9.26,
     "tp": 0,
     "sl": 0
    },
@@ -264,14 +344,14 @@
     "sl": 1
    },
    "uuranalyse": {
-    "n": 3,
+    "n": 5,
     "wins": 0,
     "hit": 0,
     "avg_r": -1.22,
-    "total_r": -3.65,
-    "eur": -30.15,
+    "total_r": -6.12,
+    "eur": -54.11,
     "tp": 0,
-    "sl": 3
+    "sl": 5
    }
   },
   "by_symbol": {
@@ -286,16 +366,16 @@
     "sl": 0
    },
    "USDCHF": {
-    "n": 6,
-    "wins": 0,
-    "hit": 0,
-    "avg_r": -1.22,
-    "total_r": -7.29,
-    "eur": -63.31,
+    "n": 10,
+    "wins": 1,
+    "hit": 10,
+    "avg_r": -1.01,
+    "total_r": -10.12,
+    "eur": -90.87,
     "tp": 0,
-    "sl": 6
+    "sl": 9
    }
   }
  },
- "updated": "2026-12-02T08:30:00Z"
+ "updated": "2026-12-03T16:00:00Z"
 }
