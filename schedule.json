@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T22:49:30Z",
+ "updated": "2026-12-03T23:02:50Z",
  "moments": [
   {
    "id": "daily:2026-12-04",
@@ -150,6 +150,14 @@
    "kind": "daily",
    "cluster": null,
    "at": "2026-12-10T07:00:00Z",
+   "impact": null,
+   "title": "Dagelijkse analyse"
+  },
+  {
+   "id": "daily:2026-12-11",
+   "kind": "daily",
+   "cluster": null,
+   "at": "2026-12-11T07:00:00Z",
    "impact": null,
    "title": "Dagelijkse analyse"
   }
