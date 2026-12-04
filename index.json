@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "daily_2026-12-04",
+   "kind": "daily",
+   "created": "2026-12-04T07:00:00Z",
+   "title": "Dagelijkse analyse",
+   "impact": null,
+   "event_time": null,
+   "cluster": null,
+   "action": "NO TRADE",
+   "direction": "neutraal (technisch)",
+   "probability": "laag",
+   "headline": "Nog niets doen: wacht op het nieuws van vandaag.",
+   "label": "Niet handelen",
+   "direction_plain": "geen duidelijke richting",
+   "summary": [
+    "Goud staat op $3.646,84, 2,2% lager dan vannacht."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261203T1500Z_post",
    "kind": "post",
    "created": "2026-12-03T15:05:00Z",
@@ -590,5 +609,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-03T15:05:00Z"
+ "updated": "2026-12-04T07:00:00Z"
 }
