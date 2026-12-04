@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-04T06:35:21Z",
- "price": 3645.64346,
+ "updated": "2026-12-04T07:15:09Z",
+ "price": 3639.14262,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -2.2401878197386704,
- "atr_h1": 21.37964334886634,
+ "change_today": -2.414511201711378,
+ "atr_h1": 20.63102168109021,
  "atr_d1": 84.63593549214656,
  "support": [
-  "laagste punt vandaag",
-  3642.27426
+  "laagste punt gisteren",
+  3636.66547
  ],
  "resistance": [
-  "recente bodem",
-  3646.57404
+  "bodem Aziatische sessie",
+  3642.15813
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "rond getal $3.650",
-   "price": 3650.0,
+   "name": "recente bodem",
+   "price": 3646.57404,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "recente bodem",
-   "price": 3646.57404,
+   "name": "bodem Aziatische sessie",
+   "price": 3642.15813,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
-  },
-  {
-   "type": "vloer",
-   "name": "laagste punt vandaag",
-   "price": 3642.27426,
-   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
    "name": "laagste punt gisteren",
    "price": 3636.66547,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.645,64, 2,2% lager dan vannacht.",
+  "Goud staat op $3.639,14, 2,4% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal stabiel.",
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $21 per uur."
  ],
- "eurusd_24h": -0.0922679461155318,
+ "eurusd_24h": -0.13845301827578593,
  "missing": [],
  "errors": [],
- "paxg_offset": 10.12
+ "paxg_offset": 13.17
 }
