@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261204T1330Z_warning",
+   "kind": "warning",
+   "created": "2026-12-04T13:00:02Z",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m",
+   "impact": "High",
+   "event_time": "2026-12-04T13:30:00Z",
+   "cluster": "20261204T1330Z",
+   "action": "NO TRADE",
+   "direction": "afhankelijk van het cijfer",
+   "probability": "n.v.t.",
+   "headline": "Wacht de cijfers af. Daarna volgt een beoordeling.",
+   "label": "Niet handelen",
+   "direction_plain": "afhankelijk van het cijfer",
+   "summary": [
+    "Over 30 minuten (14:30) komt het aantal nieuwe banen in de VS (Non-Farm Employment Change)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261204T1330Z-CAD_warning",
    "kind": "warning",
    "created": "2026-12-04T13:00:00Z",
@@ -628,5 +647,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-04T13:00:00Z"
+ "updated": "2026-12-04T13:00:02Z"
 }
