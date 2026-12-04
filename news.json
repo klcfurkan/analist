@@ -1,5 +1,5 @@
 {
- "updated": 1796374105,
+ "updated": 1796374904,
  "errors": [],
  "items": [
   {
@@ -25,14 +25,6 @@
    "ts": 1796254876,
    "cat": "conflict",
    "score": 4
-  },
-  {
-   "t": "ECB publishes new digital euro progress report",
-   "u": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html",
-   "s": "ECB",
-   "ts": 1796202000,
-   "cat": "rente",
-   "score": 5
   }
  ]
 }
