@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-04T09:54:47Z",
- "price": 3639.80491,
+ "updated": "2026-12-04T10:34:32Z",
+ "price": 3645.90929,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -2.3967515533202977,
- "atr_h1": 20.23052093930776,
+ "change_today": -2.2330594510001855,
+ "atr_h1": 19.4098601579288,
  "atr_d1": 84.63593549214656,
  "support": [
-  "laagste punt gisteren",
-  3636.66547
- ],
- "resistance": [
   "bodem Aziatische sessie",
   3642.15813
+ ],
+ "resistance": [
+  "rond getal $3.650",
+  3650.0
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente bodem",
-   "price": 3646.57404,
+   "name": "recente top",
+   "price": 3669.39379,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
+   "name": "rond getal $3.650",
+   "price": 3650.0,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
    "name": "bodem Aziatische sessie",
    "price": 3642.15813,
-   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
    "name": "laagste punt gisteren",
    "price": 3636.66547,
-   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
-  },
-  {
-   "type": "vloer",
-   "name": "laagste punt vandaag",
-   "price": 3631.08206,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.639,80, 2,4% lager dan vannacht.",
+  "Goud staat op $3.645,91, 2,2% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
-  "Een normale beweging is nu ongeveer $20 per uur."
+  "Een normale beweging is nu ongeveer $19 per uur."
  ],
- "eurusd_24h": -0.28576696165190096,
+ "eurusd_24h": -0.2950396459524329,
  "missing": [],
  "errors": [],
- "paxg_offset": 18.74
+ "paxg_offset": 15.94
 }
