@@ -1,0 +1,160 @@
+{
+ "id": "20261204T1330Z-CAD_warning",
+ "kind": "warning",
+ "moment": "20261204T1330Z-CAD:warning",
+ "created": "2026-12-04T13:00:00Z",
+ "cluster": "20261204T1330Z-CAD",
+ "title": "🇨🇦 CAD: Unemployment Rate + Employment Change",
+ "event_time": "2026-12-04T13:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "afhankelijk van het cijfer",
+  "probability": "n.v.t.",
+  "opportunity": "Vóór de publicatie geen positie.",
+  "headline": "Wacht het cijfer af; handel daarna op USDCAD.",
+  "label": "Niet handelen",
+  "direction_plain": "afhankelijk van het cijfer"
+ },
+ "summary": [
+  "Over 30 minuten (14:30) komt de werkloosheid uit Canada (Unemployment Rate).",
+  "Verwacht: 6.7%. Vorige keer: 6.7%.",
+  "Valt het cijfer lager uit dan verwacht, dan wordt de Canadese dollar meestal sterker: USDCAD daalt dan meestal.",
+  "Advies: niets doen vóór het cijfer. Daarna alleen instappen volgens het plan, en alleen bij een lage spread."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "neutraal",
+  "score": 0,
+  "bias_reasons": [],
+  "headline": "Om 14:30: nieuws uit Canada → handel op USDCAD. Alleen instappen als de spread ≤ 4 pips is.",
+  "time": "14:30",
+  "steps": [
+   {
+    "side": "SELL",
+    "when": "14:30",
+    "entry": 1.4279,
+    "stop": 1.4291762680042193,
+    "target": null,
+    "rr": null,
+    "text": "Om 14:30, zodra Unemployment Rate ≤ 6,6% is: direct SELL 0,13 lot USDCAD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 13 pips boven je instap, sluit om 15:00. 0,13 lot: risico €14,11, spread ±€3,37, marge €60,10.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.13,
+     "risk_budget": 15.0,
+     "loss": 14.109848010217709,
+     "gain": null,
+     "spread_cost": 3.3669670899168773,
+     "spread_usd": 0.0004,
+     "margin": 60.096153846153854,
+     "margin_pct": 96.04627432660038,
+     "per_dollar": 8417.417724792193,
+     "too_small": false,
+     "loss_01": 10.853729238629008,
+     "margin_01": 46.22781065088758,
+     "currency": "EUR",
+     "symbol": "USDCAD"
+    },
+    "cond": "Unemployment Rate ≤ 6,6% is en de spread ≤ 4 pips",
+    "instrument": "USDCAD"
+   },
+   {
+    "side": "BUY",
+    "when": "14:30",
+    "entry": 1.4279,
+    "stop": 1.4266237319957806,
+    "target": null,
+    "rr": null,
+    "text": "Om 14:30, zodra Unemployment Rate ≥ 6,8% is: direct BUY 0,13 lot USDCAD, maar alleen als de spread in MT5 op dat moment ≤ 4 pips is. Stop 13 pips onder je instap, sluit om 15:00. 0,13 lot: risico €14,11, spread ±€3,37, marge €60,10.",
+    "preferred": false,
+    "kind": "nieuws",
+    "size": {
+     "lots": 0.13,
+     "risk_budget": 15.0,
+     "loss": 14.109848010217709,
+     "gain": null,
+     "spread_cost": 3.3669670899168773,
+     "spread_usd": 0.0004,
+     "margin": 60.096153846153854,
+     "margin_pct": 96.04627432660038,
+     "per_dollar": 8417.417724792193,
+     "too_small": false,
+     "loss_01": 10.853729238629008,
+     "margin_01": 46.22781065088758,
+     "currency": "EUR",
+     "symbol": "USDCAD"
+    },
+    "cond": "Unemployment Rate ≥ 6,8% is en de spread ≤ 4 pips",
+    "instrument": "USDCAD"
+   }
+  ],
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 24% van je saldo van €62,57. Na 4 verliezen op rij is er nog €2,57 over."
+  ],
+  "between": "Valt het cijfer precies 6,7%: niets doen.",
+  "note": "Terugtest: de richting klopte 38 van de 46 keer. Na kosten alleen positief bij een lage spread; boven ±6 pips bleef er niets over. Controleer de spread vlak vóór je instapt.",
+  "price_ref": 1.4279,
+  "instrument": "USDCAD"
+ },
+ "reasons": [
+  "Een positie vóór het cijfer is een gok op de uitkomst."
+ ],
+ "uncertainties": [
+  "Bij je Standard-account is de spread op valutaparen relatief hoog; rond nieuws wordt hij vaak breder.",
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: lees het af op Forex Factory."
+ ],
+ "changes_if": [
+  "Is de spread op het moment zelf hoger dan de grens: niet instappen."
+ ],
+ "sections": [
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "vr 4 dec 14:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 Unemployment Rate",
+     "verwacht 6.7% · vorig 6.7%"
+    ],
+    [
+     "🔴 Employment Change",
+     "verwacht 19.2K · vorig -4.7K"
+    ]
+   ],
+   "text": [
+    "Unemployment Rate: Werkloosheidspercentage. Hoger dan verwacht → zwakkere economie, meer kans op renteverlagingen → meestal positief voor goud.",
+    "Employment Change: Banengroei. Sterker dan verwacht maakt de munt meestal sterker."
+   ]
+  },
+  {
+   "title": "Markt: USDCAD",
+   "rows": [
+    [
+     "Koers nu",
+     "1,42790"
+    ],
+    [
+     "Normale beweging per kwartier",
+     "6 pips"
+    ],
+    [
+     "Stop (3× normale kwartierbeweging)",
+     "19 pips"
+    ],
+    [
+     "Spreadgrens",
+     "4 pips"
+    ],
+    [
+     "Jouw normale spread",
+     "3 pips"
+    ]
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 1.4279
+}
