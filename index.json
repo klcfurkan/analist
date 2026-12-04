@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261204T1330Z-CAD_ready",
+   "kind": "ready",
+   "created": "2026-12-04T13:25:00Z",
+   "title": "🇨🇦 CAD: Unemployment Rate + Employment Change",
+   "impact": "High",
+   "event_time": "2026-12-04T13:30:00Z",
+   "cluster": "20261204T1330Z-CAD",
+   "action": "NO TRADE",
+   "direction": "afhankelijk van het cijfer",
+   "probability": "n.v.t.",
+   "headline": "Wacht het cijfer af; handel daarna op USDCAD.",
+   "label": "Niet handelen",
+   "direction_plain": "afhankelijk van het cijfer",
+   "summary": [
+    "Over 5 minuten (14:30) komt de werkloosheid uit Canada (Unemployment Rate)."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261204T1330Z_warning",
    "kind": "warning",
    "created": "2026-12-04T13:00:02Z",
@@ -647,5 +666,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-04T13:00:02Z"
+ "updated": "2026-12-04T13:25:00Z"
 }
