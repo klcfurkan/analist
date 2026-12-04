@@ -1,13 +1,13 @@
 {
- "planner": "2026-12-04T13:27:07Z",
+ "planner": "2026-12-04T13:40:27Z",
  "calendar_error": null,
  "calendar_fetched": "2026-12-04T13:00:35Z",
  "news_errors": [],
  "next_moments": [
-  "20261204T1330Z-CAD:post",
-  "20261204T1330Z:post",
   "20261204T1330Z-CAD:confirm",
   "20261204T1330Z:confirm",
-  "20261204T1330Z-CAD:eval"
+  "20261204T1330Z-CAD:eval",
+  "20261204T1330Z:eval",
+  "20261204T1500Z:warning"
  ]
 }
