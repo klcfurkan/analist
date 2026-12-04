@@ -1,5 +1,5 @@
 {
- "updated": 1796381273,
+ "updated": 1796382067,
  "errors": [],
  "items": [
   {
@@ -15,14 +15,6 @@
    "u": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss",
    "s": "BBC",
    "ts": 1796336489,
-   "cat": "conflict",
-   "score": 4
-  },
-  {
-   "t": "Rubio warns Ukraine war risks spreading into other countries",
-   "u": "https://www.bbc.co.uk/news/articles/cqe85n2mmkg3o?at_medium=RSS&at_campaign=rss",
-   "s": "BBC",
-   "ts": 1796254876,
    "cat": "conflict",
    "score": 4
   }
