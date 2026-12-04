@@ -1,0 +1,87 @@
+{
+ "id": "20261204T1330Z-CAD_post",
+ "kind": "post",
+ "moment": "20261204T1330Z-CAD:post",
+ "created": "2026-12-04T13:35:00Z",
+ "cluster": "20261204T1330Z-CAD",
+ "title": "🇨🇦 CAD: Unemployment Rate + Employment Change",
+ "event_time": "2026-12-04T13:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bearish",
+  "probability": "n.v.t.",
+  "opportunity": "Instap volgens plan was om 14:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen.",
+  "headline": "Instap volgens plan was om 14:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen.",
+  "label": "Niet handelen",
+  "direction_plain": "omlaag"
+ },
+ "summary": [
+  "Het werkelijke cijfer van buiten de VS haalt het systeem niet zelf op: kijk op Forex Factory.",
+  "USDCAD bewoog sinds de publicatie 64 pips omlaag (±8,9× een normale kwartierbeweging).",
+  "Instap volgens plan was om 14:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen."
+ ],
+ "watch": [],
+ "plan": {
+  "bias": "bearish",
+  "headline": "Instap volgens plan was om 14:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen.",
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 24% van je saldo van €62,57. Na 4 verliezen op rij is er nog €2,57 over."
+  ],
+  "bias_reasons": [],
+  "note": "Later instappen gaf in de terugtest verlies."
+ },
+ "reasons": [
+  "Instap volgens plan was om 14:30, als het cijfer buiten de grens viel en de spread laag was. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen."
+ ],
+ "uncertainties": [],
+ "changes_if": [],
+ "sections": [
+  {
+   "title": "Koersreactie USDCAD",
+   "rows": [
+    [
+     "Koers vlak vóór publicatie",
+     "1,42663"
+    ],
+    [
+     "Nu",
+     "1,42026"
+    ],
+    [
+     "Beweging",
+     "64 pips omlaag"
+    ],
+    [
+     "High / low sinds publicatie",
+     "1,43038 / 1,41905"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "vr 4 dec 14:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 Unemployment Rate",
+     "verwacht 6.7% · vorig 6.7%"
+    ],
+    [
+     "🔴 Employment Change",
+     "verwacht 19.2K · vorig -4.7K"
+    ]
+   ],
+   "text": [
+    "Unemployment Rate: Werkloosheidspercentage. Hoger dan verwacht → zwakkere economie, meer kans op renteverlagingen → meestal positief voor goud.",
+    "Employment Change: Banengroei. Sterker dan verwacht maakt de munt meestal sterker."
+   ]
+  }
+ ],
+ "missing": [],
+ "price": 1.42026,
+ "signal": null
+}
