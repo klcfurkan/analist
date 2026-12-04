@@ -1,0 +1,301 @@
+{
+ "id": "20261204T1330Z_post",
+ "kind": "post",
+ "moment": "20261204T1330Z:post",
+ "created": "2026-12-04T13:35:01Z",
+ "cluster": "20261204T1330Z",
+ "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m",
+ "event_time": "2026-12-04T13:30:00Z",
+ "impact": "High",
+ "conclusion": {
+  "action": "NO TRADE",
+  "direction": "bullish",
+  "probability": "laag",
+  "opportunity": "Instap volgens plan was om 14:30: BUY. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen.",
+  "headline": "Non-Farm Employment Change: -6K (verwacht 92K). Niet handelen.",
+  "label": "Niet handelen",
+  "direction_plain": "omhoog"
+ },
+ "summary": [
+  "Het aantal nieuwe banen in de VS kwam uit op -6K (verwacht 92K): lager dan verwacht.",
+  "Per saldo is dit meestal goed nieuws voor goud.",
+  "Goud is sinds de publicatie $62,74 gestegen (ongeveer 7,6× een normale kwartierbeweging).",
+  "Advies: niet handelen. Gemengde cijfers zonder duidelijke overmaat."
+ ],
+ "watch": [
+  {
+   "type": "plafond",
+   "name": "rond getal $3.725",
+   "price": 3725.0,
+   "note": "Volgend plafond."
+  },
+  {
+   "type": "plafond",
+   "name": "rond getal $3.700",
+   "price": 3700.0,
+   "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "hoogste punt vorige week",
+   "price": 3689.084,
+   "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
+  },
+  {
+   "type": "vloer",
+   "name": "recente top",
+   "price": 3676.87613,
+   "note": "Volgende vloer."
+  }
+ ],
+ "plan": {
+  "bias": "bullish",
+  "headline": "Instap volgens plan was om 14:30: BUY. Heb je die genomen: houd je stop aan en sluit om 15:00. Nu nog instappen: niet doen.",
+  "steps": [],
+  "risk_notes": [
+   "Je risico is €15,00 per trade: 24% van je saldo van €62,57. Na 4 verliezen op rij is er nog €2,57 over."
+  ],
+  "bias_reasons": [
+   "Verrassing +0,81 (drempel ±0.25)."
+  ],
+  "note": "Later instappen (na bevestiging, of een tweede trade) gaf in de terugtest verlies."
+ },
+ "reasons": [
+  "Het cijfer: duidelijke afwijking (verrassingsscore +0,8; plus = gunstig voor goud).",
+  "Reactie: goud $62,74 omhoog sinds de publicatie, 7,6× een normale kwartierbeweging (ATR M15). Van de eerste uitschieter is 10% teruggegeven.",
+  "Gemengde cijfers zonder duidelijke overmaat."
+ ],
+ "uncertainties": [
+  "De cijfers spreken elkaar tegen (bijv. sterke banen maar hogere werkloosheid)."
+ ],
+ "changes_if": [
+  "Wacht tot de markt een kant kiest."
+ ],
+ "sections": [
+  {
+   "title": "Cijfers vs verwachting",
+   "rows": [
+    [
+     "Non-Farm Employment Change",
+     "-6K vs 92K → afwijking -2,0× drempel, gunstig voor goud"
+    ],
+    [
+     "Unemployment Rate",
+     "4,0% vs 4,1% → afwijking -1,0× drempel, ongunstig voor goud"
+    ],
+    [
+     "Average Hourly Earnings m/m",
+     "0,2% vs 0,3% → afwijking -1,0× drempel, gunstig voor goud"
+    ],
+    [
+     "Gewogen verrassing",
+     "+0,81 (duidelijke afwijking)"
+    ]
+   ],
+   "text": [
+    "Drempels zijn vuistregels per type cijfer (bijv. 0,1 procentpunt bij CPI, 50K bij NFP), nog niet gekalibreerd.",
+    "Bron: BLS CES0000000001, periode 2026-11."
+   ]
+  },
+  {
+   "title": "Koersreactie",
+   "rows": [
+    [
+     "Prijs vlak vóór publicatie",
+     "$3.638,19"
+    ],
+    [
+     "Nu",
+     "$3.700,93"
+    ],
+    [
+     "Beweging",
+     "$62,74 (+7,61× ATR M15)"
+    ],
+    [
+     "High / low sinds publicatie",
+     "$3.707,69 / $3.637,06"
+    ],
+    [
+     "Teruggedraaid van de spike",
+     "10%"
+    ],
+    [
+     "ATR M15 (vóór publicatie)",
+     "$8,24"
+    ],
+    [
+     "Minuten data",
+     "4"
+    ]
+   ]
+  },
+  {
+   "title": "Het event",
+   "rows": [
+    [
+     "Tijdstip",
+     "vr 4 dec 14:30 (Nederlandse tijd)"
+    ],
+    [
+     "🔴 Non-Farm Employment Change",
+     "werkelijk -6K · verwacht 92K · vorig 165K"
+    ],
+    [
+     "🔴 Unemployment Rate",
+     "werkelijk 4,0% · verwacht 4.1% · vorig 4.1%"
+    ],
+    [
+     "🔴 Average Hourly Earnings m/m",
+     "werkelijk 0,2% · verwacht 0.3% · vorig 0.4%"
+    ]
+   ],
+   "text": [
+    "Non-Farm Employment Change: Banengroei buiten de landbouw (Non-Farm Payrolls). Sterker dan verwacht → sterkere dollar, minder kans op renteverlagingen → meestal negatief voor goud. Revisies van vorige maanden kunnen de reactie veranderen.",
+    "Unemployment Rate: Werkloosheidspercentage. Hoger dan verwacht → zwakkere economie, meer kans op renteverlagingen → meestal positief voor goud.",
+    "Average Hourly Earnings m/m: Loongroei per uur. Hoger dan verwacht wijst op inflatiedruk → meestal negatief voor goud."
+   ]
+  },
+  {
+   "title": "Marktbeeld",
+   "rows": [
+    [
+     "Prijs (XAU/USD)",
+     "$3.696,45"
+    ],
+    [
+     "Sinds vannacht",
+     "-0,88%"
+    ],
+    [
+     "Afgelopen 24 uur",
+     "-1,42%"
+    ],
+    [
+     "Afgelopen 5 dagen",
+     "+1,15%"
+    ],
+    [
+     "Korte termijn (uurgrafiek)",
+     "zijwaarts, licht omhoog"
+    ],
+    [
+     "Lange termijn (daggrafiek)",
+     "omlaag"
+    ],
+    [
+     "Normale beweging per uur / dag",
+     "$18 / $85"
+    ]
+   ]
+  },
+  {
+   "title": "Dollar en rente",
+   "rows": [
+    [
+     "EUR/USD",
+     "1,0866"
+    ],
+    [
+     "EUR/USD 24 uur / 5 dagen",
+     "+0,37% / -0,63%"
+    ],
+    [
+     "Rente 2-jaars (2026-12-03)",
+     "4,86% (+0,25 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars (2026-12-03)",
+     "5,08% (+0,23 in 5 dagen)"
+    ],
+    [
+     "Rente 10-jaars reëel (2026-12-03)",
+     "2,95% (+0,22 in 5 dagen)"
+    ]
+   ],
+   "text": [
+    "De dollar is het afgelopen etmaal zwakker geworden; dat helpt goud meestal. (EUR/USD +0,37%; als EUR/USD daalt, wordt de dollar sterker.)",
+    "De reële 10-jaarsrente is in 5 dagen gestegen. Hogere reële rente maakt goud (dat geen rente oplevert) meestal minder aantrekkelijk.",
+    "Rentecijfers zijn dagwaarden met één werkdag vertraging."
+   ],
+   "collapsed": true
+  },
+  {
+   "title": "Technische details",
+   "rows": [
+    [
+     "EMA 20 / 50 / 200 (H1)",
+     "$3.679,22 / $3.679,69 / $3.651,92"
+    ],
+    [
+     "EMA 20 / 50 / 200 (D1)",
+     "$3.701,26 / $3.847,78 / $4.246,36"
+    ],
+    [
+     "RSI 14 (H1)",
+     "55"
+    ],
+    [
+     "ATR 14 M15 / H1 / D1",
+     "$7,75 / $18,15 / $84,64"
+    ],
+    [
+     "Dagrange t.o.v. ATR D1",
+     "1,4×"
+    ],
+    [
+     "Beweging laatste 4 uur",
+     "+3,2× ATR H1"
+    ],
+    [
+     "High / low vandaag",
+     "$3.752,91 / $3.631,08"
+    ],
+    [
+     "High / low gisteren",
+     "$3.776,15 / $3.636,67"
+    ],
+    [
+     "High / low vorige week",
+     "$3.689,08 / $3.426,48"
+    ],
+    [
+     "Aziatische sessie",
+     "$3.752,91 / $3.642,16"
+    ],
+    [
+     "Plafond 1 (weerstand)",
+     "rond getal $3.700 (+$3,55, 0,2× ATR H1)"
+    ],
+    [
+     "Plafond 2 (weerstand)",
+     "rond getal $3.725 (+$28,55, 1,6× ATR H1)"
+    ],
+    [
+     "Plafond 3 (weerstand)",
+     "rond getal $3.750 (+$53,55, 3,0× ATR H1)"
+    ],
+    [
+     "Vloer 1 (steun)",
+     "hoogste punt vorige week · $3.689,08 (−$7,36, 0,4× ATR H1)"
+    ],
+    [
+     "Vloer 2 (steun)",
+     "recente top · $3.676,88 (−$19,57, 1,1× ATR H1)"
+    ],
+    [
+     "Vloer 3 (steun)",
+     "recente top · $3.669,39 (−$27,05, 1,5× ATR H1)"
+    ]
+   ],
+   "text": [
+    "ATR = gemiddelde beweging per periode; EMA = voortschrijdend gemiddelde; RSI boven 70 = snel gestegen, onder 30 = snel gedaald.",
+    "Bron candles: Twelve Data XAU/USD."
+   ],
+   "collapsed": true
+  }
+ ],
+ "missing": [],
+ "price": 3700.9325,
+ "signal": null
+}

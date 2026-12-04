@@ -1,6 +1,25 @@
 {
  "reports": [
   {
+   "id": "20261204T1330Z_post",
+   "kind": "post",
+   "created": "2026-12-04T13:35:01Z",
+   "title": "Non-Farm Employment Change + Unemployment Rate + Average Hourly Earnings m/m",
+   "impact": "High",
+   "event_time": "2026-12-04T13:30:00Z",
+   "cluster": "20261204T1330Z",
+   "action": "NO TRADE",
+   "direction": "bullish",
+   "probability": "laag",
+   "headline": "Non-Farm Employment Change: -6K (verwacht 92K). Niet handelen.",
+   "label": "Niet handelen",
+   "direction_plain": "omhoog",
+   "summary": [
+    "Het aantal nieuwe banen in de VS kwam uit op -6K (verwacht 92K): lager dan verwacht."
+   ],
+   "signal": null
+  },
+  {
    "id": "20261204T1330Z-CAD_post",
    "kind": "post",
    "created": "2026-12-04T13:35:00Z",
@@ -704,5 +723,5 @@
    "signal": null
   }
  ],
- "updated": "2026-12-04T13:35:00Z"
+ "updated": "2026-12-04T13:35:01Z"
 }
