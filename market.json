@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-04T11:54:10Z",
- "price": 3656.84195,
+ "updated": "2026-12-04T12:33:59Z",
+ "price": 3645.77637,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -1.9398945269045509,
- "atr_h1": 18.781198718076926,
+ "change_today": -2.2366237694470104,
+ "atr_h1": 18.425786666785864,
  "atr_d1": 84.63593549214656,
  "support": [
-  "rond getal $3.650",
-  3650.0
+  "bodem Aziatische sessie",
+  3642.15813
  ],
  "resistance": [
-  "recente top",
-  3669.39379
+  "recente bodem",
+  3646.57404
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3676.87613,
+   "name": "rond getal $3.650",
+   "price": 3650.0,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3669.39379,
+   "name": "recente bodem",
+   "price": 3646.57404,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "rond getal $3.650",
-   "price": 3650.0,
+   "name": "bodem Aziatische sessie",
+   "price": 3642.15813,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente bodem",
-   "price": 3646.57404,
+   "name": "laagste punt gisteren",
+   "price": 3636.66547,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.656,84, 1,9% lager dan vannacht.",
+  "Goud staat op $3.645,78, 2,2% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
   "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
-  "Een normale beweging is nu ongeveer $19 per uur."
+  "Een normale beweging is nu ongeveer $18 per uur."
  ],
- "eurusd_24h": -0.22127973446431914,
+ "eurusd_24h": -0.2581596902083594,
  "missing": [],
  "errors": [],
- "paxg_offset": 15.07
+ "paxg_offset": 13.37
 }
