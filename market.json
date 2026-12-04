@@ -1,54 +1,54 @@
 {
- "updated": "2026-12-04T08:35:08Z",
- "price": 3649.50184,
+ "updated": "2026-12-04T09:15:01Z",
+ "price": 3636.49587,
  "source": "Twelve Data XAU/USD",
  "trend_h1": "zijwaarts, licht omlaag",
  "trend_d1": "omlaag",
- "change_today": -2.1367233673700636,
- "atr_h1": 20.29593870386969,
+ "change_today": -2.4854851698810743,
+ "atr_h1": 20.23052093930776,
  "atr_d1": 84.63593549214656,
  "support": [
-  "recente bodem",
-  3646.57404
+  "laagste punt vandaag",
+  3631.08206
  ],
  "resistance": [
-  "recente top",
-  3669.39379
+  "bodem Aziatische sessie",
+  3642.15813
  ],
  "watch": [
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3676.87613,
+   "name": "recente bodem",
+   "price": 3646.57404,
    "note": "Volgend plafond."
   },
   {
    "type": "plafond",
-   "name": "recente top",
-   "price": 3669.39379,
+   "name": "bodem Aziatische sessie",
+   "price": 3642.15813,
    "note": "Hier kan een stijging stokken. Komt goud er duidelijk boven, dan is verdere stijging waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "recente bodem",
-   "price": 3646.57404,
+   "name": "laagste punt vandaag",
+   "price": 3631.08206,
    "note": "Hier kan een daling stoppen. Zakt goud er duidelijk onder, dan is verdere daling waarschijnlijker."
   },
   {
    "type": "vloer",
-   "name": "bodem Aziatische sessie",
-   "price": 3642.15813,
+   "name": "rond getal $3.625",
+   "price": 3625.0,
    "note": "Volgende vloer."
   }
  ],
  "summary": [
-  "Goud staat op $3.649,50, 2,1% lager dan vannacht.",
+  "Goud staat op $3.636,50, 2,5% lager dan vannacht.",
   "Korte termijn (uurgrafiek): zijwaarts, licht omlaag. Lange termijn (daggrafiek): omlaag.",
-  "De dollar is het afgelopen etmaal stabiel.",
+  "De dollar is het afgelopen etmaal sterker geworden; dat drukt meestal op goud.",
   "Een normale beweging is nu ongeveer $20 per uur."
  ],
- "eurusd_24h": -0.06458756228088225,
+ "eurusd_24h": -0.23045722713863626,
  "missing": [],
  "errors": [],
- "paxg_offset": 14.33
+ "paxg_offset": 16.63
 }
